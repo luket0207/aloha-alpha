@@ -12,6 +12,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 $slogan = array_key_exists( 'slogan', $attributes )
     ? wp_kses_post( $attributes['slogan'] )
     : 'Aloha starts here';
+$slogan_ja  = trim( $attributes['sloganJa'] ?? '' );
+$slogan_en  = trim( $attributes['sloganEn'] ?? '' );
+$use_legacy = '' !== trim( wp_strip_all_tags( $slogan ) ) && ( '' === $slogan_ja || '' === $slogan_en );
 $logo_style = 'round' === ( $attributes['logoStyle'] ?? 'writing' ) ? 'round' : 'writing';
 $images = isset( $attributes['images'] ) && is_array( $attributes['images'] )
     ? $attributes['images']
@@ -30,7 +33,7 @@ if ( 'round' === $logo_style ) {
                 'class'    => 'aloha-home-hero__round-logo',
                 'decoding' => 'async',
                 'loading'  => 'eager',
-                'sizes'    => '(max-width: 767px) 58vw, 250px',
+                'sizes'    => '(max-width: 767px) 120px, 200px',
             )
         )
         : '';
@@ -54,7 +57,7 @@ foreach ( $images as $index => $image ) {
     $image_width  = absint( $image['width'] ?? 0 );
     $image_height = absint( $image['height'] ?? 0 );
     $image_srcset = sanitize_text_field( $image['srcSet'] ?? '' );
-    $image_sizes  = sanitize_text_field( $image['sizes'] ?? '(max-width: 767px) 100vw, 68vw' );
+    $image_sizes  = sanitize_text_field( $image['sizes'] ?? '(max-width: 767px) 100vw, 75vw' );
 
     if ( $image_id ) {
         $attachment_source = wp_get_attachment_image_src( $image_id, 'full' );
@@ -115,7 +118,16 @@ $wrapper_attributes = get_block_wrapper_attributes(
 <section <?php echo $wrapper_attributes; ?>>
     <div class="aloha-home-hero__content aloha-home-hero__content--<?php echo esc_attr( $logo_style ); ?>">
         <?php echo wp_kses_post( $logo_html ); ?>
-        <h3 class="aloha-home-hero__slogan aloha-heading--latin"><?php echo $slogan; ?></h3>
+        <?php if ( $use_legacy ) : ?>
+            <h3 class="aloha-home-hero__slogan aloha-heading--latin"><?php echo $slogan; ?></h3>
+        <?php else : ?>
+            <?php if ( '' !== $slogan_ja ) : ?>
+                <p class="aloha-home-hero__slogan--ja" lang="ja"><?php echo esc_html( $slogan_ja ); ?></p>
+            <?php endif; ?>
+            <?php if ( '' !== $slogan_en ) : ?>
+                <p class="aloha-home-hero__slogan--en" lang="en"><?php echo esc_html( $slogan_en ); ?></p>
+            <?php endif; ?>
+        <?php endif; ?>
     </div>
     <div class="aloha-home-hero__slides"><?php echo wp_kses_post( $slides_html ); ?></div>
 </section>

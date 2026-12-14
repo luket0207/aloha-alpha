@@ -74,6 +74,7 @@ export function calculateParallaxOffset(sectionCenter, sectionHeight, viewportHe
 }
 
 export function calculateImageCoverGeometry({
+  edgeInset = 1,
   imageHeight,
   imageWidth,
   parallaxTravel,
@@ -86,9 +87,9 @@ export function calculateImageCoverGeometry({
   const safeImageHeight = Math.max(1, Number(imageHeight) || 0);
   const safeImageWidth = Math.max(1, Number(imageWidth) || 0);
   const travel = Number.isFinite(parallaxTravel) ? Math.max(0, parallaxTravel) : Infinity;
-  // A one-pixel reserve protects the image edges when a moving image is rounded.
+  // The default one-pixel reserve protects moving image edges from rounding.
   const minimumOverscan = travel === Infinity ? safeSectionHeight * Math.max(0, waveOverscanRatio)
-    : travel > 0 ? travel + 1 : 0;
+    : travel > 0 ? travel + edgeInset : 0;
   const minimumRenderedHeight = safeSectionHeight + (minimumOverscan * 2);
   const scale = Math.max(
     safeSectionWidth / safeImageWidth,
@@ -98,7 +99,7 @@ export function calculateImageCoverGeometry({
   const renderedWidth = safeImageWidth * scale;
 
   return {
-    maxOffset: Math.min(travel, Math.max(0, ((renderedHeight - safeSectionHeight) / 2) - 1)),
+    maxOffset: Math.min(travel, Math.max(0, ((renderedHeight - safeSectionHeight) / 2) - edgeInset)),
     minimumOverscan,
     renderedHeight,
     renderedWidth,

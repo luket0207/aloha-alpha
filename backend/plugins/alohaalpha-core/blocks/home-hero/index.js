@@ -1,13 +1,15 @@
 (function (blocks, blockEditor, components, element, i18n) {
     const { registerBlockType } = blocks;
     const { InspectorControls, MediaUpload, MediaUploadCheck, RichText, useBlockProps } = blockEditor;
-    const { Button, PanelBody, RadioControl } = components;
+    const { Button, PanelBody, RadioControl, TextControl } = components;
     const { createElement: el, Fragment } = element;
     const { __, sprintf } = i18n;
     const editorSettings = window.alohaalphaHomeHeroEditor || {};
 
     const attributes = {
         slogan: { type: 'string', default: 'Aloha starts here' },
+        sloganJa: { type: 'string', default: '' },
+        sloganEn: { type: 'string', default: '' },
         logoStyle: { type: 'string', default: 'writing' },
         images: { type: 'array', default: [] },
     };
@@ -31,7 +33,7 @@
             width: Number(imageValue.width) || undefined,
             height: Number(imageValue.height) || undefined,
             srcSet: responsiveSourceSet(imageValue),
-            sizes: '(max-width: 767px) 100vw, 68vw',
+            sizes: '(max-width: 767px) 100vw, 75vw',
         };
     }
 
@@ -46,7 +48,7 @@
     registerBlockType('aloha/home-hero', {
         apiVersion: 3,
         title: __('Home Hero', 'alohaalpha-core'),
-        description: __('Homepage Hero with an editable slogan and ordered Media Library slideshow.', 'alohaalpha-core'),
+        description: __('Homepage Hero with an editable bilingual slogan and ordered Media Library slideshow.', 'alohaalpha-core'),
         category: 'aloha-layouts',
         icon: 'slides',
         attributes,
@@ -55,6 +57,7 @@
             const images = normalizedImages(attributesValue.images);
             const logoStyle = normalizedLogoStyle(attributesValue.logoStyle);
             const roundLogo = editorSettings.roundLogo || null;
+            const { slogan, sloganJa, sloganEn } = attributesValue;
             const blockProps = useBlockProps({
                 className: `aloha-home-hero-editor aloha-home-hero-editor--${logoStyle}`,
             });
@@ -149,6 +152,23 @@
                             ],
                             selected: logoStyle,
                         })
+                    ),
+                    el(
+                        PanelBody,
+                        { title: __('Slogans', 'alohaalpha-core') },
+                        el(TextControl, {
+                            label: __('Japanese Slogan', 'alohaalpha-core'),
+                            onChange: (value) => setAttributes({ sloganJa: value }),
+                            value: sloganJa,
+                        }),
+                        el(TextControl, {
+                            label: __('English Slogan', 'alohaalpha-core'),
+                            onChange: (value) => setAttributes({ sloganEn: value }),
+                            value: sloganEn,
+                        }),
+                        slogan && (!sloganJa.trim() || !sloganEn.trim())
+                            ? el('p', null, __('The current slogan stays on the public homepage until both fields have text.', 'alohaalpha-core'))
+                            : null
                     )
                 ),
                 el(
@@ -158,12 +178,18 @@
                         'div',
                         { className: 'aloha-home-hero-editor__preview' },
                         logoPreview,
-                        el(RichText, {
+                        sloganJa.trim() && el('p', {
+                            className: 'aloha-home-hero-editor__slogan aloha-heading--japanese',
+                            lang: 'ja',
+                        }, sloganJa),
+                        sloganEn.trim() && el('p', {
                             className: 'aloha-home-hero-editor__slogan aloha-heading--latin',
-                            onChange: (slogan) => setAttributes({ slogan }),
-                            placeholder: __('Hero slogan…', 'alohaalpha-core'),
+                            lang: 'en',
+                        }, sloganEn),
+                        !sloganJa.trim() && !sloganEn.trim() && el(RichText.Content, {
+                            className: 'aloha-home-hero-editor__slogan aloha-heading--latin',
                             tagName: 'h3',
-                            value: attributesValue.slogan,
+                            value: slogan,
                         }),
                         images.length
                             ? el(

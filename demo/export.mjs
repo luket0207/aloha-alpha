@@ -158,7 +158,7 @@ export async function exportWordPress({ source, base, output }) {
     id: asset.id, width: asset.width, height: asset.height,
     url: rewriter.rewriteUrl(asset.url, label, source),
   } : null;
-  const classDecorations = Object.fromEntries(['palmTree', 'greenTurtle', 'surfboard'].map((key) => [
+  const classDecorations = Object.fromEntries(['palmTree', 'greenTurtle', 'surfboard', 'leaf', 'flower'].map((key) => [
     key, exportAsset(assets.classDecorations?.[key], 'class decoration ' + key),
   ]));
   snapshots.set('site-assets.json', { turtle: exportAsset(assets.turtle, 'site turtle'), classDecorations });

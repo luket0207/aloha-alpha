@@ -6,11 +6,11 @@ import {
 } from './imageDivider.js';
 
 export default function useImageParallax({
+  background,
   bleedOffsetProperty,
   imageHeight,
   imageRef,
   imageWidth,
-  limitParallax,
   mobileMediaQuery,
   mobileSectionHeightProperty,
   offsetProperty,
@@ -55,6 +55,13 @@ export default function useImageParallax({
       if (positionFrame === null) positionFrame = window.requestAnimationFrame(updatePosition);
     }
 
+    function updateScrollListener() {
+      window.removeEventListener('scroll', queuePositionUpdate);
+      if (active && !reducedMotion && maxOffset > 0) {
+        window.addEventListener('scroll', queuePositionUpdate, { passive: true });
+      }
+    }
+
     function updateGeometry() {
       geometryFrame = null;
 
@@ -69,7 +76,7 @@ export default function useImageParallax({
 
       const intrinsicWidth = image.naturalWidth || Number(imageWidth);
       const intrinsicHeight = image.naturalHeight || Number(imageHeight);
-      const sectionHeight = limitParallax ? section.getBoundingClientRect().height : section.clientHeight;
+      const sectionHeight = background ? section.getBoundingClientRect().height : section.clientHeight;
       const sectionWidth = section.clientWidth;
       if (!(intrinsicWidth > 0 && intrinsicHeight > 0)) return;
 
@@ -88,16 +95,22 @@ export default function useImageParallax({
         );
       } else {
         if (mobileSectionHeightProperty) section.style.removeProperty(mobileSectionHeightProperty);
+        const staticBackground = background && (mobileMedia?.matches || reducedMotion);
         geometry = calculateImageCoverGeometry({
           imageHeight: intrinsicHeight,
           imageWidth: intrinsicWidth,
           sectionHeight,
           sectionWidth,
-          parallaxTravel: limitParallax ? (reducedMotion ? 0 : Math.min(24, sectionWidth * 0.04)) : undefined,
+          parallaxTravel: staticBackground ? 0 : undefined,
+          // Testimonials' wave mask clips the image edges even at full travel.
+          edgeInset: background ? 0 : undefined,
         });
       }
 
-      maxOffset = geometry.maxOffset;
+      if (maxOffset !== geometry.maxOffset) {
+        maxOffset = geometry.maxOffset;
+        updateScrollListener();
+      }
       onMeasureSection?.({
         sectionHeight: geometry.sectionHeight ?? sectionHeight,
         sectionWidth,
@@ -118,10 +131,7 @@ export default function useImageParallax({
     function setActive(nextActive) {
       if (active === nextActive) return;
       active = nextActive;
-      window.removeEventListener('scroll', queuePositionUpdate);
-      if (active && !reducedMotion) {
-        window.addEventListener('scroll', queuePositionUpdate, { passive: true });
-      }
+      updateScrollListener();
       queuePositionUpdate();
     }
 
@@ -151,11 +161,11 @@ export default function useImageParallax({
       if (positionFrame !== null) window.cancelAnimationFrame(positionFrame);
     };
   }, [
+    background,
     bleedOffsetProperty,
     imageHeight,
     imageRef,
     imageWidth,
-    limitParallax,
     mobileMediaQuery,
     mobileSectionHeightProperty,
     offsetProperty,

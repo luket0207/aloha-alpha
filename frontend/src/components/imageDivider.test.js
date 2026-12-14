@@ -84,6 +84,26 @@ test('uses the smallest aspect-ratio-preserving cover with 25% parallax clearanc
   }
 });
 
+test('moves Testimonials through all of its image overflow across the section passage', () => {
+  const sectionHeight = 600;
+  const viewportHeight = 900;
+  const { renderedHeight, maxOffset } = calculateImageCoverGeometry({
+    edgeInset: 0,
+    imageWidth: 1600,
+    imageHeight: 1000,
+    sectionWidth: 1440,
+    sectionHeight,
+  });
+  const overflow = renderedHeight - sectionHeight;
+  assert.ok(overflow >= sectionHeight / 2);
+  assert.equal(maxOffset * 2, overflow);
+  for (const progress of [0, .25, .5, .75, 1]) {
+    const center = viewportHeight + sectionHeight / 2 - progress * (viewportHeight + sectionHeight);
+    const localImageTop = calculateParallaxOffset(center, sectionHeight, viewportHeight, maxOffset) - overflow / 2;
+    assert.equal(localImageTop, overflow * (progress - 1));
+  }
+});
+
 test('fills a taller content section with only enough extra image height for limited parallax', () => {
   const landscape = { imageWidth: 1600, imageHeight: 1000, sectionWidth: 375, sectionHeight: 650 };
   const moving = calculateImageCoverGeometry({ ...landscape, parallaxTravel: 15 });

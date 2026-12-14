@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import Wave from './Wave.jsx';
 import { ROUND_FRAME_PATH } from './imageFrame.js';
-import { findNextPageSection, getStickyHeaderOffset, HERO_BOTTOM_WAVE, normalizeHeroLogoStyle } from './hero.js';
+import { desktopHeroWater, findNextPageSection, getStickyHeaderOffset, HERO_BOTTOM_WAVE, normalizeHeroLogoStyle } from './hero.js';
 import { useSiteAssets } from './SiteAssetsContext.jsx';
 import SwimmingTurtle from './SwimmingTurtle.jsx';
 import useReducedMotion from './useReducedMotion.js';
@@ -18,36 +18,74 @@ export {
   WATER_RIPPLE_SECONDARY_DURATION_SECONDS,
 } from './WaterSurface.jsx';
 
-export default function Hero({ contentHtml, logoStyle = 'writing', slides }) {
+export default function Hero({ logoHtml, logoStyle = 'writing', slides, slogans }) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
   const [isDocumentVisible, setIsDocumentVisible] = useState(!document.hidden);
+  const [[waterWidth, waterHeight], setWaterSize] = useState([1000, 600]);
   const heroRef = useRef(null);
+  const desktopWaterRef = useRef(null);
+  const contentRef = useRef(null);
   const reducedMotion = useReducedMotion();
   const normalizedLogoStyle = normalizeHeroLogoStyle(logoStyle);
   const { turtle } = useSiteAssets();
+  const desktopWater = desktopHeroWater(waterWidth, waterHeight);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const hero = heroRef.current;
     const header = document.querySelector('.aloha-header');
     if (!hero) return undefined;
 
-    const updateHeaderHeight = () => {
+    const updateLayout = () => {
       const headerHeight = header?.getBoundingClientRect().height || 0;
       hero.style.setProperty('--aloha-hero-header-height', `${headerHeight}px`);
+      const water = desktopWaterRef.current;
+      const width = water.getBoundingClientRect().width;
+      if (!width) return;
+
+      const group = contentRef.current;
+      const content = group.getBoundingClientRect();
+      const items = Array.from(group.children, (item) => {
+        const box = item.getBoundingClientRect();
+        return { top: box.top - content.top, bottom: box.bottom - content.top, width: box.width };
+      });
+      const padding = Number.parseFloat(window.getComputedStyle(group.parentElement).paddingBottom) || 0;
+      const layout = desktopHeroWater(width, 1).contentLayout(content, items, padding);
+      hero.style.setProperty('--aloha-hero-content-min-height', `${layout.minimumHeight}px`);
+
+      const wave = water.getBoundingClientRect();
+      const height = wave.height;
+      if (!height) return;
+      const desktop = desktopHeroWater(width, height);
+      const bottomMargin = layout.bottomMargin(height);
+      const placement = {
+        top: height - padding - content.height - bottomMargin,
+        height: content.height,
+        width: content.width,
+      };
+      const offset = desktop.contentOffset(placement, items);
+      const lift = desktop.contentLift(placement, items, offset);
+      hero.style.setProperty('--aloha-hero-content-bottom-margin', `${bottomMargin}px`);
+      hero.style.setProperty('--aloha-hero-content-offset', `${offset}px`);
+      hero.style.setProperty('--aloha-hero-content-lift', `${lift}px`);
+      setWaterSize((previous) => (
+        previous[0] === width && previous[1] === height ? previous : [width, height]
+      ));
     };
 
-    updateHeaderHeight();
-    window.addEventListener('resize', updateHeaderHeight);
+    updateLayout();
+    window.addEventListener('resize', updateLayout);
 
-    const observer = header && 'ResizeObserver' in window
-      ? new ResizeObserver(updateHeaderHeight)
+    const observer = 'ResizeObserver' in window
+      ? new ResizeObserver(updateLayout)
       : null;
-    observer?.observe(header);
+    observer?.observe(hero);
+    observer?.observe(contentRef.current);
+    if (header) observer?.observe(header);
 
     return () => {
       observer?.disconnect();
-      window.removeEventListener('resize', updateHeaderHeight);
+      window.removeEventListener('resize', updateLayout);
     };
   }, []);
 
@@ -104,7 +142,11 @@ export default function Hero({ contentHtml, logoStyle = 'writing', slides }) {
       className="aloha-hero"
       id="home-hero"
       ref={heroRef}
-      style={{ '--aloha-hero-crossfade-duration': `${CROSSFADE_DURATION_MS}ms` }}
+      style={{
+        '--aloha-hero-crossfade-duration': `${CROSSFADE_DURATION_MS}ms`,
+        '--aloha-hero-desktop-water-start': `${desktopWater.top}px`,
+        '--aloha-hero-desktop-water-clip': `path("${desktopWater.path}")`,
+      }}
     >
       <div
         aria-label="Hero slideshow"
@@ -137,11 +179,12 @@ export default function Hero({ contentHtml, logoStyle = 'writing', slides }) {
         className="aloha-hero__wave aloha-hero__wave--desktop"
         focusable="false"
         preserveAspectRatio="none"
-        viewBox="0 0 1000 600"
+        ref={desktopWaterRef}
+        viewBox={`0 0 ${waterWidth} ${waterHeight}`}
       >
         <WaterSurface
           id="aloha-hero-water-desktop"
-          path="M0 0H430C515 92 442 198 521 310C601 424 558 515 620 600H0Z"
+          path={desktopWater.path}
           reducedMotion={reducedMotion}
         />
       </svg>
@@ -162,10 +205,16 @@ export default function Hero({ contentHtml, logoStyle = 'writing', slides }) {
 
       <SwimmingTurtle asset={turtle} className="aloha-hero__turtle" />
 
-      <div
-        className={`aloha-hero__content aloha-hero__content--${normalizedLogoStyle}`}
-        dangerouslySetInnerHTML={{ __html: contentHtml }}
-      />
+      <div className="aloha-hero__lower-third">
+        <div className={`aloha-hero__content aloha-hero__content--${normalizedLogoStyle}`} ref={contentRef}>
+          <div className="aloha-hero__logo" dangerouslySetInnerHTML={{ __html: logoHtml }} />
+          <div className="aloha-hero__slogans">
+            {slogans.japanese && <p className="aloha-hero__slogan aloha-hero__slogan--japanese" lang="ja">{slogans.japanese}</p>}
+            {slogans.english && <p className="aloha-hero__slogan aloha-hero__slogan--english" lang="en">{slogans.english}</p>}
+            {slogans.legacyHtml && <div dangerouslySetInnerHTML={{ __html: slogans.legacyHtml }} />}
+          </div>
+        </div>
+      </div>
 
       <button
         aria-label="次のセクションへ"

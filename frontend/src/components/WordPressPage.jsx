@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { getWordPressRestUrl } from '../wordpressApi.js';
 import Hero from './Hero.jsx';
-import { normalizeHeroLogoStyle } from './hero.js';
+import { extractHeroSlogans, normalizeHeroLogoStyle } from './hero.js';
 import LoadingScreen from './LoadingScreen.jsx';
 import useLoadingScreen from './useLoadingScreen.js';
 import WordPressContent from './WordPressContent.jsx';
@@ -28,11 +28,7 @@ function extractHomeHero(html) {
   if (!contentGroup || !slidesGroup) return null;
 
   const content = contentGroup.querySelector(':scope > .wp-block-group__inner-container') || contentGroup;
-  const slogan = content.querySelector('.aloha-home-hero__slogan, .aloha-hero__slogan')
-    || Array.from(content.children).find((element) => (
-      !element.matches('.aloha-logo, .aloha-home-hero__round-logo')
-    ));
-  slogan?.classList.add('aloha-hero__slogan');
+  const slogans = extractHeroSlogans(content, !customHero);
   const logoStyle = normalizeHeroLogoStyle(customHero?.dataset.logoStyle);
 
   const slideSelector = customHero ? 'figure.aloha-home-hero__slide img' : 'figure.wp-block-image img';
@@ -46,16 +42,17 @@ function extractHomeHero(html) {
     width: image.getAttribute('width') || undefined,
   })).filter((slide) => slide.src);
 
-  const contentHtml = content.innerHTML;
+  const logoHtml = content.innerHTML;
   document.querySelectorAll('.wp-block-aloha-home-hero, .aloha-hero').forEach((heroElement) => {
     heroElement.remove();
   });
 
   return {
-    contentHtml,
+    logoHtml,
     logoStyle,
     remainingHtml: document.body.innerHTML,
     slides,
+    slogans,
   };
 }
 
@@ -133,9 +130,10 @@ export default function WordPressPage({ slug }) {
     return (
       <main className="home-page" key={page.id}>
         <Hero
-          contentHtml={homeContent.contentHtml}
+          logoHtml={homeContent.logoHtml}
           logoStyle={homeContent.logoStyle}
           slides={homeContent.slides}
+          slogans={homeContent.slogans}
         />
         <WordPressContent className="wp-content" html={homeContent.remainingHtml} />
       </main>

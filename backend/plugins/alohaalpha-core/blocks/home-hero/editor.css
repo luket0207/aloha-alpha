@@ -50,6 +50,14 @@
     color: inherit;
 }
 
+.editor-styles-wrapper .aloha-home-hero-editor__slogan[lang="ja"] {
+    font-family: 'Mochiy Pop P One', sans-serif;
+}
+
+.editor-styles-wrapper .aloha-home-hero-editor__slogan[lang="en"] {
+    font-family: 'Leckerli One', cursive;
+}
+
 .editor-styles-wrapper .aloha-home-hero-editor__images {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));

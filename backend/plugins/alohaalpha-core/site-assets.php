@@ -92,6 +92,8 @@ function alohaalpha_get_site_assets() {
                 'palmTree'    => alohaalpha_get_shared_png( 'palm-tree.png', 'alohaalpha_palm_tree_attachment_id' ),
                 'greenTurtle' => alohaalpha_get_shared_png( 'turtle-g.png', 'alohaalpha_green_turtle_attachment_id' ),
                 'surfboard'   => alohaalpha_get_shared_png( 'surfboard.png', 'alohaalpha_surfboard_attachment_id' ),
+                'leaf'        => alohaalpha_get_shared_png( 'leaf.png', 'alohaalpha_kids_leaf_attachment_id' ),
+                'flower'      => alohaalpha_get_shared_png( 'flower.png', 'alohaalpha_third_class_flower_attachment_id' ),
             ),
         )
     );

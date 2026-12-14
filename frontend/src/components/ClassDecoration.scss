@@ -10,7 +10,7 @@
   pointer-events: none;
 
   &--shaka,
-  &--surfboard {
+  &--flower {
     inset-inline: auto 0;
   }
 
@@ -32,22 +32,22 @@
     transform: var(--aloha-decoration-entry);
   }
 
-  &--palmTree &__artwork,
-  &--surfboard &__artwork {
+  &--leaf &__artwork,
+  &--flower &__artwork {
     transform-origin: center bottom;
   }
 
-  &--palmTree[data-animate='true'] &__artwork,
-  &--surfboard[data-animate='true'] &__artwork {
+  &--leaf[data-animate='true'] &__artwork,
+  &--flower[data-animate='true'] &__artwork {
     @include mixins.falling-artwork;
   }
 
-  &--palmTree &__position {
-    bottom: 0.5rem;
-    width: min(calc(100% - 2px), calc(var(--aloha-palm-height, 0px) * var(--aloha-decoration-ratio, 0.667)));
+  &--leaf &__position {
+    bottom: var(--aloha-leaf-bottom, 0px);
+    width: min(calc(100% - 4px), calc(var(--aloha-leaf-height, 0px) * var(--aloha-decoration-ratio, 1)));
   }
 
-  &--palmTree &__artwork {
+  &--leaf &__artwork {
     --aloha-decoration-entry: rotate(-25deg);
     transform: rotate(0deg);
   }
@@ -73,7 +73,7 @@
 
   &--greenTurtle &__position {
     top: var(--aloha-turtle-destination, 50%);
-    width: min(85%, calc(200px * var(--aloha-decoration-ratio, 1)));
+    width: min(var(--aloha-turtle-fit-width, 85%), calc(300px * var(--aloha-decoration-ratio, 1)));
     translate: -50% -50%;
   }
 
@@ -93,13 +93,13 @@
     animation: aloha-turtle-wiggle 700ms ease-in-out 2;
   }
 
-  &--surfboard &__position {
-    bottom: var(--aloha-surfboard-bottom, 0px);
-    left: calc(50% + var(--aloha-surfboard-center-shift, 0px));
-    width: var(--aloha-surfboard-width, 0px);
+  &--flower &__position {
+    bottom: var(--aloha-flower-bottom, 0px);
+    left: calc(50% + var(--aloha-flower-center-shift, 0px));
+    width: var(--aloha-flower-width, 0px);
   }
 
-  &--surfboard &__artwork {
+  &--flower &__artwork {
     --aloha-decoration-entry: rotate(15deg);
     transform: rotate(-15deg);
   }
@@ -111,18 +111,14 @@
     width: 100%;
     opacity: 0.2;
 
-    &--surfboard &__position {
-      top: var(--aloha-decoration-center, 50%);
-      bottom: auto;
+    &--flower &__position {
+      bottom: var(--aloha-flower-mobile-bottom, 0px);
       left: 50%;
-      width: min(80%, calc(var(--aloha-decoration-max-height, 0px) * var(--aloha-decoration-ratio, 1)));
-      translate: -50% -50%;
+      width: min(80%, calc(var(--aloha-flower-mobile-height, 0px) * var(--aloha-decoration-ratio, 1)));
     }
 
-    &--palmTree &__position {
-      top: var(--aloha-palm-mobile-top, 0px);
-      bottom: auto;
-      width: min(calc(100% - 2px), calc(var(--aloha-palm-mobile-height, 0px) * var(--aloha-decoration-ratio, 0.667)));
+    &--leaf &__position {
+      width: min(90%, calc(var(--aloha-leaf-mobile-height, 0px) * var(--aloha-decoration-ratio, 1)));
     }
 
     &--shaka &__position,
@@ -148,8 +144,7 @@
       left: calc(50% - var(--aloha-decoration-intro-nudge, 0px));
     }
 
-    &--surfboard &__artwork {
-      // Keep the right-to-left rotation and fit the complete board in its centred box at rest.
+    &--flower &__artwork {
       --aloha-decoration-entry: rotate(30deg);
       transform: rotate(0deg);
     }

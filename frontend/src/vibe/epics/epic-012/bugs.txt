@@ -1,0 +1,1473 @@
+# Epic-012 — Bugs 001–003
+
+## Overview
+
+This bug-fix phase contains:
+
+- Bug-001 — Home Hero wave slope, wave depth and desktop content layout.
+- Bug-002 — Leaf and Flower positioning relative to Class Introductions.
+- Bug-003 — Restore full Testimonials Image Divider-style parallax movement.
+
+Read and follow `AGENTS.md`.
+
+Preserve all existing WordPress content, Gutenberg attributes, animations and functionality unless explicitly changed below.
+
+---
+
+# Bug-001 — Home Hero Wave Slope, Depth and Logo/Slogan Positioning
+
+**Status:** complete
+
+**Notes:** The desktop wave uses a 250px baseline slope and deeper curves. The logo and slogans share an axis centred in the lower third. The stack reaches above the third where its existing sizes require extra room. Chrome verified the boundary and arrow and matched the pre-fix mobile layout.
+
+## Issue
+
+The Home Hero layout from Epic-012 Feature-001 still needs adjustment.
+
+The current logo and slogan sizes are correct.
+
+I want three changes on desktop:
+
+1. Increase the diagonal slope of the water section boundary.
+2. Restore deeper organic wave peaks and troughs.
+3. Group the logo and both slogans together, centred in the bottom third of the water section.
+
+**The mobile Home Hero must remain exactly as it currently is.**
+
+## 1. Increase the Desktop Wave Slope
+
+The animated water section currently occupies approximately 25% of the Home Hero width.
+
+Preserve this established width as the base configuration.
+
+The boundary between the water and the background carousel should have a more pronounced diagonal angle.
+
+### Required Geometry
+
+The boundary's top position must be:
+
+**250px to the left of its bottom position.**
+
+The bottom position should therefore extend 250px further right than the top position.
+
+Conceptually:
+
+```text
+TOP
+         ╲
+          ╲
+           ╲
+            ╲
+             ╲
+              ╲
+               ╲
+                ╲
+BOTTOM
+```
+
+The actual dividing line must remain organically wavy rather than straight.
+
+### Requirements
+
+1. Apply the 250px horizontal displacement on desktop only.
+2. Use the overall diagonal baseline to calculate the displacement.
+3. Preserve the existing animated water area.
+4. Preserve the background carousel behind the remainder of the Hero.
+5. Ensure the boundary covers the entire Hero height.
+6. Avoid gaps between the water and carousel background.
+7. Prevent horizontal overflow.
+8. Preserve the existing Hero height and layout.
+9. Do not distort the actual water background waves.
+10. Do not shift the entire Hero content or water section by 250px.
+
+The displacement should be measured between corresponding points on the underlying diagonal baseline, excluding the smaller wave oscillations.
+
+### Responsive Constraint
+
+Apply the new slope only at the existing desktop breakpoint.
+
+Do not introduce the 250px offset on mobile.
+
+Do not modify mobile boundary positioning, proportions or animation.
+
+## 2. Restore Deeper Wave Peaks and Troughs
+
+The current Hero boundary appears flatter than the earlier design.
+
+I want the organic waves to have more noticeable depth again.
+
+### Requirements
+
+1. Inspect the earlier Home Hero wave geometry.
+2. Restore the previously established deeper wave amplitude where possible.
+3. Increase the depth of both peaks and troughs.
+4. Preserve smooth organic curves.
+5. Apply the waves around the new diagonal baseline.
+6. Maintain consistent curvature throughout the Hero height.
+7. Avoid sharp corners or repetitive straight segments.
+8. Preserve the existing animation timing and smoothness.
+9. Do not stretch the SVG vertically to manufacture larger waves.
+10. Avoid visible gaps, clipping or background seams.
+
+### Important Distinction
+
+The diagonal slope and organic wave amplitude are separate properties.
+
+**Slope:** 250px horizontal difference between top and bottom.
+
+**Wave depth:** The distance that each peak or trough extends from the sloping baseline.
+
+Both must be present.
+
+A more sloped but still flat-looking boundary does not satisfy this bug.
+
+## 3. Regroup Logo and Both Slogans
+
+The desktop layout currently separates the logo and slogans vertically.
+
+I want them back together.
+
+### New Content Order
+
+The group must contain:
+
+1. Home Hero logo.
+2. Japanese slogan.
+3. English slogan.
+
+Use a single shared layout wrapper.
+
+### Position
+
+Place the entire group in the **bottom third of the animated water section**.
+
+The elements should be centred relative to each other.
+
+```text
+┌─────────────────────────────┐
+│                             │
+│        WATER SECTION        │
+│                             │
+│                             │
+│           [LOGO]            │
+│                             │
+│       Japanese slogan       │
+│        English slogan       │
+│                             │
+└─────────────────────────────┘
+```
+
+### Requirements
+
+1. Keep the three elements together.
+2. Position the group within the lower third of the Hero.
+3. Centre the group horizontally within the visible water area at its vertical position.
+4. Centre the logo and text relative to the same alignment axis.
+5. Preserve comfortable spacing between the logo and Japanese slogan.
+6. Preserve suitable spacing between the Japanese and English slogans.
+7. Keep the group clear of the bottom Hero boundary.
+8. Ensure the sloping wave does not clip the content.
+9. Avoid arbitrary hardcoded offsets where a layout calculation is more appropriate.
+10. Preserve the group's alignment when the desktop viewport changes size.
+
+Because the wave boundary is sloped, the available water width changes vertically.
+
+Account for the actual usable space in the lower third when positioning the group.
+
+Do not allow the logo or either slogan to overlap the wavy boundary.
+
+## 4. Preserve Existing Logo and Text Sizes
+
+The current logo and text dimensions are correct.
+
+Do not change them.
+
+### Desktop Logo
+
+Maximum width:
+
+**200px**
+
+### Mobile Logo
+
+Maximum width:
+
+**120px**
+
+Preserve:
+
+- Existing aspect ratios.
+- Existing Logo Style options.
+- Current Japanese slogan font size.
+- Current English slogan font size.
+- Current responsive typography.
+- Existing text colours.
+
+### Fonts
+
+Japanese slogan:
+
+**Mochiy Pop P One**
+
+English slogan:
+
+**Leckerli One**
+
+The Japanese slogan remains above the English slogan.
+
+Do not alter the saved WordPress slogan values.
+
+## 5. Preserve Mobile Exactly
+
+Mobile should remain as it currently is.
+
+Requirements:
+
+1. Do not change mobile logo positioning.
+2. Do not change mobile slogan positioning.
+3. Do not change mobile logo dimensions.
+4. Do not change mobile font sizes.
+5. Do not change mobile wave geometry.
+6. Do not apply the desktop 250px slope.
+7. Do not change mobile spacing.
+8. Do not introduce new mobile layout rules unless necessary to prevent a regression from shared code.
+
+Use desktop-scoped styles or component configuration.
+
+Do not let desktop changes cascade into the mobile layout.
+
+## 6. Preserve the Scroll-Down Arrow
+
+The existing scroll-down arrow should remain unchanged.
+
+Requirements:
+
+1. Keep it horizontally centred within the entire Hero.
+2. Preserve its vertical position.
+3. Preserve the existing icon.
+4. Preserve hover effects.
+5. Preserve its scrolling action.
+6. Ensure the regrouped logo and slogans do not cover it.
+
+The arrow should not become centred relative to the water section alone.
+
+## 7. Preserve WordPress Integration
+
+Do not modify:
+
+- Home Hero Gutenberg block identity.
+- Logo Style selector.
+- Logo attachment references.
+- Japanese slogan attribute.
+- English slogan attribute.
+- Background carousel image settings.
+- Saved Hero content.
+
+No manual WordPress configuration is required.
+
+## Acceptance Criteria
+
+- Desktop water boundary has a visibly stronger slope.
+- Top boundary baseline is 250px left of the bottom baseline.
+- Organic wave peaks and troughs are deeper.
+- Wave curvature remains smooth.
+- Water and carousel backgrounds connect seamlessly.
+- Logo and slogans form one grouped unit.
+- Group is centred within the lower third of the desktop water section.
+- Desktop logo remains 200px maximum.
+- Mobile logo remains 120px maximum.
+- Slogan sizes and fonts remain unchanged.
+- Mobile Hero appearance is unchanged.
+- Scroll-down arrow remains centred and functional.
+- WordPress values are preserved.
+- No clipping, visible seams or horizontal overflow.
+
+---
+
+# Bug-002 — Align Leaf and Flower Bottoms with Class Introduction Paragraphs
+
+**Status:** complete
+
+**Notes:** Both decorations align to the last rendered Introduction paragraph, with mobile sizing reduced only when required by the available height. Browser checks covered six widths, an Introduction height change, and both original entrance triggers.
+
+## Issue
+
+The Leaf and Flower decorations on the Classes page are visually correct, but I want both positioned slightly higher.
+
+The affected elements are:
+
+- Kids Class — `leaf.png`.
+- Third Class — `flower.png`.
+
+Their bottom edges should align with the bottom of their respective Introduction paragraphs.
+
+**The animation trigger timing must remain unchanged.**
+
+## 1. Kids Class Leaf Alignment
+
+The Leaf should remain on the left side of Kids Class on desktop.
+
+### New Position
+
+The bottom of `leaf.png` should align with:
+
+**The bottom edge of the Kids Class Introduction paragraph.**
+
+Requirements:
+
+1. Identify the rendered Introduction paragraph element.
+2. Use its actual bottom edge as the alignment reference.
+3. Align the visible Leaf's bottom with that position in its final resting state.
+4. Preserve its existing desktop horizontal placement.
+5. Preserve its current image size and aspect ratio.
+6. Keep it outside the main content area on desktop.
+7. Prevent clipping against the section wave boundaries.
+8. Do not use the timetable as the vertical alignment reference anymore.
+
+Do not modify the Leaf's image or transparency.
+
+## 2. Third Class Flower Alignment
+
+The Flower should remain on the right side of Third Class on desktop.
+
+### New Position
+
+The bottom of `flower.png` should align with:
+
+**The bottom edge of the Third Class Introduction paragraph.**
+
+Requirements:
+
+1. Use the rendered Introduction paragraph as the position reference.
+2. Align the Flower's final bottom edge with the Introduction's bottom edge.
+3. Preserve the right-side horizontal positioning.
+4. Preserve the current Flower dimensions and proportions.
+5. Keep it outside the main desktop content area.
+6. Avoid clipping and overlap.
+7. Stop using the timetable/image row as its vertical reference.
+
+## 3. Mobile Positioning
+
+Preserve the current mobile decorative design:
+
+- Artwork remains behind the content.
+- Opacity remains 0.2.
+- Existing horizontal placement remains.
+- Existing responsive dimensions remain.
+- Normal content remains fully opaque.
+
+Apply the new Introduction-bottom alignment on mobile as well where the decoration can fit within the Class Section.
+
+The new bottom alignment supersedes the Leaf's earlier Introduction-top alignment.
+
+If the image's size would cause it to extend outside its section, reduce it only as much as necessary to preserve full-image visibility and the desired bottom alignment.
+
+Do not allow decorations to spill into neighbouring sections.
+
+## 4. Do Not Change Animation Triggers
+
+Keep the existing trigger rules exactly as they are.
+
+### Desktop
+
+The Leaf and Flower should animate when the timetable/featured-image entrance animation is triggered.
+
+### Mobile
+
+The Leaf and Flower should animate when their Introduction paragraph's entrance animation is triggered.
+
+Requirements:
+
+1. Preserve existing scroll-observation logic.
+2. Preserve existing trigger thresholds.
+3. Preserve downward-scroll conditions.
+4. Preserve existing animation reset behaviour.
+5. Do not add new animation delays.
+6. Do not introduce independent scroll listeners.
+7. Do not restart animations because vertical alignment is recalculated.
+
+This is a positioning change, not an animation-timing change.
+
+## 5. Preserve Entrance Animations
+
+### Leaf
+
+Preserve the existing falling animation:
+
+- Rotation around bottom centre.
+- Existing rotation direction.
+- Existing duration and easing.
+- Stationary final position.
+
+### Flower
+
+Preserve the existing falling animation:
+
+- Right-to-left rotation.
+- Bottom-centre transform origin.
+- Existing duration and easing.
+- Stationary final position.
+
+Requirements:
+
+1. Keep positioning transforms separate from rotation transforms.
+2. Ensure the animation finishes at the new alignment.
+3. Prevent snapping after the entrance completes.
+4. Preserve reduced-motion handling.
+
+## 6. Support Editable Introduction Content
+
+Introduction paragraphs are editable in WordPress and may change length.
+
+Requirements:
+
+1. Use the actual Introduction element's bottom position.
+2. Support text wrapping on mobile.
+3. Support different paragraph lengths.
+4. Recalculate after responsive layout changes.
+5. Recalculate when relevant content dimensions change.
+6. Avoid fixed pixel offsets based on current text.
+7. Avoid unnecessary measurement on every scroll frame.
+
+Prefer existing layout references or a lightweight measurement utility.
+
+## 7. Preserve Other Decorations
+
+Do not change:
+
+- First Class Shaka.
+- Second Class Turtle.
+- Contact Us Shaka.
+- Contact Us Surfboard.
+- Existing Class Section image frames.
+- Class Section entrance animations.
+- Class Section backgrounds and waves.
+
+## Acceptance Criteria
+
+- Leaf bottom aligns with Kids Introduction bottom.
+- Flower bottom aligns with Third Class Introduction bottom.
+- Both are positioned higher than before.
+- Desktop horizontal positions remain unchanged.
+- Mobile decoration styling remains consistent.
+- Existing animation triggers remain unchanged.
+- Falling animations remain unchanged.
+- New alignment adapts to Introduction height changes.
+- No content overlap or unwanted clipping.
+- Other decorations remain unchanged.
+- WordPress content is preserved.
+- Static demo remains compatible.
+- No horizontal overflow.
+
+---
+
+# Bug-003 — Restore Full Image Divider-Style Testimonials Parallax
+
+**Status:** complete
+
+**Notes:** Testimonials uses the full image overflow on desktop via the shared Divider geometry. Chrome measured 320px and 409px of travel at 1024px and 1440px, including both edge alignments and the centre. Mobile sizes, wave paths, standalone Image Divider movement, and five-second autoplay matched expectations.
+
+## Issue
+
+The Testimonials background parallax has partially returned, but its movement is still significantly weaker than I want.
+
+I want the background image to move through its full available vertical travel range, exactly like the Image Divider's parallax effect.
+
+The image should move between three specific positions during the Testimonials section's scroll progression:
+
+1. At the beginning, the image's bottom edge aligns with the section's bottom edge.
+2. At 50% scroll progression, the image is vertically centred.
+3. At the end, the image's top edge aligns with the section's top edge.
+
+The background should move smoothly between these positions.
+
+This applies to desktop.
+
+The static mobile Testimonials background introduced in Epic-012 Feature-002 should remain unchanged.
+
+## 1. Use the Homepage Image Divider as the Reference
+
+Inspect the working Homepage Image Divider parallax implementation.
+
+Identify:
+
+- How scroll progress is calculated.
+- How the image is positioned.
+- How the image's rendered dimensions are measured.
+- How its movement range is determined.
+- How scrolling affects translation.
+- How resize and observer events are handled.
+- How the component prevents exposed image edges.
+
+The Testimonials implementation should reuse the same parallax behaviour rather than having a separate weaker implementation.
+
+Requirements:
+
+1. Prefer the actual existing shared Image Divider parallax utility.
+2. Preserve the Image Divider's working behaviour.
+3. Remove Testimonials-only calculations that unnecessarily reduce movement.
+4. Preserve the Testimonials image selected in WordPress.
+5. Keep the testimonial cards independent from the moving image layer.
+
+## 2. Define Scroll Progress Relative to the Section
+
+The parallax should be based on scrolling through the Testimonials section, not on the overall page's percentage scroll position.
+
+Use the section's passage through the viewport to define progress.
+
+### 0% Progress
+
+The beginning of the section's viewport passage.
+
+For example, when the top of the Testimonials section reaches the bottom of the viewport.
+
+### 50% Progress
+
+The vertical centre of the Testimonials section aligns with the vertical centre of the viewport.
+
+### 100% Progress
+
+The end of the section's viewport passage.
+
+For example, when the bottom of the Testimonials section reaches the top of the viewport.
+
+Use the same progression convention as the existing Image Divider if it already provides these exact milestones.
+
+### Requirements
+
+1. Progress is section-relative.
+2. Progress increases smoothly from 0 to 1.
+3. The midpoint is exactly 0.5 when the section and viewport centres align.
+4. The calculation responds to the actual section height.
+5. The calculation updates when the section height changes.
+6. Do not base the effect solely on a fixed page scroll offset.
+
+This avoids a situation where Testimonials happens to be near the middle or bottom of a long page and therefore receives an incorrect movement range.
+
+## 3. Required Image Positions
+
+The image must move through these three alignments.
+
+### At 0% — Bottom Aligned
+
+The bottom of the image must align with the bottom of the Testimonials section.
+
+```text
+┌────────────────────────┐
+│    VISIBLE IMAGE       │
+│                        │
+│                        │
+└────────────────────────┘
+        ↑
+   Image bottom aligned
+   with section bottom
+```
+
+The image's excess height should extend above the section and be clipped.
+
+### At 50% — Centre Aligned
+
+The image must be centred vertically inside the Testimonials section.
+
+The centre of the image should align with the centre of the section.
+
+### At 100% — Top Aligned
+
+The top of the image must align with the top of the Testimonials section.
+
+Any excess image height should extend below the section and be clipped.
+
+### Required Progression
+
+| Scroll progress | Image position |
+|---|---|
+| 0% | Bottom edge aligned |
+| 25% | One-quarter through travel |
+| 50% | Vertically centred |
+| 75% | Three-quarters through travel |
+| 100% | Top edge aligned |
+
+**These three edge/centre alignments define the required effect.**
+
+Do not substitute a small movement multiplier that leaves the background close to centred for the entire scroll.
+
+## 4. Calculate the Full Movement Range
+
+The image must be large enough to cover the section, with some additional vertical height available for movement.
+
+Let:
+
+- `containerHeight` = rendered height of Testimonials background container.
+- `renderedImageHeight` = rendered height of the proportional background image.
+- `overflow` = image height exceeding container height.
+- `progress` = scroll progress between 0 and 1.
+
+Calculate:
+
+```js
+const overflow = Math.max(
+  0,
+  renderedImageHeight - containerHeight
+);
+```
+
+The required vertical translation is:
+
+```js
+const translateY = -overflow * (1 - progress);
+```
+
+This produces:
+
+```text
+Progress 0.0 → translateY = -overflow
+Progress 0.5 → translateY = -overflow / 2
+Progress 1.0 → translateY = 0
+```
+
+For example, if the background image renders 400px taller than the section:
+
+```text
+0%   → -400px
+25%  → -300px
+50%  → -200px
+75%  → -100px
+100% →    0px
+```
+
+These are illustrative calculations. Follow existing Image Divider conventions where they already produce equivalent behaviour.
+
+### Requirements
+
+1. Calculate movement from the actual image/section height difference.
+2. Use the entire available movement range.
+3. Do not arbitrarily multiply the range by a small factor.
+4. Do not clamp movement to a fraction of the available overflow unless required to prevent an actual rendering defect.
+5. Preserve smooth interpolation between positions.
+6. Avoid exposing unfilled background edges.
+
+The alignment requirements take precedence over any previous Testimonials-specific movement multiplier.
+
+## 5. Ensure There Is Enough Image Height for Noticeable Parallax
+
+A background image that is only slightly taller than the container cannot move very far.
+
+For example:
+
+```text
+Section height: 900px
+Image height:   930px
+Travel range:    30px
+```
+
+Even a correct full-range calculation would produce barely noticeable movement.
+
+Inspect the current Testimonials image sizing to determine whether this is the reason the effect is too weak.
+
+### Requirements
+
+1. Use a proportional image size that covers the section.
+2. Provide enough vertical overflow for clearly visible parallax movement on desktop.
+3. Keep the image aspect ratio intact.
+4. Avoid unnecessary excessive zoom.
+5. Use the same sizing approach as the working Image Divider where possible.
+6. Preserve centre alignment at 50% progress.
+7. Do not reduce the section's height merely to create extra image overflow.
+
+The existing Testimonials section must remain taller than its carousel.
+
+If additional image scale is necessary to achieve an Image Divider-comparable travel range, apply the smallest suitable increase.
+
+The goal is a substantial, visible parallax effect, without the excessive zoom previously seen on mobile.
+
+## 6. Preserve Correct Scroll Direction
+
+Use the explicit edge alignment requirements to determine the translation.
+
+The image should move smoothly from:
+
+**Bottom aligned → Centred → Top aligned**
+
+The resulting translation must follow this exact sequence as scroll progress increases.
+
+Do not reverse the positions because an older Testimonials implementation used a different movement direction.
+
+Check the actual working Image Divider implementation and preserve consistency where compatible with these requested positions.
+
+If the Image Divider currently uses a different direction, prioritise the explicit alignment sequence for Testimonials rather than silently reversing it.
+
+## 7. Disable Testimonials Parallax on Mobile
+
+Keep the mobile behaviour established in Epic-012 Feature-002.
+
+On mobile:
+
+1. Do not apply scroll-driven image translation.
+2. Keep the image static.
+3. Preserve the current responsive image sizing.
+4. Preserve correct image coverage.
+5. Preserve the existing wave borders.
+6. Preserve the black overlay.
+7. Do not reintroduce excessive zoom.
+
+Desktop should use full parallax.
+
+Mobile should remain static.
+
+Use the existing project breakpoint that separates these behaviours.
+
+## 8. Preserve Testimonials Section Height and Padding
+
+The Testimonials section must remain taller than its carousel.
+
+Preserve the current exact vertical padding rule:
+
+```scss
+padding-block: clamp(8rem, 18vw, 9rem);
+```
+
+Requirements:
+
+1. Do not reduce the section to the carousel's height.
+2. Preserve visible space above and below the carousel.
+3. Keep the background image out of document flow.
+4. Use the actual rendered section height for parallax calculations.
+5. Avoid layout feedback loops.
+6. Keep carousel card dimensions unchanged.
+
+The parallax adjustment must not undo the section-height correction from Epic-011 Bug-010.
+
+## 9. Preserve Wave Borders
+
+Requirements:
+
+1. Preserve existing top and bottom wave shapes.
+2. Keep their height independent of the section height.
+3. Preserve the corrected mobile wave dimensions.
+4. Prevent straight background image edges from appearing.
+5. Keep adjacent section transitions seamless.
+6. Prevent white gaps and horizontal overflow.
+
+The moving background image must remain clipped inside the intended organic section boundary.
+
+## 10. Preserve Overlay and Carousel
+
+The visual layer order should remain:
+
+1. Parallax background image.
+2. Black overlay.
+3. Testimonial carousel.
+
+Preserve the existing overlay:
+
+**Black at 0.2 opacity.**
+
+Do not apply the overlay to testimonial cards.
+
+### Carousel Behaviour
+
+Do not change:
+
+- Five-second automatic advancement.
+- One-testimonial-at-a-time movement.
+- Seamless looping.
+- Automatic advancement while hovered.
+- Existing card shapes.
+- Existing typography.
+- Responsive 3/2/1 visible-card layout.
+- Existing WordPress content and image selection.
+
+Do not introduce carousel fading or flashing regressions.
+
+## 11. Performance
+
+Requirements:
+
+1. Reuse existing scroll-observation utilities.
+2. Use transform-based image movement where appropriate.
+3. Avoid causing React to rerender the carousel on every scroll frame.
+4. Recalculate dimensions only when necessary.
+5. Handle viewport resize safely.
+6. Clean up scroll listeners and observers.
+7. Respect `prefers-reduced-motion`.
+8. Preserve image loading and fallback handling.
+
+Prefer applying the changing translation to the background layer rather than the entire Testimonials section.
+
+## 12. Verification of the Parallax Range
+
+The current issue has persisted through several previous fixes.
+
+Do not mark this bug complete merely because the parallax callback is executing.
+
+Verify the actual rendered positions.
+
+### Required Desktop Checks
+
+At section scroll progress:
+
+- **0%:** image bottom aligns with section bottom.
+- **50%:** image centre aligns with section centre.
+- **100%:** image top aligns with section top.
+
+Verify intermediate movement is smooth.
+
+Also inspect the actual image overflow and translation distance.
+
+If the translation range is too small to be clearly visible, determine whether the image-sizing implementation needs adjustment.
+
+### Required Mobile Checks
+
+Confirm that:
+
+- Background remains static.
+- Image remains proportionally sized.
+- Waves are not stretched.
+- Carousel continues normally.
+- No excessive zoom returns.
+
+## Acceptance Criteria
+
+- Desktop Testimonials background visibly moves with scrolling.
+- Movement is comparable to the full Image Divider parallax effect.
+- At 0% progress, image bottom aligns with section bottom.
+- At 50% progress, image is vertically centred.
+- At 100% progress, image top aligns with section top.
+- The entire available image translation range is used.
+- Image has sufficient vertical overflow for noticeable movement.
+- No unnecessary small parallax multiplier remains.
+- No background edges become exposed.
+- Testimonials section remains taller than its carousel.
+- Exact existing vertical padding remains unchanged.
+- Mobile background remains static.
+- Mobile image scaling and wave sizing remain correct.
+- Black overlay remains at 0.2 opacity.
+- Carousel behaviour is unchanged.
+- Homepage Image Divider continues working.
+- No horizontal overflow.
+
+---
+
+# Epic-012 Bug Implementation Instructions
+
+## Preparation
+
+1. Read and follow `AGENTS.md`.
+2. Review Epic-012 Features 001, 002 and 004.
+3. Inspect the existing Home Hero boundary implementation.
+4. Inspect current logo/slogan positioning.
+5. Inspect Class Section decoration positioning and animation triggers.
+6. Inspect the working Homepage Image Divider parallax.
+7. Inspect the current Testimonials parallax implementation.
+8. Preserve all WordPress content and block identities.
+
+## Implementation Order
+
+### Bug-001
+
+1. Apply the 250px desktop diagonal displacement.
+2. Restore deeper organic wave amplitude.
+3. Group the logo and both slogans.
+4. Centre that group in the bottom third of the water section.
+5. Preserve current logo and text dimensions.
+6. Preserve the mobile Hero exactly.
+7. Verify scroll-down arrow behaviour.
+
+### Bug-002
+
+1. Identify the Kids Introduction bottom edge.
+2. Align the Leaf bottom to it.
+3. Identify the Third
+
+
+# Epic-012 — Bug-004
+
+## Bug-004 — Refine Home Hero Wave Depth, Position and Rule-of-Thirds Layout
+
+**Status:** complete
+
+**Notes:** The desktop water ends at one-third of the measured Hero width and retains its 250px slope. Peak depth at a 1440px Hero is now 30.6px, midway between approximately 3.6px and 57.6px. A padded lower third centres the stack where it fits. The narrowest desktop uses extra height to clear the wave with the existing logo and text sizes. Chrome verified seven widths and exact mobile geometry against the prior build.
+
+### Issue
+
+The Home Hero still requires some visual refinement following Bugs 001–003.
+
+The previous adjustment made the organic waves too pronounced.
+
+I now want to:
+
+1. Reduce the wave depth to a midpoint between the previous shallow version and the current deep version.
+2. Move the desktop water boundary so its bottom anchor sits one-third across the Hero's total width.
+3. Preserve the existing 250px diagonal slope.
+4. Improve the vertical positioning of the grouped logo and bilingual slogans using the rule of thirds and appropriate bottom padding.
+
+**All changes are desktop-only. Mobile must remain unchanged.**
+
+---
+
+## 1. Reduce the Organic Wave Depth
+
+### Current Problem
+
+The original diagonal boundary looked too flat.
+
+Bug-001 increased the depth of its organic waves, but the current result is too exaggerated.
+
+I want a compromise between those two versions.
+
+### Requirements
+
+1. Inspect the previous shallow wave implementation.
+2. Inspect the current deeper wave implementation.
+3. Identify the amplitude controlling the organic peaks and troughs.
+4. Set the new amplitude approximately halfway between those two values.
+5. Apply the change consistently to both inward and outward wave movement.
+6. Preserve smooth organic curves.
+7. Preserve the existing number and distribution of waves where possible.
+8. Preserve the current animation timing.
+9. Do not change the overall diagonal slope when changing wave depth.
+10. Prevent straight edges, gaps or distortions.
+
+### Suggested Calculation
+
+If the earlier and current wave amplitudes can be identified:
+
+```js
+const newAmplitude =
+  (previousAmplitude + currentAmplitude) / 2;
+```
+
+For example, if the previous amplitude was 20px and the current amplitude is 60px, use approximately 40px.
+
+These are illustrative values, not prescribed measurements.
+
+Use the actual values found in the implementation or version history.
+
+If the wave is defined using SVG control points rather than a single amplitude variable, interpolate the relevant control-point displacements from the diagonal baseline.
+
+Do not simply scale the entire SVG vertically or horizontally.
+
+### Desired Appearance
+
+The wave boundary should remain visibly organic, but its peaks and troughs should be less exaggerated than they currently are.
+
+It should look like a moderate, smooth wave rather than a dramatically uneven edge.
+
+---
+
+## 2. Change the Desktop Wave's Horizontal Anchor
+
+### Current Behaviour
+
+The desktop water section was originally configured to occupy approximately 25% of the Hero width.
+
+The diagonal boundary was subsequently adjusted so the bottom extends 250px further right than the top.
+
+I now want to change the horizontal anchor.
+
+### New Rule
+
+**The bottom edge of the wave boundary must finish exactly one-third across the entire Hero width.**
+
+The bottom boundary is now the authoritative anchor point.
+
+### Calculation
+
+Let:
+
+- `heroWidth` = the actual rendered width of the Home Hero.
+- `bottomX` = the horizontal position of the wave boundary at the bottom.
+- `topX` = the horizontal position of the wave boundary at the top.
+
+Use:
+
+```js
+const bottomX = heroWidth / 3;
+const topX = bottomX - 250;
+```
+
+### Example
+
+For a 1,440px-wide Hero:
+
+```text
+Hero width: 1440px
+
+Bottom wave anchor:
+1440 / 3 = 480px
+
+Top wave anchor:
+480 - 250 = 230px
+```
+
+Therefore:
+
+- Top boundary baseline: 230px from the left.
+- Bottom boundary baseline: 480px from the left.
+
+The organic wave peaks and troughs should oscillate around the diagonal connecting these points.
+
+### Requirements
+
+1. Set the desktop bottom boundary baseline to exactly 33.333% of the Hero width.
+2. Position the top boundary baseline 250px left of the bottom.
+3. Preserve that 250px displacement across desktop viewport widths.
+4. Calculate positions relative to the actual Hero width, not the global document width if they differ.
+5. Treat the bottom point as the primary anchor when calculating the wave geometry.
+6. Preserve the existing organic oscillation around the diagonal.
+7. Keep the full wave boundary connected from top to bottom.
+8. Avoid visible gaps between the water area and the background carousel.
+9. Preserve full water background coverage.
+10. Prevent horizontal overflow.
+
+### Important
+
+The previous 25%-width rule must no longer override this new desktop boundary geometry.
+
+The water section's visible width should now be determined by the diagonal between:
+
+- `heroWidth / 3 - 250px` at the top.
+- `heroWidth / 3` at the bottom.
+
+The underlying diagonal anchor positions are measured independently of the wave peaks and troughs.
+
+Do not move the entire Hero by 250px or incorrectly position the top point to the right of the bottom point.
+
+### Desktop Breakpoint
+
+Apply this geometry only at the established Home Hero desktop breakpoint.
+
+At narrower desktop widths, verify that the calculated top coordinate and wave amplitude remain within valid bounds.
+
+Do not silently change the 250px rule or create visible clipping. Use the existing mobile boundary behaviour below the established breakpoint.
+
+---
+
+## 3. Position Logo and Slogans Using the Rule of Thirds
+
+### Current Problem
+
+The logo and two slogans are grouped together, but their vertical position still does not look balanced.
+
+I want to use the rule of thirds so their placement feels intentional, while retaining some padding at the bottom.
+
+### Required Group
+
+Keep these elements together:
+
+1. Home Hero logo.
+2. Japanese slogan.
+3. English slogan.
+
+Preserve their current sizes and typography.
+
+### Vertical Layout
+
+Divide the Hero height conceptually into three equal horizontal regions:
+
+- Top third: 0–33.33%.
+- Middle third: 33.33–66.67%.
+- Bottom third: 66.67–100%.
+
+The logo and slogans must be contained within the bottom third.
+
+The group should be centred vertically within the usable area of that bottom third, accounting for bottom padding.
+
+### Suggested Layout
+
+Use the lower third as a dedicated layout region.
+
+```text
+┌────────────────────────────────┐
+│                                │
+│           TOP THIRD            │
+│                                │
+├────────────────────────────────┤
+│                                │
+│          MIDDLE THIRD          │
+│                                │
+├────────────────────────────────┤
+│                                │
+│             LOGO               │
+│                                │
+│        Japanese slogan         │
+│         English slogan         │
+│                                │
+│         BOTTOM PADDING         │
+└────────────────────────────────┘
+```
+
+### Requirements
+
+1. Keep all three elements in one group.
+2. Use the Hero's actual rendered height to determine the lower third.
+3. Position the group inside that lower third.
+4. Centre the group horizontally within the visible water region.
+5. Centre the group vertically within the lower-third content area.
+6. Include comfortable bottom padding.
+7. Maintain appropriate spacing between the logo and slogans.
+8. Avoid placing the group flush against the Hero's bottom edge.
+9. Avoid pushing the group so high that it no longer reads as belonging to the lower third.
+10. Preserve the existing scroll-down arrow position.
+11. Prevent overlap with the diagonal wave boundary.
+12. Ensure the entire group remains visible.
+
+### Suggested CSS Approach
+
+Use a dedicated bottom-third layout container rather than relying on arbitrary individual offsets.
+
+For example:
+
+```scss
+.home-hero__lower-third {
+  position: absolute;
+  top: 66.6667%;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: clamp(1.5rem, 3vw, 3rem);
+}
+```
+
+This is illustrative, not an instruction to replace the existing layout blindly.
+
+Account for the actual available height, the logo/slogan group's size and the shape of the sloped water section.
+
+**Bottom padding must be part of the layout calculation rather than an additional offset that causes clipping.**
+
+If the group is too tall for the available lower-third space on a shorter desktop viewport, preserve full visibility and reasonable spacing instead of allowing overlap or clipping.
+
+Do not shrink the logo or slogan text simply to force the group into an impractically small region.
+
+---
+
+## 4. Horizontal Centring Within the Water Section
+
+The water boundary slopes from its top anchor to its bottom anchor.
+
+Consequently, the usable water width varies with vertical position.
+
+Requirements:
+
+1. Centre the grouped logo and slogans within the visible water area occupied by the group.
+2. Account for the new diagonal boundary.
+3. Account for the organic peaks and troughs.
+4. Preserve a suitable safety margin between text and the wave boundary.
+5. Do not centre the content against the entire Hero viewport.
+6. Do not place the group underneath the background-carousel region.
+7. Avoid fixed horizontal offsets that only work at 1440px.
+
+Where necessary, calculate a suitable content-safe width based on the narrowest portion of the water region intersecting the group.
+
+Ensure the entire logo/slogan group remains visually within the water area.
+
+---
+
+## 5. Preserve Existing Logo and Slogan Appearance
+
+The logo and slogan sizes are correct.
+
+Do not change them.
+
+### Logo
+
+Desktop maximum width:
+
+**200px**
+
+Mobile maximum width:
+
+**120px**
+
+Preserve both existing WordPress logo styles.
+
+### Slogans
+
+Preserve the two-line structure:
+
+1. Japanese slogan.
+2. English slogan.
+
+Typography:
+
+- Japanese: Mochiy Pop P One.
+- English: Leckerli One.
+
+Requirements:
+
+1. Preserve current font sizes.
+2. Preserve current text colours.
+3. Preserve current line-height and general typography.
+4. Preserve WordPress-managed content.
+5. Keep Japanese above English.
+6. Do not introduce extra slogan lines.
+7. Do not change the Gutenberg editing controls.
+
+The requested adjustment is positioning, not typography.
+
+---
+
+## 6. Preserve Mobile Exactly
+
+No mobile Home Hero redesign is requested.
+
+Requirements:
+
+1. Preserve the current mobile water boundary.
+2. Preserve its current slope and wave depth.
+3. Preserve mobile logo size.
+4. Preserve mobile logo position.
+5. Preserve mobile slogan positions.
+6. Preserve existing mobile spacing.
+7. Preserve current font sizes.
+8. Preserve the scroll-down arrow.
+9. Do not apply the desktop one-third width rule to mobile.
+10. Do not apply the desktop 250px offset to mobile.
+
+Ensure the shared component changes do not accidentally override mobile SCSS.
+
+---
+
+## 7. Preserve Background and Scroll Functionality
+
+Do not change:
+
+- Home Hero background carousel.
+- WordPress-selected Hero images.
+- Existing animated water movement.
+- Existing Hero height.
+- Header behaviour.
+- Contact Us Jump button.
+- Scroll-down arrow animation.
+- Scroll-down arrow navigation.
+- Home Hero loading behaviour.
+
+The scroll-down arrow must remain centred relative to the overall Hero, not the water section.
+
+The revised wave boundary must not introduce unwanted horizontal overflow.
+
+---
+
+# Acceptance Criteria
+
+- Desktop wave depth is between the previous shallow and current deep versions.
+- Wave peaks and troughs remain smooth and organic.
+- Bottom boundary baseline sits at exactly one-third of the Hero width.
+- Top boundary baseline is 250px left of the bottom boundary.
+- The diagonal slope is preserved across desktop sizes.
+- Water and background carousel meet seamlessly.
+- Logo and slogans remain grouped.
+- The group occupies the lower third of the Hero.
+- It is vertically balanced with bottom padding.
+- It is horizontally centred within the visible water area.
+- Existing logo and slogan sizes remain unchanged.
+- Mobile Home Hero remains unchanged.
+- Scroll-down arrow remains centred and functional.
+- No clipping, background gaps or horizontal overflow.
+- No WordPress content or setting changes.
+
+---
+
+# Implementation Instructions
+
+1. Read and follow `AGENTS.md`.
+2. Review Epic-012 Feature-001 and Bugs 001–003.
+3. Inspect the current Home Hero wave geometry.
+4. Recover the original shallow wave amplitude from existing version history where available.
+5. Calculate a suitable midpoint between old and current amplitudes.
+6. Update the diagonal boundary to anchor its bottom at `heroWidth / 3`.
+7. Keep the top boundary 250px to the left.
+8. Adjust the shared wave path calculation without distorting the water animation.
+9. Inspect the existing grouped logo/slogan wrapper.
+10. Introduce a stable lower-third layout region.
+11. Centre the group vertically within that region with bottom padding.
+12. Centre the group horizontally within the actual visible water area.
+13. Preserve current logo and slogan dimensions.
+14. Preserve the mobile layout.
+15. Preserve the scroll-down arrow.
+16. Verify the result at multiple desktop viewport sizes.
+17. Run relevant builds and focused regression checks.
+18. Update Bug-004 in `src/vibe/epics/epic-012/bugs.txt`.
+
+## Testing
+
+Test at:
+
+- 320px.
+- 375px.
+- 430px.
+- 768px.
+- 1024px.
+- 1440px.
+- 1920px.
+
+Pay particular attention to:
+
+- The one-third bottom boundary position.
+- The 250px diagonal offset.
+- The reduced organic wave amplitude.
+- The grouped content's position within the bottom third.
+- Adequate bottom padding.
+- Text clearance from the sloped wave boundary.
+- Behaviour on shorter desktop viewports.
+- No changes to mobile.
+- No horizontal overflow.
+
+Where visual browser testing is available, inspect the rendered Hero rather than only verifying SCSS values.
+
+## WordPress Integration
+
+No manual WordPress changes are required.
+
+Preserve the existing Home Hero block and saved content.
+
+## Completion Report
+
+Report:
+
+1. Previous and new wave-amplitude values, where identifiable.
+2. How the one-third bottom anchor was calculated.
+3. Confirmation that the 250px slope remains.
+4. How the bottom-third content layout was implemented.
+5. Files modified.
+6. Tests performed.
+7. Any remaining limitations.
+
+**Scope:** Implement Epic-012 Bug-004 only. Do not modify unrelated components or begin Epic-013.
+
+# Epic-012 — Bug-005
+
+## Bug-005 — Move Home Hero Logo and Slogans Up by 70px
+
+**Status:** complete
+
+**Notes:** The desktop stack moves up 70px at its original horizontal position wherever the wave and Header allow the full offset. Chrome measured the lift at 1280px, 1440px, and 1920px, and verified the original placement at tighter desktop widths and on mobile. Internal spacing, wave geometry, and the scroll arrow matched the baseline.
+
+### Issue
+
+The Home Hero's wave geometry, logo sizing and slogan layout are now correct.
+
+However, the grouped logo and slogans are positioned slightly too close to the bottom of the Hero's water section.
+
+I want to increase the spacing beneath the group by moving it approximately **70px upwards**.
+
+This adjustment applies only to desktop.
+
+## 1. Adjust Vertical Position
+
+The existing content group contains:
+
+1. Home Hero logo.
+2. Japanese slogan.
+3. English slogan.
+
+Move this entire group upwards by approximately 70px from its current position.
+
+### Requirements
+
+1. Move the complete group together.
+2. Preserve the relative spacing between the logo and both slogans.
+3. Preserve horizontal centring within the water section.
+4. Preserve the existing lower-third positioning system.
+5. Increase the visual clearance beneath the content.
+6. Keep the complete group visible.
+7. Prevent overlap with the Header or wave boundary.
+8. Do not change individual element positions independently.
+
+### Implementation
+
+Prefer adjusting the existing lower-third layout's bottom padding or positioning offset rather than introducing multiple transforms.
+
+For example, if the current layout uses a bottom offset:
+
+```scss
+.home-hero__content-group {
+  bottom: calc(var(--existing-bottom-offset) + 70px);
+}
+```
+
+This is illustrative. Adapt the existing layout instead of creating a conflicting positioning system.
+
+**Important:** Adding 70px of padding to a centred flex container may move its contents by only 35px. Verify that the final rendered group actually moves upwards by approximately 70px.
+
+## 2. Preserve Existing Appearance
+
+Do not change:
+
+- Logo dimensions (200px desktop, 120px mobile).
+- Japanese slogan font size.
+- English slogan font size.
+- Japanese and English fonts.
+- Slogan colours.
+- Spacing within the group.
+- Horizontal alignment.
+- Home Hero background carousel.
+- Animated water background.
+- Wave shape or depth.
+- Wave diagonal slope.
+- Wave boundary positions.
+- Scroll-down arrow.
+
+The wave's bottom anchor must remain at one-third of the Hero width, with its top anchor 250px to the left.
+
+## 3. Preserve Mobile
+
+The mobile Home Hero is already correct.
+
+Requirements:
+
+1. Do not move the mobile logo.
+2. Do not move the mobile slogans.
+3. Do not add 70px to mobile padding.
+4. Preserve all existing mobile dimensions and spacing.
+
+Apply this change only at the existing desktop breakpoint.
+
+## 4. Responsive Desktop Behaviour
+
+Verify the new spacing on different desktop viewport sizes.
+
+Requirements:
+
+1. Move the group upwards by approximately 70px.
+2. Preserve sufficient clearance from the Header.
+3. Keep the group visually associated with the bottom third.
+4. Prevent clipping on shorter desktop screens.
+5. Preserve the existing layout if the viewport becomes too short to accommodate the offset safely.
+
+Do not shrink the logo or slogans to accommodate this change.
+
+## Acceptance Criteria
+
+- Entire desktop logo/slogan group is approximately 70px higher.
+- Noticeably more space exists beneath the group.
+- Logo and slogans remain grouped.
+- Internal spacing is unchanged.
+- Horizontal centring is unchanged.
+- Existing logo and slogan sizes remain unchanged.
+- Wave geometry and animation remain unchanged.
+- Scroll-down arrow remains unchanged.
+- Mobile appearance remains unchanged.
+- No clipping or horizontal overflow.
+
+---
+
+# Implementation Instructions
+
+1. Read and follow `AGENTS.md`.
+2. Inspect the current Home Hero lower-third layout.
+3. Identify the positioning rule controlling the grouped logo and slogans.
+4. Adjust that rule to move the group approximately 70px upwards on desktop.
+5. Preserve the existing horizontal centring.
+6. Preserve all internal spacing.
+7. Avoid modifying the wave geometry or background animations.
+8. Verify that the actual rendered displacement is approximately 70px.
+9. Check shorter desktop viewports for clipping.
+10. Confirm mobile remains unchanged.
+11. Run relevant frontend build checks.
+12. Update Bug-005 in `src/vibe/epics/epic-012/bugs.txt`.
+
+**No WordPress changes are required.**
+
+**Scope:** Implement Epic-012 Bug-005 only. Do not modify unrelated functionality.

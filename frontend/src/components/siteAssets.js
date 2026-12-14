@@ -1,4 +1,6 @@
-const EMPTY_CLASS_DECORATIONS = Object.freeze({ palmTree: null, greenTurtle: null, surfboard: null });
+const EMPTY_CLASS_DECORATIONS = Object.freeze({
+  palmTree: null, greenTurtle: null, surfboard: null, leaf: null, flower: null,
+});
 
 export const EMPTY_SITE_ASSETS = Object.freeze({ turtle: null, classDecorations: EMPTY_CLASS_DECORATIONS });
 
@@ -25,6 +27,8 @@ export function normalizeSiteAssets(value) {
       palmTree: normalizeImageAsset(decorations?.palmTree),
       greenTurtle: normalizeImageAsset(decorations?.greenTurtle),
       surfboard: normalizeImageAsset(decorations?.surfboard),
+      leaf: normalizeImageAsset(decorations?.leaf),
+      flower: normalizeImageAsset(decorations?.flower),
     },
   };
 }

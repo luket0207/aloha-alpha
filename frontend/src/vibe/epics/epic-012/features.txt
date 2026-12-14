@@ -1,0 +1,1101 @@
+# Epic-012 — Home Hero Redesign, Testimonials Parallax and Class Decorations
+
+## Overview
+
+This Epic contains four features:
+
+- Feature-001 — Redesign the Home Hero and introduce a bilingual slogan.
+- Feature-002 — Restore desktop Testimonials parallax and correct vertical padding.
+- Feature-003 — Increase the Second Class Turtle size on desktop.
+- Feature-004 — Replace the Kids and Third Class decorative images.
+
+Continue using the existing React, SCSS, WordPress and Gutenberg architecture.
+
+Read and follow `AGENTS.md`.
+
+Preserve all existing functionality from Epics 001–011 unless explicitly changed below.
+
+---
+
+# WordPress Setup and Coding Prerequisites
+
+**Important: Feature-001 requires coding before WordPress editing.**
+
+The Home Hero currently has an existing WordPress slogan field. The new bilingual slogan requires separate Japanese and English fields, so the Gutenberg editor must be updated first.
+
+Feature-004 may also require a small shared-media configuration update if the existing asset system does not automatically resolve the two new images.
+
+## Feature-001 — WordPress Steps
+
+Once the coding prerequisites are complete:
+
+1. Open WordPress Admin.
+2. Open the Homepage.
+3. Select the existing Home Hero block.
+4. Locate the slogan editing controls.
+5. Enter the Japanese slogan in the new **Japanese Slogan** field.
+6. Enter the English slogan in the new **English Slogan** field.
+7. Preserve the selected Logo Style and existing carousel images.
+8. Save the page.
+9. Reopen the Home Hero and confirm that both slogan fields persist.
+10. Verify the Japanese text renders above the English text.
+
+The actual slogan text has not yet been supplied. Do not invent either line.
+
+If the existing slogan already contains content, preserve that value during migration and do not discard it before the new fields have been configured.
+
+## Feature-002 — WordPress Steps
+
+None.
+
+Testimonials content and image selection should remain unchanged.
+
+## Feature-003 — WordPress Steps
+
+None.
+
+The Second Class Turtle is an existing decorative image.
+
+## Feature-004 — WordPress Steps
+
+The following files already exist in the Media Library:
+
+- `leaf.png`
+- `flower.png`
+
+Reuse these assets.
+
+If the existing shared-media system can resolve their attachment references, no manual action is necessary.
+
+If explicit selection is required:
+
+1. Open the existing shared decorative-media settings.
+2. Select `leaf.png` for Kids Class.
+3. Select `flower.png` for Third Class.
+4. Save the configuration.
+5. Confirm the selections persist.
+
+Do not recreate or reupload these images.
+
+---
+
+# Feature-001 — Redesign Home Hero Layout and Add Bilingual Slogan
+
+**Status:** complete
+
+**Notes:** Both independently editable slogans are saved in WordPress and verified on the published homepage at all six target widths. The original slogan remains available as a fallback while either new field is empty.
+
+## Objective
+
+Update the Home Hero layout to use a smaller logo, a narrower left-hand water section and two distinct slogan lines.
+
+The desktop and mobile versions should have different positioning rules.
+
+Preserve the existing Home Hero functionality, background images, animations and scroll-down button.
+
+## 1. Reduce Logo Size
+
+The Home Hero currently displays a larger logo.
+
+Reduce its maximum dimensions.
+
+### Desktop
+
+The displayed logo should have a maximum width of:
+
+**200px**
+
+### Mobile
+
+The displayed logo should have a maximum width of:
+
+**120px**
+
+Requirements:
+
+1. Apply these dimensions only to the Home Hero logo.
+2. Preserve the image's original aspect ratio.
+3. Do not stretch or distort the logo.
+4. Keep the image responsive.
+5. Prevent overflow on narrow screens.
+6. Preserve the existing WordPress Logo Style selector.
+7. Continue supporting the existing Round Logo and Writing Logo choices.
+8. Do not change the Header's logo dimensions.
+9. Do not change Footer or other logo instances.
+
+For the Round Logo, use a maximum 200×200px desktop box and 120×120px mobile box.
+
+For non-square logo artwork, preserve intrinsic proportions within the corresponding maximum width and available space.
+
+## 2. Reduce the Left Water Section Width
+
+The Home Hero has an animated water section on the left.
+
+On desktop, I want this section to occupy:
+
+**25% of the entire Hero width.**
+
+The remaining 75% should retain the current background presentation.
+
+Requirements:
+
+1. Make the left water section one-quarter of the overall Hero width.
+2. Preserve existing animated water behaviour.
+3. Preserve existing background colours and wave movement.
+4. Preserve the rest of the Hero's background carousel.
+5. Ensure the transition between the water section and the remainder of the Hero still looks correct.
+6. Do not change the Hero's overall viewport-height behaviour.
+7. Do not introduce horizontal overflow.
+8. Avoid distorting the water waves.
+
+Suggested desktop structure:
+
+```text
+┌───────────────┬─────────────────────────────────────┐
+│               │                                     │
+│  WATER AREA   │                                     │
+│     25%       │      EXISTING HERO BACKGROUND       │
+│               │                 75%                 │
+│               │                                     │
+└───────────────┴─────────────────────────────────────┘
+```
+
+Use a responsive layout system rather than fixed pixel widths.
+
+### Mobile
+
+The desktop 25% constraint does not need to be forced onto mobile if it prevents the 120px logo and bilingual slogan from fitting.
+
+Requirements:
+
+1. Preserve a suitable mobile presentation.
+2. Make room for both slogan lines.
+3. Keep the water background visually consistent.
+4. Do not squeeze the text into an unreadable narrow strip.
+5. Preserve the original background and logo behaviour wherever practical.
+
+Use the smallest necessary mobile-specific layout adjustment rather than redesigning the entire Hero.
+
+## 3. Separate Logo and Slogan on Desktop
+
+The logo and slogan currently sit close together.
+
+On desktop, they should be separated vertically.
+
+### Desired Positioning
+
+- Logo: within the top third of the Hero.
+- Slogan: within the bottom third of the Hero.
+
+The two should no longer form one tightly stacked group.
+
+Requirements:
+
+1. Use the Hero's actual height as the positioning reference.
+2. Keep the logo within the upper third.
+3. Keep the slogan within the lower third.
+4. Preserve appropriate spacing from the Header and Hero boundaries.
+5. Preserve the existing horizontal alignment conventions.
+6. Do not let the slogan overlap the logo.
+7. Do not let either overlap the scroll-down arrow.
+8. Keep the water panel and content responsive.
+
+Use a stable layout arrangement such as Grid or flex positioning.
+
+Do not rely on large arbitrary absolute offsets that only work for one viewport height.
+
+## 4. Introduce Two Slogan Lines
+
+The slogan should now contain two separate lines:
+
+1. Japanese.
+2. English.
+
+The Japanese text must appear above the English text.
+
+### Gutenberg Editing
+
+Update the existing Home Hero block to support two editable fields:
+
+- Japanese Slogan.
+- English Slogan.
+
+Requirements:
+
+1. Both fields must be independently editable.
+2. Both values must be saved in WordPress.
+3. Both values must be returned through the existing frontend data integration.
+4. Both must appear in the Gutenberg editor preview.
+5. Preserve existing saved Hero content.
+6. Avoid breaking existing Home Hero blocks.
+7. Do not hardcode the slogan text in React.
+8. Do not require separate Heading blocks outside the Home Hero.
+
+Use suitable Gutenberg RichText or text controls according to the existing block structure.
+
+### Typography
+
+**Japanese Slogan**
+
+Use:
+
+`Mochiy Pop P One`
+
+**English Slogan**
+
+Use:
+
+`Leckerli One`
+
+Requirements:
+
+1. Apply the appropriate fonts independently.
+2. Keep the Japanese line above the English line.
+3. Preserve text alignment suitable for the Hero.
+4. Allow both lines to wrap naturally on smaller screens.
+5. Use responsive font sizing.
+6. Maintain readable contrast with the water background.
+7. Preserve the existing intended slogan colour treatment unless minor contrast adjustments are needed.
+
+Do not apply the Japanese heading font to the English slogan.
+
+Do not apply the English display font to the Japanese slogan.
+
+### Existing Slogan Compatibility
+
+Inspect the current Home Hero slogan attribute.
+
+If necessary, implement backward-compatible reading so existing saved content is not silently lost.
+
+Do not invent Japanese or English translations.
+
+Once both new fields are configured, the frontend should use them as the authoritative slogan content.
+
+## 5. Mobile Hero Layout
+
+On mobile:
+
+- Logo maximum width: 120px.
+- Japanese slogan first.
+- English slogan second.
+- Both slogan lines must be comfortably visible.
+
+Requirements:
+
+1. Use responsive spacing between the logo and slogans.
+2. Avoid the slogans overlapping each other.
+3. Avoid overlap with the Header.
+4. Avoid overlap with the scroll-down arrow.
+5. Keep text legible on narrow screens.
+6. Preserve the existing Hero background.
+7. Prevent horizontal overflow.
+8. Avoid forcing desktop third-based positioning if it produces excessive spacing or clipping.
+
+Allow the mobile Hero to adapt to shorter viewport heights.
+
+## 6. Preserve Scroll-Down Arrow
+
+The existing scroll-down arrow should remain horizontally centred in the overall Hero.
+
+Requirements:
+
+1. Preserve its current icon.
+2. Preserve its existing styling.
+3. Preserve its hover animation.
+4. Preserve its click behaviour.
+5. Keep it centred relative to the entire Hero, not merely the 25% water panel.
+6. Ensure the new slogan layout does not cover it.
+7. Preserve its mobile behaviour.
+
+Do not move or redesign the arrow unnecessarily.
+
+## 7. Preserve Existing Home Hero Functionality
+
+Do not change:
+
+- Background image carousel.
+- Carousel content and WordPress selection.
+- Existing Logo Style selector.
+- WordPress-managed logo images.
+- Existing water animation.
+- Global Header.
+- Contact Us Jump.
+- Scroll-down functionality.
+- General Homepage route structure.
+
+## Acceptance Criteria
+
+- Desktop logo maximum width is 200px.
+- Mobile logo maximum width is 120px.
+- Logo aspect ratio is preserved.
+- Desktop water section occupies 25% of the Hero width.
+- Desktop logo appears in the upper third.
+- Desktop slogan appears in the lower third.
+- Japanese slogan is above English slogan.
+- Japanese uses Mochiy Pop P One.
+- English uses Leckerli One.
+- Both slogan fields are editable in Gutenberg.
+- Existing Home Hero content remains compatible.
+- Scroll-down arrow remains centred.
+- Background carousel and water animations continue working.
+- Mobile layout displays both slogans without overlap.
+- Header and other logo instances remain unchanged.
+- No horizontal overflow.
+
+---
+
+# Feature-002 — Restore Desktop Testimonials Parallax
+
+**Status:** complete
+
+**Notes:** Testimonials uses shared scroll and cover geometry with visible desktop travel and a static image through 899px or with reduced motion. The carousel has the requested padding and the overlay stays at 0.2. Browser checks confirmed midpoint alignment, full coverage, and autoplay while hovered.
+
+## Objective
+
+Restore the parallax scrolling effect in the Testimonials section on desktop.
+
+Previous changes improved other aspects of the section but appear to have removed the actual parallax movement.
+
+I want the desktop background to scroll smoothly again.
+
+To simplify mobile behaviour, the Testimonials background can remain static on mobile.
+
+I also want to reduce and standardise the section's vertical padding.
+
+## 1. Restore Desktop Parallax
+
+The desktop Testimonials background should behave like the existing Image Divider parallax background.
+
+Requirements:
+
+1. Restore scroll-driven background movement.
+2. Use the existing shared parallax system where possible.
+3. Preserve correct midpoint alignment.
+4. Keep the movement smooth.
+5. Preserve the source image's aspect ratio.
+6. Ensure enough image coverage for the scrolling effect.
+7. Prevent straight background-image edges from appearing.
+8. Preserve the existing background image selected in WordPress.
+9. Preserve the black overlay at 0.2 opacity.
+10. Keep the carousel above the background and overlay.
+
+### Midpoint Behaviour
+
+When the centre of the Testimonials section aligns with the centre of the viewport, the background should be in its neutral centred position.
+
+Scrolling downward should move the background smoothly through its available parallax range.
+
+Use the existing Image Divider's intended direction and movement calculations.
+
+Do not introduce a separate background animation that runs independently of page scrolling.
+
+## 2. Remove Parallax on Mobile
+
+On mobile, disable the Testimonials background parallax.
+
+Requirements:
+
+1. Keep the background image visible.
+2. Keep the image static during scrolling.
+3. Maintain correct image proportions.
+4. Scale it to cover the visible section without excessive cropping.
+5. Preserve responsive image positioning.
+6. Keep the current wave borders.
+7. Prevent exposed image edges.
+8. Preserve the black overlay.
+9. Preserve the carousel's normal functionality.
+
+Do not disable parallax globally.
+
+The Home Page Image Divider should continue functioning as before on mobile.
+
+Only the Testimonials section should switch to a static mobile background.
+
+### Tablet and Desktop
+
+Use the existing project's responsive breakpoints.
+
+Desktop layouts should retain the parallax effect.
+
+Mobile layouts should use the static version.
+
+If the project has a tablet breakpoint, choose the behaviour that best matches the existing background dimensions without introducing a separate unnecessarily complex animation mode.
+
+## 3. Update Vertical Padding
+
+Set the Testimonials carousel content wrapper's vertical padding to:
+
+```scss
+padding-block: clamp(8rem, 18vw, 9rem);
+```
+
+Use these values exactly.
+
+Requirements:
+
+1. Apply the padding above and below the carousel.
+2. Preserve the carousel's existing horizontal alignment.
+3. Keep the Testimonials section taller than the carousel itself.
+4. Do not change carousel card dimensions.
+5. Preserve a balanced amount of background around the cards.
+6. Ensure the decorative wave boundaries do not overlap the carousel.
+7. Allow the section to expand naturally for longer content.
+
+Do not apply the padding to the background image itself.
+
+The background layer should remain independent of the normal content layout.
+
+## 4. Preserve Wave Borders
+
+The Testimonials section should retain the corrected wave implementation from the earlier Epics.
+
+Requirements:
+
+1. Preserve the top wave.
+2. Preserve the bottom wave.
+3. Keep wave depth independent of container height.
+4. Prevent mobile vertical stretching.
+5. Preserve appropriate wave orientation.
+6. Maintain seamless transitions into adjacent sections.
+7. Avoid white gaps.
+8. Prevent horizontal overflow.
+
+Do not reintroduce old Testimonials-specific wave scaling rules.
+
+## 5. Preserve Carousel Functionality
+
+Do not change:
+
+- Five-second automatic advancement.
+- One-testimonial-at-a-time progression.
+- Seamless looping.
+- Existing card shapes.
+- Existing quote and name styling.
+- Responsive 3/2/1 visible-card layout.
+- Current hover behaviour.
+- Existing WordPress content.
+- Testimonial entrance animations.
+
+The carousel must continue moving while hovered.
+
+Do not reintroduce previously fixed flashing or fading problems.
+
+## 6. Reduced Motion
+
+Respect `prefers-reduced-motion`.
+
+For users requesting reduced motion, do not run the parallax effect.
+
+The background should remain readable and properly positioned.
+
+## Acceptance Criteria
+
+- Desktop Testimonials parallax works again.
+- Background movement responds to scrolling.
+- Midpoint alignment is correct.
+- Image does not reveal straight edges.
+- Mobile Testimonials background remains static.
+- Mobile background is not excessively zoomed.
+- Image aspect ratio is preserved.
+- Carousel wrapper uses `padding-block: clamp(8rem, 18vw, 9rem)`.
+- Testimonials section remains taller than its carousel.
+- Wave geometry remains correct.
+- Black overlay remains at 0.2 opacity.
+- Carousel behaviour is unchanged.
+- Homepage Image Divider remains unchanged.
+- No horizontal overflow.
+
+---
+
+# Feature-003 — Increase Second Class Turtle Size on Desktop
+
+**Status:** complete
+
+**Notes:** The Second Class Turtle reaches 300px where the left margin and wave clearance allow it. Chrome measured the 200px-to-300px increase on wide desktop, the same destination and entrance, and matching mobile dimensions, position, angle, and opacity.
+
+## Objective
+
+Increase the Green Turtle decoration in the Second Class section by approximately 50% on desktop.
+
+The mobile version is already correct and should not change.
+
+## 1. Desktop Size Increase
+
+The Second Class decorative Turtle previously had a target height of approximately 200px.
+
+Increase its size by 50%.
+
+If its current implemented height is 200px, the new target should be:
+
+**300px tall.**
+
+Requirements:
+
+1. Inspect the current desktop Turtle dimensions.
+2. Multiply the existing size by 1.5.
+3. Preserve the image's original aspect ratio.
+4. Keep the Turtle on the left side of Second Class.
+5. Preserve its existing position and swimming destination.
+6. Avoid overlapping the main class content.
+7. Prevent horizontal overflow.
+
+This change should affect only the Green Turtle used as a decoration in Second Class.
+
+## 2. Preserve Swimming Animation
+
+The Turtle should retain its current entrance animation.
+
+Preserve:
+
+- Starting near the bottom-left.
+- Swimming upwards.
+- Finishing approximately 70% up the section.
+- Direction-facing orientation.
+- ±2° swimming wiggle.
+- Slightly angled resting position.
+- Existing entrance timing and easing.
+- Current scroll-trigger behaviour.
+
+Account for the larger image dimensions when calculating the movement trajectory.
+
+Ensure the Turtle does not clip against the top wave or leave the section unintentionally.
+
+## 3. Preserve Mobile Size
+
+Mobile must remain unchanged.
+
+Preserve:
+
+- Existing responsive width.
+- Existing introduction-relative placement.
+- Slight left offset.
+- Opacity of 0.2.
+- Current mobile animation trigger.
+- Existing movement and resting orientation.
+
+Do not let the desktop 1.5× scale affect mobile through inherited transforms or CSS.
+
+## 4. Preserve Other Turtle Components
+
+Do not change:
+
+- Homepage swimming turtle.
+- Page Links swimming turtle.
+- Classes Hero swimming turtle.
+- Existing shared swimming speed calculations.
+- Other decorative images.
+
+Use a Second Class-specific sizing modifier.
+
+## Acceptance Criteria
+
+- Second Class desktop Turtle is approximately 50% larger.
+- Desktop target height is approximately 300px if previously 200px.
+- Original image proportions are preserved.
+- Existing swimming route and resting angle remain correct.
+- Turtle does not overlap content.
+- Mobile Turtle appearance and behaviour remain unchanged.
+- Other turtle components are unaffected.
+- No horizontal overflow.
+
+---
+
+# Feature-004 — Replace Kids and Third Class Decorations
+
+**Status:** complete
+
+**Notes:** The shared Media Library resolver picked Leaf (183) and Flower (182). Chrome verified their alignment at six widths, falling entrances on desktop and mobile, and the Contact Us Surfboard. The standalone demo loaded both transparent PNGs with WordPress requests blocked.
+
+## Objective
+
+Replace two existing decorative images on the Classes page using images already available in the WordPress Media Library.
+
+Changes:
+
+- Kids Class: replace `palm-tree.png` with `leaf.png`.
+- Third Class: replace `surfboard.png` with `flower.png`.
+
+Preserve the existing animations and positioning principles while accounting for the new images' different proportions.
+
+## 1. WordPress Media Assets
+
+Use:
+
+**Kids Class**
+
+`leaf.png`
+
+**Third Class**
+
+`flower.png`
+
+Requirements:
+
+1. Use the existing WordPress Media Library attachments.
+2. Do not reupload the files.
+3. Preserve PNG transparency.
+4. Preserve original aspect ratios.
+5. Use the existing shared decorative-media resolution system.
+6. Avoid hardcoding local WordPress file URLs.
+7. Preserve static-demo media export compatibility.
+8. Do not replace source images globally.
+
+The original Palm Tree and Surfboard files may still be needed elsewhere.
+
+Do not delete them from WordPress.
+
+## 2. Kids Class — Replace Palm Tree with Leaf
+
+Replace the existing Palm Tree decoration with `leaf.png`.
+
+### Animation
+
+Preserve the current Kids Class decorative entrance.
+
+The Leaf should:
+
+1. Use the existing falling rotation.
+2. Rotate around its bottom centre.
+3. Trigger alongside the existing class decoration reveal.
+4. Preserve the established duration and easing.
+5. Remain stationary once its entrance finishes.
+
+Do not introduce a new animation.
+
+### Desktop Position
+
+Keep the Leaf on the left side of Kids Class.
+
+However, change its vertical alignment.
+
+**The bottom of the Leaf should align with the bottom of the Timetable element.**
+
+Requirements:
+
+1. Identify the actual Timetable element.
+2. Use its bottom edge as the alignment reference.
+3. Position the Leaf's bottom edge at approximately the same vertical coordinate.
+4. Preserve alignment if timetable content or height changes.
+5. Keep the Leaf in the desktop margin.
+6. Avoid overlap with the introduction, timetable or booking button.
+7. Preserve the entire Leaf where practical.
+8. Preserve the section's wave boundaries.
+
+Do not align the Leaf to the section bottom or booking button bottom.
+
+The timetable is the alignment target.
+
+### Aspect Ratio
+
+The new Leaf has different proportions from the Palm Tree.
+
+Requirements:
+
+1. Remove sizing assumptions that were specific to the Palm Tree.
+2. Preserve the Leaf's actual aspect ratio.
+3. Avoid forcing the Leaf into the Palm Tree's width and height simultaneously.
+4. Use responsive dimensions appropriate to the new image.
+5. Keep the artwork visually substantial without obscuring desktop content.
+6. Preserve the bottom-centre animation pivot.
+
+Do not blindly retain the Palm Tree's previous 90%-of-section-height target if it would make the new Leaf excessively large.
+
+### Mobile Behaviour
+
+Preserve the mobile behaviour established in Epic-011 Bug-009:
+
+1. Position the Leaf behind the introduction/content.
+2. Keep its horizontal centre aligned with the section.
+3. Align its top with the Introduction paragraph's top.
+4. Preserve 0.2 opacity.
+5. Trigger its animation alongside the Introduction.
+6. Preserve the falling rotation.
+7. Keep the complete artwork within the section where possible.
+8. Prevent horizontal overflow.
+
+Adapt the Leaf's size to its own aspect ratio.
+
+The desktop timetable-bottom alignment does not override the mobile introduction-top alignment.
+
+## 3. Third Class — Replace Surfboard with Flower
+
+Replace the Third Class decorative Surfboard with `flower.png`.
+
+### Animation
+
+Preserve the Third Class falling animation.
+
+The Flower should:
+
+1. Enter with the existing right-to-left falling rotation.
+2. Rotate around its bottom centre.
+3. Preserve the current animation duration.
+4. Preserve the current easing.
+5. Use the existing decoration reveal trigger.
+6. Remain stationary after its entrance completes.
+
+Do not create a different flower animation.
+
+### Desktop Position
+
+Keep the Flower on the right side of Third Class.
+
+Its bottom should remain at the same height as the current Surfboard's bottom.
+
+The current alignment reference is:
+
+**The bottom of the Timetable/Featured Image row.**
+
+Requirements:
+
+1. Preserve that alignment.
+2. Keep the Flower in the right margin.
+3. Use the existing row position as the reference.
+4. Preserve alignment if the row height changes.
+5. Avoid content overlap.
+6. Prevent clipping against section boundaries.
+
+### Aspect Ratio
+
+The Flower has different proportions from the Surfboard.
+
+Requirements:
+
+1. Preserve the Flower's intrinsic aspect ratio.
+2. Do not force the Surfboard's old height and width onto it.
+3. Scale appropriately to fit the available margin.
+4. Keep it visually balanced with the Class Section.
+5. Preserve the falling animation's bottom-centre pivot.
+6. Prevent unexpected clipping or overflow.
+
+The previous Surfboard was a tall, narrow decorative image.
+
+The new Flower may need different dimensions to achieve an appropriate appearance.
+
+Use the actual media dimensions rather than assumptions about its shape.
+
+### Mobile Behaviour
+
+Preserve the established mobile decorative behaviour:
+
+1. Centre the Flower horizontally and vertically within Third Class.
+2. Keep it behind normal content.
+3. Preserve 0.2 opacity.
+4. Keep it within responsive section bounds.
+5. Preserve the right-to-left falling animation.
+6. Trigger alongside the Introduction paragraph.
+7. Keep normal content fully opaque and interactive.
+8. Prevent horizontal overflow.
+
+Use the existing mobile size limits as a starting point, adjusted to preserve the Flower's proportions.
+
+## 4. Preserve Other Decorative Images
+
+Do not change:
+
+**First Class**
+
+- Shaka artwork.
+- Shaka size.
+- Shaka colour.
+- Existing desktop shake animation.
+- Existing mobile one-shot shake behaviour.
+
+**Second Class**
+
+- Green Turtle image.
+- Swimming animation.
+- Mobile behaviour.
+- Desktop size update from Feature-003.
+
+**Contact Us**
+
+- Existing Surfboard image.
+- Surfboard animation.
+- Shaka.
+- Contact Form.
+
+The Third Class image replacement must not alter the Surfboard still used by Contact Us.
+
+## 5. Preserve WordPress Editing and Static Demo
+
+Requirements:
+
+1. Preserve existing Class Section Gutenberg block identities.
+2. Preserve saved class content.
+3. Preserve timetables.
+4. Preserve featured images.
+5. Preserve image-frame choices.
+6. Preserve booking buttons.
+7. Preserve the existing class anchor IDs.
+8. Include Leaf and Flower PNGs in the static demo export.
+9. Do not rely on localhost media URLs.
+10. Do not require class content to be re-entered.
+
+These are decorative assets, not replacements for the featured images inside Class Section blocks.
+
+## Acceptance Criteria
+
+- Kids Class displays `leaf.png`.
+- Palm Tree is no longer displayed in Kids Class.
+- Leaf uses the original falling animation.
+- Desktop Leaf bottom aligns with Timetable bottom.
+- Leaf retains correct proportions.
+- Mobile Leaf remains behind the Introduction at 0.2 opacity.
+- Third Class displays `flower.png`.
+- Surfboard is no longer displayed as the Third Class decoration.
+- Flower uses the existing right-to-left falling animation.
+- Desktop Flower bottom remains aligned with the timetable/image row.
+- Flower retains correct proportions.
+- Mobile Flower remains centred behind content at 0.2 opacity.
+- Contact Us Surfboard remains unchanged.
+- First Class Shaka remains unchanged.
+- Second Class Turtle remains functional.
+- Existing WordPress content is preserved.
+- Static demo includes both new PNG assets.
+- No horizontal overflow.
+
+---
+
+# Epic-012 Implementation Workflow
+
+Use:
+
+`//completeEpic-012`
+
+Follow the existing commands and status-tracking rules in `AGENTS.md`.
+
+## Phase 1 — Inspect Existing Implementation
+
+Before making changes:
+
+1. Read `AGENTS.md`.
+2. Inspect the existing Home Hero and Gutenberg controls.
+3. Inspect the WordPress-to-React Hero data contract.
+4. Inspect the Home Hero water-panel layout.
+5. Inspect the Testimonials and Image Divider parallax implementations.
+6. Inspect the Class Section decorative components.
+7. Inspect Second Class Turtle sizing.
+8. Inspect existing Media Library asset resolution.
+9. Preserve existing page content and synced patterns.
+
+## Phase 2 — Feature-001 Coding Prerequisites
+
+1. Add separate Japanese and English slogan attributes.
+2. Update Gutenberg editing controls.
+3. Preserve existing slogan content.
+4. Update the React Home Hero.
+5. Reduce logo dimensions.
+6. Reduce the desktop water-panel width to 25%.
+7. Position the desktop logo and slogan in their respective thirds.
+8. Implement responsive mobile positioning.
+9. Preserve the scroll-down arrow.
+10. Build and verify the Gutenberg editor assets.
+
+### WordPress Handover
+
+Stop and provide exact WordPress instructions to enter both slogan lines.
+
+Do not invent or silently translate the slogan.
+
+After the fields are configured, resume feature verification.
+
+## Phase 3 — Feature-002
+
+1. Diagnose the missing desktop Testimonials parallax.
+2. Restore the working scroll-driven movement.
+3. Disable Testimonials parallax on mobile.
+4. Apply the exact padding expression.
+5. Preserve the existing carousel.
+6. Preserve mobile wave geometry.
+7. Test desktop scrolling and mobile static rendering.
+
+No WordPress handover required.
+
+## Phase 4 — Feature-003
+
+1. Increase the desktop Green Turtle size by 50%.
+2. Preserve its swimming trajectory.
+3. Preserve its destination and resting angle.
+4. Keep mobile behaviour unchanged.
+5. Test responsive boundaries and content overlap.
+
+No WordPress handover required.
+
+## Phase 5 — Feature-004
+
+1. Resolve `leaf.png` and `flower.png` from WordPress.
+2. Replace the Kids Palm Tree reference.
+3. Replace the Third Class Surfboard reference.
+4. Preserve existing entrance animations.
+5. Align Leaf bottom with Timetable bottom on desktop.
+6. Preserve Flower bottom alignment on desktop.
+7. Adjust sizing for different aspect ratios.
+8. Preserve mobile positioning and opacity.
+9. Update static-demo media references.
+10. Verify other decorative assets remain unchanged.
+
+If asset selection requires manual WordPress configuration, stop for the required handover.
+
+## Phase 6 — Integration and Regression Verification
+
+Verify:
+
+1. Home Hero desktop layout.
+2. Home Hero mobile layout.
+3. Japanese and English slogan fields.
+4. Existing Hero background and scroll-down behaviour.
+5. Testimonials desktop parallax.
+6. Testimonials mobile static background.
+7. Testimonials carousel and wave borders.
+8. Second Class desktop Turtle dimensions.
+9. Second Class mobile regression.
+10. Kids Leaf animation and alignment.
+11. Third Class Flower animation and alignment.
+12. Contact Us Surfboard regression.
+13. Static GitHub Pages demo compatibility.
+
+---
+
+# Testing Requirements
+
+Test at:
+
+- 320px.
+- 375px.
+- 430px.
+- 768px.
+- 1024px.
+- 1440px.
+
+## Feature-001
+
+Verify:
+
+- 200px desktop logo width.
+- 120px mobile logo width.
+- 25% desktop water panel.
+- Desktop upper-third logo.
+- Desktop lower-third slogan.
+- Japanese text above English.
+- Correct fonts.
+- Gutenberg field persistence.
+- No text or arrow overlaps.
+- Existing logo variations.
+- Background carousel regression.
+
+## Feature-002
+
+Verify:
+
+- Visible parallax movement on desktop.
+- Static Testimonials background on mobile.
+- Correct image scaling.
+- Exact requested vertical padding.
+- No stretched waves.
+- Carousel continues every five seconds.
+- Overlay remains correct.
+- Homepage Image Divider unchanged.
+
+## Feature-003
+
+Verify:
+
+- Desktop Turtle approximately 1.5× original size.
+- Correct image proportions.
+- Existing swimming animation.
+- Existing final destination.
+- Unchanged mobile Turtle.
+- No desktop content overlap.
+
+## Feature-004
+
+Verify:
+
+- Correct WordPress PNG files.
+- Transparent image rendering.
+- Leaf desktop bottom alignment.
+- Flower desktop bottom alignment.
+- Correct responsive sizing.
+- Existing falling animations.
+- Mobile 0.2 opacity.
+- Existing mobile entrance triggers.
+- Contact Us decorations unchanged.
+- Static demo media export.
+
+Run appropriate frontend and Gutenberg builds.
+
+Run focused tests where useful.
+
+Do not claim browser or WordPress verification unless actually performed.
+
+---
+
+# Development Constraints
+
+1. Follow `AGENTS.md`.
+2. Preserve Epics 001–011 behaviour unless explicitly changed.
+3. Keep WordPress as the source of editable content.
+4. Keep public presentation in React and SCSS.
+5. Preserve Gutenberg block identities.
+6. Preserve existing synced patterns.
+7. Reuse shared animations and components.
+8. Use existing design tokens and fonts.
+9. Preserve section wave geometry.
+10. Preserve existing WordPress Media Library files.
+11. Do not reupload existing Leaf or Flower images.
+12. Do not reset or destroy wp-env.
+13. Do not hardcode user-editable slogans.
+14. Do not alter unrelated decorative components.
+15. Respect `prefers-reduced-motion`.
+16. Keep all decorative artwork non-interactive.
+17. Preserve static-demo compatibility.
+18. Prevent horizontal overflow.
+19. Avoid unnecessary component duplication.
+
+---
+
+# Feature Tracking
+
+Update:
+
+`src/vibe/epics/epic-012/features.txt`
+
+Use the existing statuses:
+
+- not started
+- in progress
+- blocked
+- complete
+
+Follow the existing rollback and implementation history conventions.
+
+Keep separate rollback records for all four features.
+
+Do not modify unrelated Epic files.
+
+Do not add entries to `bugs.txt` unless explicitly instructed.
+
+---
+
+# Completion Report
+
+For each feature, report:
+
+1. Final status.
+2. Changes implemented.
+3. Files modified.
+4. Tests performed.
+5. Responsive verification.
+6. WordPress configuration required or completed.
+7. Any remaining limitations.
+
+For Feature-001, confirm the slogan values remain editable independently in Gutenberg.
+
+For Feature-002, confirm that desktop parallax is actually moving, rather than merely enabling a CSS class.
+
+For Feature-003, confirm that the mobile Turtle has not changed.
+
+For Feature-004, confirm that the two replacements use the correct WordPress Media Library assets and that the Contact Us Surfboard is unaffected.
+
+**Scope:** Implement Epic-012 Features 001–004 only. Do not begin Epic-013 or unrelated work.

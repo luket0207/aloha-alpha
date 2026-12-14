@@ -39,6 +39,7 @@ export default function ImageDivider({ background = false, dividerHeight: reques
   }, [dividerHeight, reference?.height]);
 
   useImageParallax({
+    background,
     bleedOffsetProperty: background ? undefined : '--aloha-image-divider-bleed-offset',
     imageHeight: image.height,
     imageRef,
@@ -47,7 +48,6 @@ export default function ImageDivider({ background = false, dividerHeight: reques
     mobileSectionHeightProperty: background ? undefined : '--aloha-image-divider-mobile-height',
     offsetProperty: '--aloha-image-divider-offset',
     onMeasureSection: background ? measureBackgroundWaves : undefined,
-    limitParallax: background,
     preferredViewportHeight: dividerHeight,
     reducedMotion,
     renderedHeightProperty: '--aloha-image-divider-rendered-height',

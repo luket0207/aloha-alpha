@@ -6,10 +6,10 @@ import { calculateTurtleHeading } from './swimmingTurtle.js';
 import './ClassDecoration.scss';
 
 const artworkByClass = {
-  kids: 'palmTree',
+  kids: 'leaf',
   'first-class': 'shaka',
   'second-class': 'greenTurtle',
-  'third-class': 'surfboard',
+  'third-class': 'flower',
 };
 
 function layoutTop(element, ancestor) {
@@ -31,7 +31,7 @@ function ClassShaka({ reducedMotion, reveal, stacked }) {
   return <Shaka className={`aloha-class-decoration__graphic${shake ? ' is-shaking' : ''}`} />;
 }
 
-export default function ClassDecoration({ classId, columnsRef, introRef, reducedMotion, reveal, sectionRef, stacked, surfaceRef }) {
+export default function ClassDecoration({ classId, introRef, reducedMotion, reveal, sectionRef, stacked, surfaceRef }) {
   const layerRef = useRef(null);
   const { classDecorations } = useSiteAssets();
   const artwork = artworkByClass[classId];
@@ -42,9 +42,7 @@ export default function ClassDecoration({ classId, columnsRef, introRef, reduced
     const layer = layerRef.current;
     const section = sectionRef.current;
     const surface = surfaceRef.current;
-    const columns = columnsRef.current;
     if (!layer || !section || !surface) return undefined;
-    const position = layer.firstElementChild;
     const inner = surface.querySelector('.aloha-class-section__inner');
     const intro = introRef.current;
     const mobile = window.matchMedia(CLASS_STACKED_LAYOUT_QUERY);
@@ -56,45 +54,60 @@ export default function ClassDecoration({ classId, columnsRef, introRef, reduced
       const center = sectionBounds.height / 2 - surfaceOffset;
       const introTop = intro ? layoutTop(intro, surface) : 0;
       const introCenter = intro ? introTop + intro.offsetHeight / 2 : center;
+      const lastParagraph = intro?.lastElementChild;
+      const introBottom = lastParagraph ? layoutTop(lastParagraph, surface) + lastParagraph.offsetHeight : center;
       const innerWidth = inner?.clientWidth ?? surface.clientWidth;
       const introNudge = Math.min(innerWidth * 0.025, 12);
-      layer.style.setProperty('--aloha-decoration-center', `${center}px`);
-      layer.style.setProperty('--aloha-decoration-max-height', `${sectionBounds.height * 0.8}px`);
       layer.style.setProperty('--aloha-decoration-intro', `${introCenter}px`);
       layer.style.setProperty('--aloha-decoration-intro-width', `${innerWidth * 0.9}px`);
       layer.style.setProperty('--aloha-decoration-intro-nudge', `${introNudge}px`);
 
-      if (artwork === 'palmTree') {
-        const desktopHeight = Math.min(sectionBounds.height * 0.9, Math.max(0, surfaceBounds.height - 16));
+      if (artwork === 'leaf') {
+        const desktopHeight = Math.min(surfaceBounds.height * 0.65, Math.max(0, introBottom - 4));
         const usableHeight = Math.max(0, surfaceBounds.height - introTop);
-        layer.style.setProperty('--aloha-palm-height', `${desktopHeight}px`);
-        layer.style.setProperty('--aloha-palm-mobile-height', `${usableHeight * 0.9}px`);
-        layer.style.setProperty('--aloha-palm-mobile-top', `${introTop}px`);
+        layer.style.setProperty('--aloha-leaf-bottom', `${surface.clientHeight - introBottom}px`);
+        layer.style.setProperty('--aloha-leaf-height', `${desktopHeight}px`);
+        layer.style.setProperty('--aloha-leaf-mobile-height', `${Math.min(usableHeight * 0.9, introBottom)}px`);
       } else if (artwork === 'greenTurtle') {
-        const radius = Math.min(surfaceBounds.height / 2, Math.hypot(position.offsetWidth, position.offsetHeight) / 2);
         const desktopTarget = sectionBounds.height * 0.3 - surfaceOffset;
-        const desktopDestination = Math.max(radius, Math.min(desktopTarget, surfaceBounds.height - radius));
-        const destination = mobile.matches ? introCenter : desktopDestination;
+        const destination = mobile.matches ? introCenter : Math.max(0, Math.min(desktopTarget, surfaceBounds.height));
         const travelX = mobile.matches
           ? Math.max(0, (surface.clientWidth / 2) - introNudge - (innerWidth * 0.12))
           : Math.min(layer.clientWidth * 0.35, 68);
         const travelY = surfaceBounds.height - destination;
         const heading = calculateTurtleHeading({ x: -travelX, y: travelY }, { x: 0, y: 0 });
+        if (!mobile.matches) {
+          const aspect = asset.width && asset.height ? asset.width / asset.height : 1;
+          // Reserve room for the rotated turtle and its 2° wiggle without moving its destination.
+          const tilt = Math.min(90, Math.abs(heading) + 2);
+          const sidewaysReach = Math.sin(tilt * Math.PI / 180);
+          const verticalRoom = 2 * Math.min(destination, surfaceBounds.height - destination);
+          const fitHeight = Math.min(
+            Math.max(0, layer.clientWidth - 2) / (aspect + sidewaysReach),
+            Math.max(0, verticalRoom - 2) / (1 + aspect * sidewaysReach),
+          );
+          layer.style.setProperty('--aloha-turtle-fit-width', `${fitHeight * aspect}px`);
+        }
         layer.style.setProperty('--aloha-turtle-destination', `${destination}px`);
         layer.style.setProperty('--aloha-turtle-start-x', `${-travelX}px`);
         layer.style.setProperty('--aloha-turtle-start-y', `${travelY}px`);
         layer.style.setProperty('--aloha-turtle-heading', `${heading}deg`);
-      } else if (artwork === 'surfboard') {
-        const rowBottom = columns ? layoutTop(columns, surface) + columns.offsetHeight : surface.clientHeight - 8;
+      } else if (artwork === 'flower') {
         const aspect = asset.width && asset.height ? asset.width / asset.height : 1;
         const sin = Math.sin(Math.PI / 12);
         const cos = Math.cos(Math.PI / 12);
         const heightByMargin = Math.max(0, layer.clientWidth - 4) / (aspect * cos + sin);
-        const heightByRow = Math.max(0, rowBottom - 4) / (cos + aspect * sin / 2);
-        const height = Math.min(sectionBounds.height * 0.75, heightByMargin, heightByRow);
-        layer.style.setProperty('--aloha-surfboard-width', `${height * aspect}px`);
-        layer.style.setProperty('--aloha-surfboard-center-shift', `${height * sin / 2}px`);
-        layer.style.setProperty('--aloha-surfboard-bottom', `${surface.clientHeight - rowBottom}px`);
+        const heightByIntro = Math.max(0, introBottom - 4) / (cos + aspect * sin);
+        const height = Math.min(sectionBounds.height * 0.75, heightByMargin, heightByIntro);
+        const width = height * aspect;
+        // The bottom corner drops below the pivot when the artwork rests at -15°.
+        const bottom = surface.clientHeight - introBottom;
+        const mobileHeight = Math.max(0, Math.min(center, surfaceBounds.height - center)) * 1.6;
+        layer.style.setProperty('--aloha-flower-width', `${width}px`);
+        layer.style.setProperty('--aloha-flower-center-shift', `${height * sin / 2}px`);
+        layer.style.setProperty('--aloha-flower-bottom', `${bottom + width * sin / 2}px`);
+        layer.style.setProperty('--aloha-flower-mobile-bottom', `${bottom}px`);
+        layer.style.setProperty('--aloha-flower-mobile-height', `${Math.min(mobileHeight, introBottom)}px`);
       }
     }
 
@@ -103,14 +116,13 @@ export default function ClassDecoration({ classId, columnsRef, introRef, reduced
       const observer = new ResizeObserver(updatePlacement);
       observer.observe(section);
       observer.observe(layer);
-      if (intro && artwork !== 'surfboard') observer.observe(intro);
-      if (columns && artwork === 'surfboard') observer.observe(columns);
+      if (intro) observer.observe(intro);
       return () => observer.disconnect();
     }
 
     window.addEventListener('resize', updatePlacement);
     return () => window.removeEventListener('resize', updatePlacement);
-  }, [artwork, asset, columnsRef, introRef, sectionRef, surfaceRef]);
+  }, [artwork, asset, introRef, sectionRef, surfaceRef]);
 
   if (!asset && !isShaka) return null;
 

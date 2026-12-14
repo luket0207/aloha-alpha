@@ -6,12 +6,20 @@
   "title": "Home Hero",
   "category": "aloha-layouts",
   "icon": "slides",
-  "description": "Homepage Hero with an editable slogan and ordered Media Library slideshow.",
+  "description": "Homepage Hero with an editable bilingual slogan and ordered Media Library slideshow.",
   "textdomain": "alohaalpha-core",
   "attributes": {
     "slogan": {
       "type": "string",
       "default": "Aloha starts here"
+    },
+    "sloganJa": {
+      "type": "string",
+      "default": ""
+    },
+    "sloganEn": {
+      "type": "string",
+      "default": ""
     },
     "logoStyle": {
       "type": "string",

@@ -5,15 +5,19 @@
   position: relative;
   width: 100vw;
   margin-inline: calc(50% - 50vw);
-  padding-block: clamp(10rem, 18vw, 14rem);
   padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
   overflow: clip;
+
+  .aloha-image-divider__media::after {
+    background-color: rgb(0 0 0 / 0.2);
+  }
 
   &__carousel {
     position: relative;
     z-index: 1;
     width: min(100%, 78rem);
     margin-inline: auto;
+    padding-block: clamp(8rem, 18vw, 9rem);
   }
 
   &__viewport {

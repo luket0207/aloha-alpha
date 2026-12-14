@@ -95,7 +95,6 @@ export default function ClassSection({ colorScheme, frame, id, paragraphs, timet
       <div className="aloha-class-section__surface" ref={surfaceRef}>
         <ClassDecoration
           classId={id}
-          columnsRef={columnsRef}
           introRef={introRef}
           reducedMotion={reducedMotion}
           reveal={revealOnLayout}
