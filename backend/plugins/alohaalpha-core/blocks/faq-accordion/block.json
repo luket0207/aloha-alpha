@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "aloha/faq-accordion",
+  "title": "FAQ Accordion",
+  "description": "An ordered list of questions and formatted answers.",
+  "category": "aloha-layouts",
+  "icon": "editor-help",
+  "textdomain": "alohaalpha-core",
+  "attributes": { "entries": { "type": "array", "default": [] } },
+  "supports": { "html": false, "multiple": false },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./editor.css",
+  "render": "file:./render.php"
+}

@@ -18,7 +18,7 @@ const MOBILE_MEDIA_QUERY = '(max-width: 899px)';
 
 export const ImageDividerReference = createContext(null);
 
-export default function ImageDivider({ background = false, dividerHeight: requestedDividerHeight, image }) {
+export default function ImageDivider({ background = false, clipWaves = true, dividerHeight: requestedDividerHeight, image }) {
   const sectionRef = useRef(null);
   const imageRef = useRef(null);
   const reducedMotion = useReducedMotion();
@@ -47,7 +47,7 @@ export default function ImageDivider({ background = false, dividerHeight: reques
     mobileMediaQuery: MOBILE_MEDIA_QUERY,
     mobileSectionHeightProperty: background ? undefined : '--aloha-image-divider-mobile-height',
     offsetProperty: '--aloha-image-divider-offset',
-    onMeasureSection: background ? measureBackgroundWaves : undefined,
+    onMeasureSection: background && clipWaves ? measureBackgroundWaves : undefined,
     preferredViewportHeight: dividerHeight,
     reducedMotion,
     renderedHeightProperty: '--aloha-image-divider-rendered-height',
@@ -75,10 +75,10 @@ export default function ImageDivider({ background = false, dividerHeight: reques
         '--aloha-image-divider-image-aspect-ratio': imageAspectRatio,
       }}
     >
-      <WaveClipPath id={clipId} path={mask} />
+      {clipWaves && <WaveClipPath id={clipId} path={mask} />}
       <div
         className="aloha-image-divider__media"
-        style={{ clipPath: `url(#${clipId})` }}
+        style={clipWaves ? { clipPath: `url(#${clipId})` } : undefined}
       >
         <img
           alt={image.alt}

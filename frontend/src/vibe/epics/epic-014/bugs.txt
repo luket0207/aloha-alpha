@@ -1,0 +1,1605 @@
+# Epic-014 — Bug-001
+
+## Bug-001 — FAQs Light Blue Theme, Chevron Sizing and Organic Hover Effects
+
+**Status:** complete
+
+**Notes:** The FAQs page and Contact Us wave underlay use shared Light Blue. FAQ chevrons render at 80% inside the existing circles. Separators and answers use the requested `#1B4672`. The Square Frame clip path shapes the Cream hover and keyboard-focus layer, and question text stays free of hover underlines. Chrome verified all six requested widths, multiline questions, keyboard and touch interaction, and reduced motion. Production and static builds, 11 focused tests and the offline static preview passed.
+
+### Issue
+
+I want to improve the visual appearance of the FAQs page.
+
+There are six changes required:
+
+1. Change the FAQs page background from Cream to Light Blue.
+2. Make the Font Awesome chevrons slightly smaller, without changing their surrounding circles.
+3. Change the lines separating FAQ questions to Dark Blue.
+4. Change all FAQ answer text to Dark Blue.
+5. Remove the existing underline hover effect from accordion questions.
+6. Introduce a full-width Cream hover background with gently wavy, organic edges.
+
+The existing accordion functionality, animations, typography and WordPress editing must remain unchanged.
+
+---
+
+## 1. Change FAQs Page Background to Light Blue
+
+The page currently uses the Cream colour scheme.
+
+Change the main FAQs page background to:
+
+**Light Blue — `#98DBE9`**
+
+### Requirements
+
+1. Use the existing global Light Blue design token.
+2. Apply the colour to the entire main FAQs page area.
+3. Ensure the background extends across the full viewport width.
+4. Preserve existing page dimensions and padding.
+5. Preserve the current FAQ title and accordion layout.
+6. Preserve responsive styling.
+7. Ensure Light Blue extends behind the Contact Us top wave.
+8. Prevent any white or Cream gaps between the sections.
+9. Do not change the Cream theme used elsewhere on the website.
+
+### Preserve Page Title
+
+The page title must remain:
+
+`よくあるご質問（FAQs)`
+
+Typography:
+
+**Yusei Magic**
+
+Preserve its existing size, alignment and semantic H1 element.
+
+---
+
+## 2. Reduce the Chevron Icon Size
+
+The wavy-circle buttons on the left of each question are already correct.
+
+I want to make the chevrons inside them slightly smaller.
+
+### Requirements
+
+1. Reduce the Font Awesome chevron size to approximately 80% of its current rendered size.
+2. Preserve the existing circle dimensions.
+3. Preserve the existing organic circle shape.
+4. Preserve the circle's Dark Blue background: `#1B4672`.
+5. Preserve the chevron's Cream colour: `#F1FFFA`.
+6. Keep the chevron centred both horizontally and vertically.
+7. Preserve the existing open/close rotation animation.
+8. Preserve the circle's existing hover animation.
+9. Preserve current animation durations and easing.
+10. Preserve the button's clickable and touch-target dimensions.
+
+### Important
+
+Only the chevron icon should change size.
+
+Do not reduce the surrounding circle or adjust its position.
+
+The smaller chevron should remain centred in exactly the same circle.
+
+Do not globally modify Font Awesome chevrons used in other website components.
+
+---
+
+## 3. Change FAQ Separator Lines to Dark Blue
+
+The horizontal lines separating FAQ entries should use:
+
+**Dark Blue — `#1B4672`**
+
+### Requirements
+
+1. Change the colour of all existing FAQ separator lines.
+2. Use the existing global Dark Blue design token.
+3. Preserve their current thickness.
+4. Preserve their current position.
+5. Preserve existing line lengths.
+6. Preserve the current spacing between questions.
+7. Ensure the lines are visible against the Light Blue background.
+8. Avoid adding duplicate dividers.
+
+Only the separator colour should change.
+
+---
+
+## 4. Change Answer Text to Dark Blue
+
+The text inside expanded FAQ answers should use:
+
+**Dark Blue — `#1B4672`**
+
+### Requirements
+
+1. Apply Dark Blue to all FAQ answer text.
+2. Preserve the Zen Maru Gothic body font.
+3. Preserve the existing answer font size.
+4. Preserve existing line height.
+5. Preserve paragraph spacing.
+6. Preserve bold and italic formatting.
+7. Preserve links and other supported answer formatting.
+8. Ensure link styling remains distinguishable.
+9. Maintain accessible text contrast.
+10. Do not modify the actual answer content.
+
+Question headings should continue using Yusei Magic.
+
+The automatically generated bold `Q.` prefix should remain unchanged.
+
+---
+
+## 5. Remove the Underline Question Hover Effect
+
+The question text currently gains an underline when hovered.
+
+I want this removed completely.
+
+### Requirements
+
+1. Remove the existing question text underline on hover.
+2. Remove any underline animation.
+3. Remove underline-related pseudo-elements.
+4. Ensure the underline does not appear when a question is expanded.
+5. Ensure the underline does not appear during keyboard focus.
+6. Preserve the normal question text styling.
+7. Preserve existing question alignment.
+8. Do not replace the underline with another text decoration.
+
+The question's hover feedback should come from the background of the entire question header.
+
+---
+
+## 6. Add a Full-Width Background Hover Effect
+
+When the user hovers over an accordion question, I want the whole question header to receive a background colour.
+
+### Hover Colour
+
+**Cream — `#F1FFFA`**
+
+### Normal State
+
+The question header should blend naturally into the Light Blue page background.
+
+### Hover State
+
+An organic Cream background should appear behind the entire question.
+
+The background should cover:
+
+- The existing wavy-circle button.
+- The automatic bold `Q.` prefix.
+- The question text.
+- The remaining available width of the question header.
+
+### Requirements
+
+1. Apply the hover effect to the entire question header, not just the text.
+2. Make the hover background span the full available accordion width.
+3. Preserve existing horizontal and vertical padding.
+4. Keep the question and chevron above the hover background.
+5. Use a smooth transition between normal and hovered states.
+6. Use approximately 200–300ms for the hover transition.
+7. Preserve the existing question row height.
+8. Preserve spacing between accordion entries.
+9. Keep the entire question header clickable.
+10. Do not modify the expanded answer panel's background unnecessarily.
+11. Avoid layout shifts when entering or leaving the hover state.
+
+The background should animate smoothly into view rather than appearing abruptly.
+
+---
+
+## 7. Give the Hover Background Organic Wavy Edges
+
+The new hover background should not be a rectangular box.
+
+It should have the same general organic design language as the other irregular shapes used throughout the website.
+
+### Visual References
+
+Inspect and reuse the styling principles from:
+
+- Square Frame.
+- Testimonials section wave boundaries.
+- Existing organic shape and wave utilities.
+
+### Desired Appearance
+
+The whole accordion question header should appear to sit on a softly irregular Cream shape when hovered.
+
+The perimeter should have gently flowing waves rather than perfectly straight edges.
+
+### Requirements
+
+1. Apply a wavy organic perimeter to the entire hover background.
+2. Include subtle peaks and troughs along its edges.
+3. Preserve smooth, natural curves.
+4. Avoid exaggerated wave amplitude.
+5. Avoid sharp angles.
+6. Avoid a standard rectangle.
+7. Avoid relying only on `border-radius`.
+8. Ensure the shape adapts to different question lengths.
+9. Support questions that wrap over multiple lines.
+10. Preserve adequate spacing between adjacent accordion entries.
+11. Prevent the organic edges from being clipped.
+12. Keep the background visually consistent across different viewport widths.
+
+### Implementation Approach
+
+Prefer reusing the existing organic SVG mask or clip-path implementation from the Square Frame or related components.
+
+If the existing shapes cannot accommodate wide, shallow question rows, create a suitable reusable variation using the same organic geometry.
+
+Suggested structure:
+
+```text
+FAQ Question Header
+│
+├── Organic Hover Background
+│   └── Cream #F1FFFA
+│
+└── Foreground Content
+    ├── Existing Wavy Circle
+    │   └── Smaller Font Awesome Chevron
+    ├── Bold Q.
+    └── Question Text
+```
+
+### Important
+
+Apply the organic shape only to the decorative background layer.
+
+Do not:
+
+- Distort the question text.
+- Rotate the question header.
+- Stretch the chevron.
+- Rotate the entire background and content together.
+- Change the header's width on hover.
+- Change the header's height on hover.
+- Introduce additional layout movement.
+
+The organic shape must remain independent of the existing chevron animations.
+
+---
+
+## 8. Preserve the Existing Circle Hover Animation
+
+The circle already behaves exactly how I want it to.
+
+Do not change:
+
+- Circle shape.
+- Circle dimensions.
+- Dark Blue background.
+- Existing hover rotation.
+- Existing hover scaling.
+- Existing animation timing.
+- Existing animation easing.
+- Existing transform origin.
+- Existing clickable area.
+
+Only reduce the size of the chevron inside it.
+
+The new organic header hover background must animate independently of the circle.
+
+For example, the circle should still perform its original hover animation while the Cream background smoothly appears behind the whole question.
+
+---
+
+## 9. Preserve Accordion Functionality
+
+The existing accordion functionality must remain unchanged.
+
+### Initial State
+
+The first question should be expanded by default.
+
+### Opening Another Question
+
+When a new question opens:
+
+1. The previously expanded question collapses.
+2. The selected question expands.
+3. The answer becomes visible.
+4. The chevron changes orientation.
+
+### Closing a Question
+
+Clicking the currently expanded question should collapse it.
+
+### Preserve
+
+- Existing opening animations.
+- Existing closing animations.
+- Existing animation timings.
+- Existing chevron rotation.
+- Automatic `Q.` prefixes.
+- Existing question/answer spacing.
+- Existing FAQ order.
+- WordPress editing.
+- Adding and removing FAQ entries.
+
+### Hover on Expanded Questions
+
+The new organic background hover should also work when the question is already expanded.
+
+Do not reintroduce the text underline in either state.
+
+---
+
+## 10. Keyboard Accessibility and Mobile Behaviour
+
+### Keyboard
+
+Requirements:
+
+1. Preserve existing keyboard navigation.
+2. Preserve `aria-expanded`.
+3. Preserve Enter and Space activation.
+4. Preserve visible focus indication.
+5. Use an appropriate organic background highlight for keyboard focus where practical.
+6. Do not remove the focus outline when removing text underlines.
+
+### Mobile
+
+Mobile devices do not always support hover.
+
+Requirements:
+
+1. Preserve touch interaction.
+2. Preserve the existing accordion animation.
+3. Preserve the wavy-circle controls.
+4. Keep chevrons appropriately sized and centred.
+5. Maintain accessible touch targets.
+6. Avoid unwanted persistent hover states.
+7. Preserve the organic background for focus or selected states where appropriate.
+8. Prevent horizontal overflow.
+
+### Reduced Motion
+
+Respect `prefers-reduced-motion`.
+
+Disable or minimise decorative transitions when requested without affecting accordion functionality.
+
+---
+
+## 11. Preserve the Contact Us Wave Transition
+
+The FAQs page appears directly above the Contact Us section.
+
+The Light Blue background must integrate with the existing Contact Us top wave.
+
+### Requirements
+
+1. Preserve the Contact Us Green background.
+2. Preserve its existing wave shape.
+3. Allow Light Blue to show behind the transparent parts of the Contact Us wave.
+4. Prevent exposed white or Cream gaps.
+5. Preserve mobile wave dimensions.
+6. Avoid introducing additional competing waves.
+
+Do not alter Contact Us content or functionality.
+
+---
+
+## 12. Preserve WordPress Integration
+
+Do not change:
+
+- FAQ Accordion Gutenberg block identity.
+- Existing FAQ questions.
+- Existing FAQ answers.
+- Question ordering.
+- Add Question functionality.
+- Remove Question functionality.
+- Existing validation.
+- FAQs page title.
+- `/faqs/` route.
+- Header navigation label `FAQs`.
+
+These are frontend styling changes only.
+
+No manual WordPress configuration should be necessary.
+
+---
+
+# Acceptance Criteria
+
+- FAQs page background is Light Blue `#98DBE9`.
+- Page title remains unchanged.
+- Page title uses Yusei Magic.
+- Chevron circles remain Dark Blue `#1B4672`.
+- Chevron circles retain their current dimensions and animations.
+- Chevron icons are approximately 20% smaller.
+- Chevron icons remain centred.
+- Chevron colour remains Cream `#F1FFFA`.
+- FAQ separator lines are Dark Blue `#1B4672`.
+- FAQ answer text is Dark Blue `#1B4672`.
+- Answer typography remains Zen Maru Gothic.
+- Question typography remains Yusei Magic.
+- Existing question underline hover effect is removed.
+- Hovering highlights the entire question header.
+- Hover background is Cream `#F1FFFA`.
+- Hover background has gently wavy organic edges.
+- Organic appearance matches the site's established design.
+- Hover transitions are smooth.
+- Question dimensions do not change on hover.
+- Existing wavy-circle hover behaviour remains unchanged.
+- Existing accordion functionality remains unchanged.
+- First question remains expanded on initial load.
+- Keyboard and mobile interaction remain functional.
+- Contact Us wave transitions seamlessly.
+- Existing WordPress content remains unchanged.
+- GitHub Pages demo reflects the new styling.
+- No horizontal overflow.
+
+---
+
+# Implementation Instructions
+
+## Preparation
+
+1. Read and follow `AGENTS.md`.
+2. Review Epic-014 Feature-001.
+3. Inspect the current FAQs page and accordion styling.
+4. Inspect existing question underline hover effects.
+5. Inspect the wavy-circle controls.
+6. Inspect the Square Frame organic shape.
+7. Inspect the existing Testimonials wave geometry.
+8. Inspect the Contact Us top wave.
+
+## Implementation
+
+1. Change the FAQs page background to the global Light Blue token.
+2. Reduce only the FAQ Font Awesome chevron icons to approximately 80% of their previous size.
+3. Preserve circle dimensions and animations.
+4. Change FAQ separator lines to Dark Blue.
+5. Change answer text to Dark Blue.
+6. Remove all accordion question underline hover styling.
+7. Implement a full-width Cream hover background.
+8. Give the background gently wavy organic edges.
+9. Reuse existing organic shape utilities where practical.
+10. Keep background and question foreground layers independent.
+11. Preserve existing accordion opening and closing functionality.
+12. Preserve keyboard accessibility.
+13. Ensure Light Blue continues behind the Contact Us wave.
+14. Run relevant frontend tests and build checks.
+15. Update Bug-001 in `src/vibe/epics/epic-014/bugs.txt`.
+
+## Responsive Testing
+
+Test at:
+
+- 320px.
+- 375px.
+- 430px.
+- 768px.
+- 1024px.
+- 1440px.
+
+Verify:
+
+1. Correct Light Blue page background.
+2. Smaller chevron icons.
+3. Unchanged wavy-circle dimensions.
+4. Correct Dark Blue separator lines.
+5. Correct Dark Blue answer text.
+6. No question underlines.
+7. Full-width organic Cream hover background.
+8. Smooth hover transitions.
+9. Multiline question behaviour.
+10. Existing accordion open/close behaviour.
+11. Existing circle animations.
+12. Keyboard focus.
+13. Mobile tapping.
+14. Contact Us background transition.
+15. No layout shifts or horizontal overflow.
+
+Do not claim browser verification unless the actual rendered result was inspected.
+
+---
+
+# WordPress Setup
+
+No manual WordPress changes are required.
+
+Preserve all existing FAQ content and Gutenberg attributes.
+
+---
+
+# Tracking
+
+Update:
+
+`src/vibe/epics/epic-014/bugs.txt`
+
+Replace the previous Bug-001 specification with this revised version.
+
+Preserve the existing bug ID, status history and rollback records.
+
+Do not create a duplicate Bug-001 entry.
+
+## Completion Report
+
+Report:
+
+1. FAQs background colour change.
+2. Chevron size adjustment.
+3. Separator and answer text colour changes.
+4. Removal of underline hover styling.
+5. Organic hover background implementation.
+6. Shared components or utilities reused.
+7. Files modified.
+8. Tests performed.
+9. Responsive verification.
+10. Remaining limitations.
+
+**Scope:** Implement Epic-014 Bug-001 only. Do not modify Bug-002 or unrelated functionality.
+
+
+
+# Epic-014 — Bug-002
+
+## Bug-002 — LINE Friend Section Width, Background Opacity, Padding and QR Size
+
+**Status:** complete
+
+**Notes:** The LINE band now shares the Header's 1rem gutters and 1080px maximum width. The band and wave edges use `#F1FFFADD`, the heading uses `#1B4672`, and padding is `clamp(2rem, 18vw, 4rem)`. The foreground returns to full opacity after its entrance, and the proportional QR uses a 220×220px box. Chrome verified all six requested widths, contact-wave continuity, desktop parallax, mobile static imagery and local QR decoding. The offline demo also passed desktop and mobile checks.
+
+### Issue
+
+The LINE Friend Section is generally correct, but I want five visual refinements:
+
+1. Constrain the content section to the same horizontal gutters as the Header navigation.
+2. Change the title to Dark Blue.
+3. Make the content background semi-transparent while keeping foreground content fully opaque.
+4. Reduce vertical padding to `clamp(2rem, 18vw, 4rem)`.
+5. Set the QR code display size to 220×220px.
+
+Preserve the existing background image, parallax, organic waves, entrance animation and WordPress editing functionality.
+
+---
+
+## 1. Constrain the Content Band to Navigation Gutters
+
+The content section currently spans the entire viewport width.
+
+I want it narrower, using the same left and right gutters as the Header navigation.
+
+### Requirements
+
+1. Inspect the Header navigation's existing container width.
+2. Reuse its horizontal gutter and max-width system.
+3. Centre the LINE content band horizontally.
+4. Preserve equal left and right margins.
+5. Make the width responsive.
+6. Avoid unrelated hardcoded pixel margins.
+7. Preserve the organic wave shape.
+8. Prevent horizontal overflow.
+9. Preserve existing content alignment.
+
+### Important
+
+Only the semi-transparent content band should become narrower.
+
+The photographic background must continue to cover the full LINE section width.
+
+### Desired Structure
+
+```text
+FULL-WIDTH PHOTO BACKGROUND
+
+    ┌─────────────────────────────┐
+    │                             │
+    │      LINEで友だち追加!        │
+    │                             │
+    │          [QR CODE]          │
+    │                             │
+    └─────────────────────────────┘
+
+    ↑                             ↑
+    Same gutters as Header navigation
+```
+
+The actual content band should have organic wavy boundaries, not rectangular edges.
+
+---
+
+## 2. Change Title Colour
+
+Change the LINE section heading to:
+
+**Dark Blue — `#1B4672`**
+
+### Requirements
+
+1. Use the existing Dark Blue design token.
+2. Preserve Yusei Magic.
+3. Preserve the current font size.
+4. Preserve centre alignment.
+5. Preserve existing title-to-QR spacing.
+6. Preserve WordPress editing.
+7. Do not change the text itself.
+
+Title:
+
+`LINEで友だち追加!`
+
+Do not modify other Japanese headings.
+
+---
+
+## 3. Make the Content Background Semi-Transparent
+
+Change the content band's background to:
+
+**`#F1FFFADD`**
+
+This is Cream at approximately 86.7% opacity.
+
+The photograph behind the band should be faintly visible.
+
+### Requirements
+
+1. Use exactly `#F1FFFADD`.
+2. Apply it to the content band's background layer.
+3. Preserve the current organic wavy boundary.
+4. Apply the same background colour to the wave edges.
+5. Keep the heading fully opaque.
+6. Keep the QR image fully opaque.
+7. Preserve the foreground entrance animation.
+8. Avoid applying transparency to the entire container.
+9. Prevent unwanted transparency differences between the band and its waves.
+10. Avoid rectangular remnants behind the organic shape.
+
+### Correct Approach
+
+Use:
+
+```scss
+.line-friend__content-band {
+  background-color: #F1FFFADD;
+}
+```
+
+Do not use:
+
+```scss
+.line-friend__content-band {
+  opacity: 0.87;
+}
+```
+
+The latter would also reduce the opacity of the title and QR code.
+
+### Layering
+
+```text
+Full-Width Background Photograph
+             |
+             v
+Semi-Transparent Wavy Band
+        #F1FFFADD
+             |
+             v
+Fully Opaque Heading
+         #1B4672
+             |
+             v
+Fully Opaque QR Code
+```
+
+The band must remain visible independently of the content's entrance animation.
+
+---
+
+## 4. Reduce Vertical Padding
+
+The previous content-band padding was:
+
+```scss
+padding-block: clamp(8rem, 18vw, 9rem);
+```
+
+Replace it with:
+
+```scss
+padding-block: clamp(2rem, 18vw, 4rem);
+```
+
+**Use the new expression exactly.**
+
+### Requirements
+
+1. Apply the padding above and below the title/QR content.
+2. Preserve balanced vertical spacing.
+3. Retain the current horizontal padding and gutters.
+4. Preserve spacing between the heading and QR code.
+5. Allow the section to become shorter naturally.
+6. Do not introduce a fixed height that overrides the new padding.
+7. Prevent the organic waves from overlapping the content.
+8. Keep wave depth independent of section height.
+9. Avoid unnecessary empty vertical space.
+10. Preserve responsive behaviour.
+
+### Important
+
+Inspect any existing `min-height`, fixed height or oversized padding wrappers that may prevent the section from becoming shorter.
+
+The content section should respond to the new padding rather than retaining its previous large height.
+
+Do not apply the new padding to the background image layer.
+
+---
+
+## 5. Set QR Code to 220×220px
+
+Set the QR code's displayed dimensions to:
+
+**220px wide × 220px tall**
+
+### Requirements
+
+1. Use a 220×220px display box.
+2. Centre it horizontally within the content band.
+3. Preserve the QR code's original aspect ratio.
+4. Use `object-fit: contain`.
+5. Do not crop or stretch the QR code.
+6. Keep the actual QR image fully opaque.
+7. Preserve clean, sharp rendering.
+8. Preserve suitable quiet space around the QR code.
+9. Keep it within the viewport on smaller screens.
+10. Preserve its WordPress Media Library reference.
+
+### Responsive Sizing
+
+220×220px should be the normal intended size on desktop and mobile.
+
+On exceptionally narrow screens, allow proportional reduction to avoid overflow.
+
+Illustrative styling:
+
+```scss
+.line-friend__qr {
+  display: block;
+  width: 220px;
+  height: 220px;
+  max-width: 100%;
+  object-fit: contain;
+  margin-inline: auto;
+}
+```
+
+If the QR image is not square, preserve its proportions within the 220×220px display area.
+
+Do not stretch the source artwork to make it square.
+
+### Accessibility
+
+Preserve the existing QR alternative text.
+
+Do not modify the QR image itself.
+
+---
+
+## 6. Preserve Organic Wave Borders
+
+The content band already has wavy edges.
+
+Requirements:
+
+1. Preserve the existing organic shape.
+2. Adjust its width to match the narrower content band.
+3. Use `#F1FFFADD` throughout the band and wave edges.
+4. Preserve existing wave depth.
+5. Preserve responsive wave proportions.
+6. Prevent stretched SVGs.
+7. Prevent gaps between wave edges and the main band.
+8. Prevent clipping of the title or QR code.
+
+Do not leave full-viewport-width wave pseudo-elements attached to the narrower content band.
+
+---
+
+## 7. Preserve Background Image and Parallax
+
+Do not change:
+
+- Background Media Library selection.
+- Background image sizing.
+- Desktop parallax.
+- Mobile static background.
+- Background clipping.
+- Background image overlay.
+- Section's overall full-width photographic background.
+
+The new content dimensions must not introduce exposed image edges during parallax movement.
+
+Recalculate background coverage only if the resulting section-height change requires it, using the existing shared parallax system.
+
+---
+
+## 8. Preserve Entrance Animation
+
+The title and QR code should continue their established downward entrance animation.
+
+Preserve:
+
+1. Existing Access Map-based trigger conditions.
+2. Existing downward movement.
+3. Existing easing.
+4. Existing timing.
+5. Existing fade-in.
+6. Existing scroll-direction behaviour.
+7. Existing reset behaviour.
+8. Reduced-motion support.
+
+### Important
+
+Do not fade the semi-transparent content band along with the heading and QR.
+
+Only the foreground content should perform the existing entrance animation.
+
+Once the animation completes, the title and QR code must be fully opaque.
+
+---
+
+## 9. Preserve Adjacent Section Transitions
+
+The LINE section remains below Access Map and above Contact Us.
+
+Requirements:
+
+1. Preserve Access Map's wave transition.
+2. Preserve Contact Us top wave.
+3. Preserve appropriate background underlays.
+4. Prevent white gaps.
+5. Prevent straight background seams.
+6. Preserve future-section compatibility.
+7. Keep the full-width photographic background independent of the narrower content band.
+
+Do not hardcode the LINE component to assume Contact Us will always be its next sibling.
+
+---
+
+## 10. Preserve WordPress Integration
+
+Do not change:
+
+- LINE Friend Section Gutenberg block identity.
+- Editable title.
+- QR Media Library selection.
+- Background Media Library selection.
+- Saved media references.
+- Existing editor preview.
+- Homepage section order.
+
+These are frontend visual adjustments only.
+
+No manual WordPress configuration is required.
+
+---
+
+# Acceptance Criteria
+
+- Content band uses the Header navigation's horizontal gutters.
+- Band is centred.
+- Background photograph remains full viewport width.
+- Heading colour is Dark Blue `#1B4672`.
+- Heading font remains Yusei Magic.
+- Band background uses exactly `#F1FFFADD`.
+- Background image is faintly visible through the band.
+- Title is fully opaque.
+- QR code is fully opaque.
+- Organic wave edges retain the same transparency as the band.
+- Vertical padding is exactly `clamp(2rem, 18vw, 4rem)`.
+- Reduced padding results in a shorter content section.
+- QR code displays at 220×220px.
+- QR code remains sharp and proportionally rendered.
+- QR code remains centred.
+- Existing title and QR entrance animation works.
+- Desktop background parallax remains functional.
+- Mobile background remains static.
+- Access Map and Contact Us transitions remain seamless.
+- WordPress content remains unchanged.
+- Static demo reflects all changes.
+- No horizontal overflow.
+
+---
+
+# Implementation Instructions
+
+## Preparation
+
+1. Read and follow `AGENTS.md`.
+2. Review Epic-014 Feature-002.
+3. Inspect LINE Friend Section styling.
+4. Inspect the Header navigation's width and gutter tokens.
+5. Inspect the organic band and wave structure.
+6. Inspect background transparency and stacking.
+7. Inspect current padding and minimum-height rules.
+8. Inspect the QR image sizing.
+9. Inspect the existing entrance animation.
+
+## Implementation
+
+1. Apply the shared navigation gutter system to the content band.
+2. Preserve the full-width photographic background.
+3. Change the heading to Dark Blue.
+4. Set the band background to `#F1FFFADD`.
+5. Preserve full foreground opacity.
+6. Apply matching transparency to the organic wave edges.
+7. Set `padding-block: clamp(2rem, 18vw, 4rem)`.
+8. Remove conflicting section-height constraints where appropriate.
+9. Set QR display size to 220×220px.
+10. Preserve QR aspect ratio and centring.
+11. Preserve existing entrance animation.
+12. Preserve parallax and responsive backgrounds.
+13. Verify adjacent section transitions.
+14. Run frontend builds and focused tests.
+15. Update Bug-002 in `src/vibe/epics/epic-014/bugs.txt`.
+
+## Testing
+
+Test at:
+
+- 320px.
+- 375px.
+- 430px.
+- 768px.
+- 1024px.
+- 1440px.
+
+Verify:
+
+1. Navigation gutter alignment.
+2. Equal horizontal margins.
+3. Correct heading colour.
+4. Exact background alpha colour.
+5. Fully opaque title and QR code.
+6. Correct responsive padding.
+7. Correct 220×220px QR sizing.
+8. Organic wave alignment.
+9. No clipping or rectangular artefacts.
+10. Existing entrance timing.
+11. Existing background parallax.
+12. Mobile static background.
+13. Contact Us transition.
+14. QR code scanability.
+15. No horizontal overflow.
+
+Do not claim browser verification unless the actual rendered result has been inspected.
+
+---
+
+# WordPress Setup
+
+No manual WordPress changes are required.
+
+Preserve all existing Gutenberg attributes and Media Library references.
+
+---
+
+# Tracking
+
+Update:
+
+`src/vibe/epics/epic-014/bugs.txt`
+
+Replace the previous Bug-002 specification with this revised version.
+
+Preserve the existing bug ID, status history and rollback records.
+
+## Completion Report
+
+Report:
+
+1. Final content-band width and gutter implementation.
+2. Background colour and opacity.
+3. Heading colour.
+4. Applied padding values.
+5. Final QR dimensions.
+6. Confirmation of full foreground opacity.
+7. Files modified.
+8. Tests performed.
+9. Responsive verification.
+10. Any remaining limitations.
+
+**Scope:** Implement Epic-014 Bug-002 only.
+
+
+# Epic-014 — Bug-003
+
+## Bug-003 — FAQ Text Colours, Organic Separators and Unique Hover Shapes
+
+**Status:** in progress
+
+### Issue
+
+The FAQs page is looking much better, but I want three additional visual refinements:
+
+1. Change the page title and all FAQ question text to Dark Blue.
+2. Remove the existing straight Dark Blue separator lines and replace them with organic wavy separators that follow the shape of the question hover backgrounds.
+3. Give every FAQ question its own unique organic wave shape rather than repeating the exact same outline throughout the page.
+
+The existing accordion behaviour, animation timing, typography, hover colours and wavy-circle controls must remain unchanged.
+
+---
+
+## 1. Change the FAQs Page Title to Dark Blue
+
+The FAQs page title should use:
+
+**Dark Blue — `#1B4672`**
+
+### Requirements
+
+1. Apply the existing global Dark Blue colour token.
+2. Preserve the current Yusei Magic font.
+3. Preserve the current font size.
+4. Preserve the current font weight.
+5. Preserve the current alignment.
+6. Preserve existing margins and padding.
+7. Preserve the semantic H1 element.
+8. Do not modify the title text.
+
+The title must remain:
+
+`よくあるご質問（FAQs)`
+
+Do not change the background of the FAQs page, which should remain Light Blue `#98DBE9`.
+
+---
+
+## 2. Change FAQ Question Text to Dark Blue
+
+All accordion question text should use:
+
+**Dark Blue — `#1B4672`**
+
+This includes the automatically generated `Q.` prefix.
+
+### Requirements
+
+1. Apply Dark Blue to every question.
+2. Apply the same colour to the bold `Q.` prefix.
+3. Preserve the Yusei Magic font.
+4. Preserve existing font sizes.
+5. Preserve existing text spacing.
+6. Preserve existing line height.
+7. Preserve the automatic `Q.` prefix.
+8. Preserve multiline question wrapping.
+9. Keep the text Dark Blue when hovered.
+10. Keep the text Dark Blue when expanded.
+
+Do not introduce a different question text colour for the hover state.
+
+### Preserve Answers
+
+FAQ answer text already uses Dark Blue `#1B4672`.
+
+Preserve this.
+
+Answer typography must remain Zen Maru Gothic.
+
+---
+
+## 3. Remove the Straight Separator Lines
+
+The current horizontal lines separating FAQ entries are straight.
+
+These now look inconsistent with the organic hover backgrounds.
+
+Remove the straight dividers.
+
+### Requirements
+
+1. Remove the existing straight FAQ separator lines.
+2. Remove any associated border-bottom styling.
+3. Remove straight-line pseudo-elements.
+4. Avoid introducing new straight borders.
+5. Preserve existing FAQ item spacing.
+6. Preserve question and answer alignment.
+7. Preserve existing accordion animations.
+
+Do not remove the visual separation between FAQ entries entirely.
+
+Replace the straight separators with the organic design described below.
+
+---
+
+## 4. Introduce Organic Wavy Separator Lines
+
+Each FAQ entry should have a Dark Blue separator that follows the same organic geometry as its hover background.
+
+### Colour
+
+**Dark Blue — `#1B4672`**
+
+### Desired Appearance
+
+Instead of a straight line beneath the question, the separator should have a slightly irregular, gently wavy shape.
+
+It should visually match the lower edge of that particular question's organic hover background.
+
+### Requirements
+
+1. Render an organic separator beneath each FAQ question.
+2. Use the established wavy shape language from the existing hover backgrounds.
+3. Use Dark Blue for the separator.
+4. Preserve a subtle line thickness.
+5. Make the line follow the actual bottom perimeter of that question's hover shape.
+6. Preserve the separator when the question is not hovered.
+7. Ensure the separator remains visually consistent when hovered.
+8. Prevent the separator from cutting through the question text or chevron.
+9. Preserve appropriate spacing from the next question.
+10. Avoid overlap with the expanded answer.
+
+### Important
+
+The separator should not simply be a straight horizontal line with a decorative wave added on top.
+
+**The separator itself must follow the organic path.**
+
+For example:
+
+```text
+       Q. First question
+
+    ~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+       Q. Second question
+
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+       Q. Third question
+
+     ~~~~~~~~~~~~~~~~~~~~~~~
+```
+
+The illustration is conceptual. The actual lines should use smooth, subtly irregular curves rather than repeating sine waves.
+
+### Shared Geometry
+
+The separator should follow the exact lower edge of the question's organic hover background.
+
+This means that when the Cream hover background appears, its bottom boundary and the Dark Blue separator should remain aligned.
+
+Do not maintain two unrelated wave paths that could drift apart.
+
+Prefer deriving the background shape and separator from the same geometry.
+
+---
+
+## 5. Give Every FAQ Entry a Unique Organic Shape
+
+Currently, all FAQ hover backgrounds use the same organic outline.
+
+I want each question to have a slightly different wave shape.
+
+### Desired Behaviour
+
+Every question should have its own organic appearance.
+
+For example:
+
+- One question may have slightly deeper waves towards the left.
+- Another may have a softer curve towards the centre.
+- Another may have an irregularity towards the right.
+- Another may have a different arrangement of subtle peaks and troughs.
+
+The differences should be noticeable without becoming exaggerated.
+
+### Requirements
+
+1. Give each FAQ entry an individual organic shape.
+2. Vary the position of wave peaks and troughs.
+3. Vary wave amplitude slightly.
+4. Vary curve spacing and distribution.
+5. Preserve the established organic visual style.
+6. Keep all wave shapes smooth.
+7. Avoid sharp corners.
+8. Avoid excessive deformation.
+9. Prevent the shapes from looking artificially repetitive.
+10. Preserve appropriate spacing between FAQ entries.
+
+The individual shapes should look like variations of the same design system, not entirely unrelated styles.
+
+### Organic Shape Variation
+
+Prefer a reusable geometry generator or a library of several organic path variations.
+
+If generating the shapes programmatically:
+
+1. Use a stable identifier for each FAQ entry.
+2. Generate a deterministic variation from that identifier.
+3. Preserve the same shape between React rerenders.
+4. Preserve the same shape when the accordion opens or closes.
+5. Avoid generating a new random shape on every render.
+6. Avoid unnecessary layout recalculations.
+7. Ensure the shape works at different widths and heights.
+
+For example:
+
+```js
+const shape = getOrganicFAQShape(faq.id);
+```
+
+This is illustrative.
+
+The specific function name should follow the existing project architecture.
+
+### Important — Stable Shapes
+
+The shape must not change randomly when:
+
+- The user opens a question.
+- The user closes a question.
+- Another question opens.
+- The component rerenders.
+- The page is scrolled.
+- The carousel or another unrelated component updates.
+
+Each question should retain its assigned organic shape.
+
+When WordPress content is reordered, the shape should ideally remain associated with the FAQ's stable identifier rather than its position in the list.
+
+---
+
+## 6. Synchronise Hover Background and Separator Geometry
+
+This is the most important implementation requirement.
+
+Each FAQ question should have one underlying organic geometry definition.
+
+That geometry should control:
+
+1. The shape of the Cream hover background.
+2. The shape of the Dark Blue separator line.
+
+### Suggested Structure
+
+```text
+FAQ Entry
+│
+├── Organic Shape Definition
+│   ├── Unique path for this FAQ
+│   └── Responsive geometry
+│
+├── Question Header
+│   ├── Organic Cream Hover Background
+│   └── Foreground
+│       ├── Existing Wavy Chevron Circle
+│       ├── Bold Q.
+│       └── Question Text
+│
+├── Organic Dark Blue Separator
+│   └── Follows the same shape's lower edge
+│
+└── Expandable Answer
+```
+
+### Requirements
+
+1. Use the same organic path data for the background and separator.
+2. Keep the separator aligned with the hover background.
+3. Preserve smooth hover transitions.
+4. Prevent visual gaps between the separator and hover shape.
+5. Prevent a doubled or overly thick line when hovered.
+6. Keep the separator visible in the normal state.
+7. Avoid moving the separator during hover.
+8. Preserve the existing question row dimensions.
+
+### Recommended Approach
+
+Inspect the existing organic SVG or mask implementation.
+
+If appropriate, use:
+
+- One SVG path for the hover background.
+- A corresponding SVG stroke following the lower part of that path.
+
+Alternatively, use a shared path generator producing both the background outline and bottom-edge separator.
+
+Avoid maintaining two manually tuned copies of the wave shape.
+
+### Expanded Questions
+
+When a question is expanded, the separator should remain visually integrated with its question header.
+
+The expanded answer should appear naturally beneath it.
+
+Do not allow the separator to move through the answer text or interfere with the accordion's expansion animation.
+
+---
+
+## 7. Preserve Existing Hover Behaviour
+
+The current Cream hover effect is correct.
+
+Preserve:
+
+- Cream hover colour `#F1FFFA`.
+- Existing hover transition duration.
+- Existing hover opacity transition.
+- Existing question padding.
+- Existing background layering.
+- Existing clickable question area.
+- Existing keyboard focus treatment.
+
+Only change the organic geometry so each entry has a distinctive shape.
+
+### No Underlines
+
+Do not reintroduce question text underlines.
+
+The hover background remains the primary hover indicator.
+
+The new wavy separators provide additional visual structure.
+
+---
+
+## 8. Preserve the Chevron Circles
+
+The existing wavy-circle controls are correct.
+
+Do not change:
+
+- Circle size.
+- Circle shape.
+- Dark Blue circle background.
+- Cream chevron colour.
+- Reduced chevron size from Bug-001.
+- Chevron positioning.
+- Existing circle hover rotation.
+- Existing chevron open/close rotation.
+- Existing animation timing.
+
+The background and separators must animate independently from the chevron circle.
+
+Do not apply the question's organic mask to the chevron itself.
+
+---
+
+## 9. Preserve Accordion Functionality
+
+The accordion must continue behaving exactly as it currently does.
+
+### Initial State
+
+The first question opens automatically.
+
+### Opening a New Question
+
+1. The previously expanded question collapses.
+2. The new question expands.
+3. Its answer becomes visible.
+4. Its chevron changes orientation.
+
+### Closing a Question
+
+Clicking the expanded question closes it.
+
+### Preserve
+
+1. Exclusive accordion state.
+2. Existing opening animation.
+3. Existing closing animation.
+4. Existing easing.
+5. Existing animation timings.
+6. Existing question ordering.
+7. WordPress question and answer editing.
+8. Automatic bold `Q.` prefixes.
+9. Current FAQ content.
+
+The organic shapes should not interfere with the accordion's height calculations.
+
+---
+
+## 10. Responsive Organic Shapes
+
+The geometry must adapt to different question sizes and viewport widths.
+
+### Requirements
+
+1. Preserve full-width question headers within the existing accordion container.
+2. Support short questions.
+3. Support questions that wrap onto multiple lines.
+4. Keep the organic shape proportional to the actual header height.
+5. Avoid stretching an SVG in a way that exaggerates waves on mobile.
+6. Preserve gentle wave depth.
+7. Keep separators within the accordion gutters.
+8. Prevent horizontal overflow.
+9. Keep neighbouring shapes visually distinct.
+10. Recalculate geometry when the container size changes where necessary.
+
+Prefer using the existing responsive wave or frame utilities.
+
+Do not introduce unnecessary fixed-width SVG assets for each FAQ.
+
+---
+
+## 11. Accessibility
+
+Preserve:
+
+1. Semantic accordion buttons.
+2. `aria-expanded`.
+3. Keyboard navigation.
+4. Enter and Space activation.
+5. Visible keyboard focus.
+6. Appropriate text contrast.
+7. Reduced-motion behaviour.
+8. Accessible expanded answer content.
+
+The decorative wave paths and separator lines should not be announced by screen readers.
+
+Mark purely decorative SVG elements appropriately.
+
+The new shapes should not intercept clicks or other pointer events.
+
+---
+
+## 12. Preserve WordPress Integration
+
+Do not change:
+
+- FAQ Accordion Gutenberg block identity.
+- Saved FAQ questions.
+- Saved FAQ answers.
+- Question and answer validation.
+- FAQ ordering.
+- Add Question controls.
+- Remove Question controls.
+- Page title.
+- `/faqs/` route.
+- Header navigation label `FAQs`.
+
+Use existing stable FAQ identifiers to assign unique organic shapes where available.
+
+Do not require the client to select a shape manually for each question.
+
+Every FAQ should receive its own variation automatically.
+
+No manual WordPress setup is required.
+
+---
+
+# Acceptance Criteria
+
+- FAQs page title uses Dark Blue `#1B4672`.
+- All question text uses Dark Blue.
+- Automatic bold `Q.` prefixes use Dark Blue.
+- Answer text remains Dark Blue.
+- Fonts remain Yusei Magic for headings and Zen Maru Gothic for answers.
+- Straight separator lines are completely removed.
+- New separators use Dark Blue.
+- Separators have gently wavy organic shapes.
+- Each separator follows the lower edge of its own question hover background.
+- Every FAQ has its own distinctive organic shape.
+- Shapes remain stable between renders and accordion interactions.
+- Cream hover backgrounds remain functional.
+- Hover backgrounds and separators share matching geometry.
+- No underlines appear on hover.
+- Existing wavy-circle controls remain unchanged.
+- Existing accordion animations remain unchanged.
+- Accordion functionality remains unchanged.
+- Multiline questions render correctly.
+- Mobile layouts preserve appropriate wave proportions.
+- WordPress editing remains unchanged.
+- GitHub Pages demo renders the updated styling.
+- No clipping, layout shifts or horizontal overflow.
+
+---
+
+# Implementation Instructions
+
+## Preparation
+
+1. Read and follow `AGENTS.md`.
+2. Review Epic-014 Features and Bugs 001–002.
+3. Inspect the existing FAQ accordion component.
+4. Inspect current question and title colour styling.
+5. Inspect the existing straight separators.
+6. Inspect the organic hover background implementation.
+7. Inspect the Square Frame and shared wave utilities.
+8. Inspect how FAQ records receive stable identifiers.
+
+## Implementation
+
+1. Change the FAQs title to Dark Blue.
+2. Change all question text and `Q.` prefixes to Dark Blue.
+3. Remove straight accordion separators.
+4. Implement Dark Blue organic separator paths.
+5. Make those paths follow the hover background geometry.
+6. Introduce unique, deterministic organic shapes per FAQ.
+7. Keep each shape stable between rerenders.
+8. Preserve responsive scaling.
+9. Preserve the Cream hover background.
+10. Preserve wavy-circle chevron controls.
+11. Preserve accordion functionality and animations.
+12. Preserve WordPress editing and saved data.
+13. Verify keyboard and mobile interactions.
+14. Run relevant frontend builds and tests.
+15. Update Bug-003 in `src/vibe/epics/epic-014/bugs.txt`.
+
+## Testing
+
+Test at:
+
+- 320px.
+- 375px.
+- 430px.
+- 768px.
+- 1024px.
+- 1440px.
+
+Test with at least five FAQ entries to verify that the shapes are not simply repeated.
+
+Verify:
+
+1. Dark Blue page title.
+2. Dark Blue question text and prefixes.
+3. No straight separators.
+4. Wavy Dark Blue separators.
+5. Correct alignment with the Cream hover backgrounds.
+6. Distinct organic shapes across FAQ entries.
+7. Stable shape assignments after opening/closing questions.
+8. Stable shape assignments after WordPress reordering.
+9. Short and multiline questions.
+10. Existing chevron hover animation.
+11. Existing accordion expansion and collapse.
+12. Keyboard focus and mobile tapping.
+13. No unexpected layout shifts.
+14. No clipping or horizontal overflow.
+
+Do not claim browser verification unless the rendered results have actually been inspected.
+
+---
+
+# WordPress Setup
+
+No manual WordPress changes are required.
+
+Preserve all saved FAQ content and Gutenberg attributes.
+
+---
+
+# Tracking
+
+Update:
+
+`src/vibe/epics/epic-014/bugs.txt`
+
+Add Bug-003 without replacing Bugs 001 or 002.
+
+Follow the status and rollback conventions in `AGENTS.md`.
+
+Maintain a separate rollback record for Bug-003.
+
+## Completion Report
+
+Report:
+
+1. Title and question text colour changes.
+2. Removal of straight separators.
+3. New organic separator implementation.
+4. How unique wave shapes are generated.
+5. How separator and hover paths remain synchronised.
+6. Components or utilities reused.
+7. Files modified.
+8. Tests performed.
+9. Responsive verification.
+10. Remaining limitations.
+
+**Scope:** Implement Epic-014 Bug-003 only. Do not alter unrelated website functionality or begin Epic-015.

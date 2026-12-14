@@ -124,6 +124,7 @@ function PageLinksWater({ className }) {
 export function PageLinksContinuity({ children }) {
   const continuityRef = useRef(null);
   const [reference, setReference] = useState(null);
+  const { turtle } = useSiteAssets();
 
   useLayoutEffect(() => {
     const continuity = continuityRef.current;
@@ -167,6 +168,7 @@ export function PageLinksContinuity({ children }) {
   return (
     <div className="aloha-page-links-continuity" ref={continuityRef}>
       <PageLinksWater className="aloha-page-links-continuity__water" />
+      <SwimmingTurtle asset={turtle} className="aloha-page-links-continuity__turtle" minDurationMs={10000} maxDurationMs={14000} />
       <ImageDividerReference.Provider value={reference}>{children}</ImageDividerReference.Provider>
     </div>
   );
@@ -215,12 +217,12 @@ export default function PageLinks({ classesHero = false, links, sharedBackground
       style={{ '--aloha-page-link-duration': `${PAGE_LINK_ENTRANCE_DURATION_MS}ms` }}
     >
       {!sharedBackground && <PageLinksWater className="aloha-page-links__water" />}
-      <SwimmingTurtle
+      {!sharedBackground && <SwimmingTurtle
         asset={turtle}
         className="aloha-page-links__turtle"
         minDurationMs={10000}
         maxDurationMs={14000}
-      />
+      />}
       <Title className="aloha-page-links__title aloha-heading--japanese">{classesHero ? 'クラス' : 'リンク集'}</Title>
       <ul className="aloha-page-links__list">
         {links.map((link, index) => (

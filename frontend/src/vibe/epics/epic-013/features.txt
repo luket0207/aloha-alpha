@@ -1,0 +1,1771 @@
+# Epic-013 — Home Hero, Japanese Typography, Turtle Animation and Gallery Page
+
+## Overview
+
+This Epic contains four features:
+
+- Feature-001 — Increase Home Hero logo dimensions.
+- Feature-002 — Update Japanese heading fonts and introduce a secondary Japanese heading style.
+- Feature-003 — Improve turtle entry and exit through organic water boundaries.
+- Feature-004 — Build an editable Gallery page with YouTube videos and synchronised Slick photo carousels.
+
+Continue using the existing architecture:
+
+- WordPress as the content management system.
+- Gutenberg for editing page content.
+- React for frontend presentation.
+- SCSS for styling and animation.
+- AlohaAlpha Core for custom WordPress blocks.
+- Existing shared components and design tokens.
+
+Read and follow `AGENTS.md`.
+
+Preserve all relevant functionality from Epics 001–012 unless explicitly changed below.
+
+---
+
+# WordPress Setup and Coding Prerequisites
+
+**Important: Feature-004 requires coding before manual WordPress configuration.**
+
+The Gallery page needs two new editable Gutenberg blocks.
+
+Their editor controls, data attributes and React rendering must be implemented before they can be configured in WordPress.
+
+## Feature-001 — WordPress Steps
+
+None.
+
+Preserve the existing Home Hero Gutenberg configuration and logo selections.
+
+## Feature-002 — WordPress Steps
+
+None, provided the existing headings are rendered using the site's established heading typography system.
+
+Implement the new fonts through the frontend's shared typography architecture.
+
+Do not require existing WordPress headings to be recreated.
+
+## Feature-003 — WordPress Steps
+
+None.
+
+This is a change to the existing React water-background and SwimmingTurtle components.
+
+## Feature-004 — WordPress Steps
+
+Once the Gutenberg coding prerequisites are complete:
+
+1. Open WordPress Admin.
+2. Navigate to Pages.
+3. Open the existing Gallery page.
+4. Preserve the page's existing permalink and navigation integration.
+5. Add the new **Video Gallery** block.
+6. Add the new **Photo Gallery** block beneath it.
+7. Enter the YouTube video URLs and their required titles.
+8. Optionally enter a description for each video.
+9. Select the gallery photographs from the Media Library.
+10. Optionally add a caption to each photograph.
+11. Arrange the photos and videos in the desired order.
+12. Save the page.
+13. Reopen it to verify the data persists.
+14. Preview the page in React.
+
+Do not invent video links, titles, descriptions, photographs or captions.
+
+The agent must stop for this handover after the new editor controls are ready.
+
+---
+
+# Feature-001 — Increase Home Hero Logo Size
+
+**Status:** complete
+
+**Notes:** The Hero logo targets 350px on desktop and 250px on mobile. It narrows where needed to fit the existing wave, slogan placement, and scroll arrow. Chrome verified both logo styles across seven widths, including short viewports. The current homepage attachment remains proportional.
+
+## Objective
+
+Increase the Home Hero logo size on desktop and mobile.
+
+The rest of the Home Hero's current layout is correct and must be preserved.
+
+## 1. New Logo Dimensions
+
+### Desktop
+
+Set the maximum Home Hero logo width to:
+
+**350px**
+
+### Mobile
+
+Set the maximum Home Hero logo width to:
+
+**250px**
+
+Requirements:
+
+1. Apply these dimensions only to the Home Hero logo.
+2. Preserve the image's intrinsic aspect ratio.
+3. Preserve both existing Logo Style options.
+4. Keep the logo horizontally aligned with the existing Home Hero logo/slogan group.
+5. Avoid stretching or distortion.
+6. Preserve image quality.
+7. Maintain responsive sizing.
+8. Prevent horizontal overflow.
+9. Do not affect other website logos.
+
+For a square Round Logo, this means a maximum 350×350px desktop box and 250×250px mobile box.
+
+For a non-square Writing Logo, constrain the width while preserving its original proportions.
+
+## 2. Preserve Existing Home Hero Layout
+
+The Home Hero has been extensively adjusted in Epic-012.
+
+Do not change:
+
+- Desktop water boundary bottom anchor at one-third of Hero width.
+- Existing 250px diagonal slope.
+- Current organic wave depth.
+- Animated water background.
+- Background image carousel.
+- Desktop lower-third logo/slogan grouping.
+- Additional approximately 70px upward positioning adjustment.
+- Horizontal group alignment.
+- Japanese and English slogan sizes.
+- Existing typography until Feature-002.
+- Scroll-down arrow position and behaviour.
+
+### Important — Larger Logo Within the Water Area
+
+The larger logo must still fit within the sloping water section.
+
+Requirements:
+
+1. Inspect the actual content-safe width available around the logo.
+2. Preserve the new 350px target wherever the desktop layout permits it.
+3. Avoid clipping against the organic wave boundary.
+4. Maintain appropriate spacing from the slogans.
+5. Keep the group visually positioned in the lower third.
+6. Avoid changing the wave geometry just to accommodate the logo.
+7. Do not introduce unintended overlap with the scroll-down arrow.
+
+If a short or narrow desktop viewport cannot physically accommodate the full target width, constrain it responsively rather than allowing content to overlap or disappear.
+
+The standard desktop presentation should display the requested larger size.
+
+## 3. Mobile Layout
+
+Increase the mobile logo maximum width to 250px.
+
+Requirements:
+
+1. Preserve existing mobile Home Hero structure.
+2. Preserve Japanese slogan above English slogan.
+3. Preserve existing slogan sizes and alignment.
+4. Adjust only the spacing necessary for the larger logo.
+5. Ensure the logo and both slogans remain visible.
+6. Prevent overlap with the Header and scroll-down arrow.
+7. Support short mobile viewports.
+8. Preserve existing mobile wave geometry and background behaviour.
+
+Do not apply the desktop lower-third positioning system to mobile.
+
+## 4. Preserve Other Logo Instances
+
+Do not alter:
+
+- Header logo.
+- Small Logo Gutenberg block.
+- Footer logo.
+- Other WordPress-managed logos.
+- Shared asset references.
+- Existing logo replacement functionality.
+
+Use Home Hero-specific sizing configuration.
+
+## Acceptance Criteria
+
+- Desktop Home Hero logo targets 350px width.
+- Mobile Home Hero logo targets 250px width.
+- Round and Writing Logo variants remain functional.
+- Aspect ratios are preserved.
+- Existing Home Hero wave geometry remains unchanged.
+- Logo/slogan grouping remains intact.
+- Existing scroll-down arrow remains functional.
+- Other logo instances remain unchanged.
+- No clipping or horizontal overflow.
+
+---
+
+# Feature-002 — Update Japanese Fonts and Add Secondary Japanese Heading
+
+**Status:** complete
+
+**Notes:** Standard headings use LINE Seed JP, the Japanese Hero slogan uses M PLUS Rounded 1c, and Class H2s use the reusable Yusei Magic style. The Gallery headings use this style when implemented in Feature-004. Chrome verified downloaded font faces and responsive Class headings.
+
+## Objective
+
+Update the site's typography system with three Japanese fonts.
+
+Changes:
+
+1. Change the standard Japanese heading font to LINE Seed JP.
+2. Change the Japanese Home Hero slogan to M PLUS Rounded 1c.
+3. Introduce a secondary Japanese heading style using Yusei Magic.
+
+The secondary heading style should initially be used by the Class Section titles and the specified Gallery headings.
+
+## 1. Standard Japanese Heading — LINE Seed JP
+
+Replace the existing standard Japanese heading font with:
+
+**LINE Seed JP**
+
+This replaces the previous Mochiy Pop P One heading treatment.
+
+### Requirements
+
+1. Update the shared Japanese heading typography token.
+2. Apply LINE Seed JP to Japanese headings that currently use the standard Japanese heading style.
+3. Preserve existing heading sizes.
+4. Preserve existing colours.
+5. Preserve existing margins.
+6. Preserve existing line heights where suitable.
+7. Preserve responsive typography.
+8. Do not change actual heading text.
+9. Do not change heading semantics.
+
+This includes ordinary Japanese page and section headings that use the global Japanese heading style.
+
+Do not indiscriminately replace every Japanese font used anywhere on the website.
+
+Body text and explicitly specialised typography must remain separate.
+
+## 2. Home Hero Japanese Slogan — M PLUS Rounded 1c
+
+The Japanese slogan in Home Hero should use:
+
+**M PLUS Rounded 1c**
+
+Requirements:
+
+1. Apply only to the Japanese slogan line.
+2. Preserve the current font size.
+3. Preserve its current colour.
+4. Preserve its spacing and alignment.
+5. Preserve Gutenberg editing.
+6. Preserve the existing two-line slogan structure.
+7. Keep the Japanese line above the English line.
+
+### English Slogan
+
+Keep:
+
+**Leckerli One**
+
+Do not change the English slogan font.
+
+## 3. Secondary Japanese Heading — Yusei Magic
+
+Introduce a new reusable heading typography style:
+
+**Secondary Japanese Heading**
+
+Font:
+
+**Yusei Magic**
+
+This should be a distinct typography variant rather than another global H2 rule.
+
+### Suggested Tokens
+
+Use the project's established SCSS token naming, with equivalent definitions to:
+
+```scss
+$font-japanese-heading: "LINE Seed JP", sans-serif;
+
+$font-japanese-heading-secondary:
+  "Yusei Magic", sans-serif;
+
+$font-japanese-slogan:
+  "M PLUS Rounded 1c", sans-serif;
+```
+
+These are illustrative names.
+
+Integrate with the actual typography system rather than introducing duplicate parallel tokens.
+
+### Requirements
+
+1. Make the secondary heading style reusable.
+2. Keep it independent from HTML heading level.
+3. Preserve existing responsive heading sizing.
+4. Allow normal H1/H2/H3 semantic elements to use the variant where appropriate.
+5. Do not globally assign Yusei Magic to all H2 elements.
+6. Do not alter the existing English heading font.
+7. Avoid duplicating the same typography rules in multiple components.
+
+## 4. Apply Secondary Heading to Classes
+
+Use Yusei Magic for the four Class Section titles:
+
+- Kids Class.
+- First Class.
+- Second Class.
+- Third Class.
+
+These headings should remain H2 elements.
+
+Requirements:
+
+1. Apply the new typography variant.
+2. Preserve existing text sizes.
+3. Preserve existing colours.
+4. Preserve existing alignment.
+5. Preserve existing spacing.
+6. Preserve the Class Section Gutenberg title attributes.
+7. Preserve semantic H2 headings.
+
+Do not apply this change to the main Classes Hero H1.
+
+The Classes Hero should use the standard Japanese heading style where applicable.
+
+## 5. Apply Secondary Heading to Gallery
+
+Feature-004 will introduce Gallery headings.
+
+Use the same Yusei Magic style for:
+
+- Each YouTube video title.
+- フォトギャラリー.
+
+Preserve appropriate semantic heading levels.
+
+The typography variant should not force a particular HTML heading tag.
+
+## 6. Preserve Other Typography
+
+Do not change:
+
+- Zen Maru Gothic body text.
+- Leckerli One English display headings.
+- Leckerli One character icons in Page Links.
+- Existing button typography unless it explicitly uses the Japanese heading style.
+- Timetable body text.
+- Testimonial body text.
+- Existing input and form typography.
+
+Avoid unwanted font inheritance into components with deliberately assigned typography.
+
+## 7. Font Loading
+
+Use reliable official font sources.
+
+LINE Seed JP, M PLUS Rounded 1c and Yusei Magic are available through Google Fonts.
+
+Requirements:
+
+1. Integrate fonts with the existing font-loading system.
+2. Load only required weights.
+3. Preserve font fallbacks.
+4. Avoid unnecessary duplicate font requests.
+5. Ensure Japanese glyphs display correctly.
+6. Avoid noticeable cumulative layout shifts.
+7. Preserve reasonable loading performance.
+8. Respect relevant font licences.
+9. Ensure the fonts load on the GitHub Pages demo.
+
+Do not upload unofficial font copies to WordPress.
+
+## Acceptance Criteria
+
+- Standard Japanese headings use LINE Seed JP.
+- Home Hero Japanese slogan uses M PLUS Rounded 1c.
+- Home Hero English slogan remains Leckerli One.
+- Secondary Japanese heading style uses Yusei Magic.
+- Four Class Section titles use the secondary style.
+- Gallery video titles use the secondary style.
+- Photo Gallery title uses the secondary style.
+- Heading semantics remain unchanged.
+- Body text and other fonts remain unchanged.
+- Fonts load in local development and the static demo.
+- No typography-related layout regressions.
+
+---
+
+# Feature-003 — Improve Swimming Turtle Entry and Exit Through Wavy Boundaries
+
+**Status:** complete
+
+**Notes:** The Hero turtle uses the rendered desktop and mobile wave paths. Home Page Links swims across the shared water behind its adjoining wave-edged sections, while the Classes Hero wave covers the exit. Browser checks covered these three contexts, the post-exit delay, and reduced motion. Focused tests covered all four directions and resize extensions at the original speed.
+
+## Objective
+
+Improve the existing SwimmingTurtle animation so that turtles enter and exit water-background sections naturally.
+
+At present, the turtle can appear to enter or disappear behind a straight edge even when the visible water boundary is organically wavy.
+
+I want its visibility to respect the actual wavy shape of the water section.
+
+## 1. Inspect Existing Water Boundaries
+
+Review the existing water background implementations used by:
+
+- Home Hero.
+- Page Links.
+- Classes Hero.
+- Other sections using the shared SwimmingTurtle component.
+
+Determine:
+
+1. Which boundaries are rectangular.
+2. Which boundaries are organic or wavy.
+3. How these boundaries are rendered.
+4. How section clipping is implemented.
+5. How turtle positioning and movement are calculated.
+6. Whether CSS overflow is clipping the turtle before it reaches the visible wave.
+7. Whether masks and decorative wave paths are misaligned.
+
+The solution should support all existing water-background variants.
+
+## 2. Account for the Actual Water Shape
+
+The turtle should appear only inside the visible water region.
+
+Where the water meets an organic wave boundary, the turtle should enter or disappear according to that shape.
+
+### Requirements
+
+1. Reuse the actual existing wave geometry where possible.
+2. Match the turtle visibility boundary to the rendered water boundary.
+3. Do not introduce a separate hardcoded straight clipping edge through the wavy region.
+4. Ensure visibility matches the water's peaks and troughs.
+5. Support the diagonal Home Hero wave.
+6. Support relevant top/bottom organic boundaries.
+7. Preserve existing water animations.
+8. Prevent the turtle from appearing in areas outside the water section.
+
+Prefer a shared clipping or masking arrangement derived from the existing water shape.
+
+Do not approximate the boundary using a single rectangular `overflow: hidden` container if that creates visibly incorrect entry and exit behaviour.
+
+## 3. Natural Entry Behaviour
+
+When a turtle enters from outside the water section:
+
+1. It should begin fully outside the visible water area.
+2. It should move along its existing trajectory.
+3. Its first visible portion should appear through the actual water boundary.
+4. The remainder of the turtle should become visible naturally as it swims into the water.
+
+If the turtle enters through a wavy edge, the wave should determine where the turtle first appears.
+
+Do not show the full turtle abruptly.
+
+Do not create an independent opacity fade that makes the turtle appear before reaching the boundary.
+
+## 4. Natural Exit Behaviour
+
+When a turtle leaves the water section:
+
+1. It should approach the actual visible water boundary.
+2. The boundary should progressively conceal it.
+3. The final visible portion should disappear behind that boundary.
+4. The turtle should only reset after it is completely outside the visible water area.
+
+Do not allow an inner rectangular clipping element to make the turtle disappear prematurely.
+
+Preserve its existing constant opacity of 0.6.
+
+## 5. Preserve Four Swimming Directions
+
+The existing animation supports:
+
+- West to East.
+- East to West.
+- North to South.
+- South to North.
+
+Preserve all four.
+
+Also preserve the existing opposite-half entry and exit rules.
+
+### Horizontal Movement
+
+Enter in one vertical half and exit through the opposite vertical half.
+
+### Vertical Movement
+
+Enter in one horizontal half and exit through the opposite horizontal half.
+
+Do not replace these random paths with fixed horizontal trajectories.
+
+## 6. Account for Turtle Dimensions and Rotation
+
+The turtle's visible footprint depends on its size and rotation.
+
+Requirements:
+
+1. Account for its rendered width and height.
+2. Account for orientation along the swimming path.
+3. Preserve the head-facing direction.
+4. Preserve the ±2° swimming wiggle.
+5. Include adequate clearance around the rotated turtle.
+6. Avoid clipping only part of the turtle before it reaches the visible wave.
+7. Handle responsive image dimensions.
+
+If necessary, use a conservative rotated bounding radius when determining fully off-screen start and finish points.
+
+For example:
+
+```js
+const safeRadius = Math.hypot(
+  turtleWidth,
+  turtleHeight
+) / 2;
+```
+
+This is illustrative.
+
+Also account for the maximum displacement of the organic wave edge and any safe padding.
+
+## 7. Preserve Distance-Based Swimming Speed
+
+Do not change the distance-based swimming speed system established in Epic-009.
+
+Preserve:
+
+- Faster Home Hero turtle speed.
+- Slower Page Links turtle speed.
+- Slower Classes Hero turtle speed.
+- Randomised trajectories.
+- Distance-based duration calculation.
+- Consistent travel speed across directions.
+
+If the improved boundary handling requires extending the journey start or end points, recalculate duration using the actual new travel distance.
+
+Do not make the turtle move faster to accommodate a longer path.
+
+## 8. Preserve Swimming Lifecycle
+
+Keep the existing lifecycle:
+
+1. Generate a trajectory.
+2. Swim through the section.
+3. Completely exit the visible water area.
+4. Wait a random 5–15 seconds.
+5. Begin the next crossing.
+
+Requirements:
+
+1. Do not overlap multiple turtles within one section.
+2. Do not begin the waiting interval before the turtle has fully exited.
+3. Preserve visibility-based scheduling.
+4. Stop unnecessary animation work when the section is off-screen.
+5. Prevent duplicate timers.
+6. Clean up animations on unmount.
+7. Preserve reduced-motion handling.
+
+## 9. Preserve Component Layering
+
+Keep the turtle behind foreground content.
+
+Requirements:
+
+1. Preserve `pointer-events: none`.
+2. Keep the turtle decorative.
+3. Do not obscure Page Links or other interactive elements.
+4. Do not change the water background's appearance.
+5. Preserve existing wave-shaped section boundaries.
+6. Prevent horizontal and vertical overflow.
+7. Ensure the improved clipping system does not accidentally clip foreground content.
+
+Only the water background and decorative turtle layers should participate in the specialised clipping system.
+
+## 10. Responsive and Animated Wave Geometry
+
+Some water sections change shape or dimensions responsively.
+
+Requirements:
+
+1. Recalculate entry and exit geometry when the container changes size.
+2. Preserve the existing organic wave amplitude.
+3. Preserve the Home Hero's diagonal wave slope.
+4. Keep turtle masking aligned with the visible wave.
+5. Avoid flickering when the boundary animates.
+6. Prevent abrupt resets during window resizing.
+7. Avoid expensive per-frame React rerenders.
+
+Prefer using the same SVG path, mask or clip geometry as the existing water rendering instead of maintaining a second path that can drift out of alignment.
+
+## Acceptance Criteria
+
+- Turtle enters naturally through the visible water boundary.
+- Turtle exits naturally through the visible water boundary.
+- Wavy edges no longer behave like straight clipping boundaries.
+- Home Hero diagonal wave is respected.
+- Page Links boundaries are respected.
+- Classes Hero boundaries are respected.
+- All four swimming directions remain available.
+- Turtle orientation and wiggle remain unchanged.
+- Distance-based speed remains correct.
+- Turtle opacity remains 0.6.
+- Five-to-fifteen-second appearance delay remains unchanged.
+- No duplicate turtles or timers.
+- Foreground elements remain unaffected.
+- Reduced-motion support remains intact.
+- No horizontal overflow or visible clipping artefacts.
+
+---
+
+# Feature-004 — Create Editable Gallery Page
+
+**Status:** complete
+
+**Notes:** Verified one saved video and ten saved photos in WordPress order. The video played on the published page and in the standalone demo. Corrected thumbnail scrolling at both loop boundaries by using Slick's normalized main index. Chrome verified seven widths, photo controls, touch swipes, stable caption height, and media loading with WordPress blocked. The published content omits the optional description and captions. Fixture tests covered populated captions and empty or single-photo states.
+
+## Objective
+
+Build the Gallery page using two sections:
+
+1. Video Gallery.
+2. Photo Gallery.
+
+Both sections must be easily editable from WordPress.
+
+The page should use the existing React and WordPress architecture and preserve the site's global Header, Contact Us and Footer.
+
+## 1. Preserve Existing Gallery Page
+
+Use the existing Gallery page and permalink.
+
+Do not create a duplicate page.
+
+Preserve:
+
+- Header navigation.
+- Gallery route.
+- Contact Us section.
+- Footer.
+- Existing responsive page gutters.
+- Existing loading screens.
+- Back to Top behaviour wherever currently enabled.
+
+The new content should be managed through Gutenberg blocks.
+
+### Page Structure
+
+```text
+GALLERY PAGE
+
+┌──────────────────────────────────┐
+│                                  │
+│          VIDEO SECTION           │
+│          Cream background        │
+│                                  │
+│       Title of first video       │
+│       Optional description       │
+│       Large YouTube embed        │
+│                                  │
+│       Additional videos...       │
+│                                  │
+├──────────────────────────────────┤
+│                                  │
+│          フォトギャラリー           │
+│                                  │
+│        Large photo carousel      │
+│                                  │
+│         Current caption          │
+│                                  │
+│       Thumbnail carousel         │
+│                                  │
+│       Light Blue background      │
+└──────────────────────────────────┘
+```
+
+The existing Contact Us section should continue appearing below the page content in its established position.
+
+## 2. Gutenberg Block Architecture
+
+Create two reusable custom Gutenberg blocks:
+
+```text
+aloha/video-gallery
+aloha/photo-gallery
+```
+
+Register both under:
+
+**Aloha Academy Layouts**
+
+Requirements:
+
+1. Both blocks must be independently editable.
+2. Preserve their data in WordPress.
+3. Provide usable controls for adding, removing and reordering content.
+4. Use React components for the public frontend.
+5. Do not require manually editing HTML or JSON.
+6. Avoid maintaining a separate hardcoded Gallery page.
+7. Preserve block identity and attributes after publishing.
+8. Support the existing WordPress-to-React data contract.
+
+The user should be able to update videos and photographs without changing code.
+
+---
+
+# Part A — Video Gallery
+
+## 3. Video Section Appearance
+
+The Video Gallery should appear first.
+
+### Background
+
+Use the existing Cream theme background.
+
+```scss
+background: var(--aloha-theme-background);
+```
+
+Use the actual existing theme token.
+
+### Section Title
+
+Do not display a visible overall title such as "Videos" or "Video Gallery".
+
+Individual videos should have their own titles.
+
+Maintain appropriate document heading semantics without adding an unwanted visible section heading.
+
+Preserve or provide an accessible page-level H1 where required by the existing page-template architecture.
+
+## 4. Large YouTube Videos
+
+Each video should appear large, occupying almost the full available content width.
+
+Requirements:
+
+1. Use the existing site gutters.
+2. Centre each video.
+3. Make the embed as wide as practical within those gutters.
+4. Preserve a 16:9 aspect ratio for standard YouTube videos.
+5. Preserve the native YouTube player controls.
+6. Support fullscreen playback.
+7. Use responsive sizing.
+8. Avoid horizontal scrolling.
+9. Avoid cropping the video.
+10. Do not force the embed to exceed the usable mobile screen width.
+
+The intention is an immersive, nearly full-width video presentation, not a small embedded card.
+
+Use a responsive maximum-height constraint where appropriate so large desktop videos remain usable without unnecessary page overflow.
+
+## 5. Individual Video Structure
+
+Each video entry should have:
+
+1. Mandatory title.
+2. Optional description.
+3. YouTube video embed.
+
+### Required Order
+
+```text
+             VIDEO TITLE
+
+          Optional description
+
+
+         LARGE YOUTUBE VIDEO
+```
+
+Repeat this structure for every video added.
+
+### Title
+
+Requirements:
+
+1. Must be editable in WordPress.
+2. Must be required for each video.
+3. Use the Secondary Japanese Heading style.
+4. Use Yusei Magic.
+5. Centre the title.
+6. Preserve appropriate responsive sizing.
+7. Use a suitable semantic heading level.
+
+Do not hardcode video titles in React.
+
+### Optional Description
+
+Requirements:
+
+1. Provide an optional text input.
+2. Render beneath the title.
+3. Use the existing body text font.
+4. Centre the description.
+5. Preserve readable line length.
+6. Omit the description element when empty.
+7. Avoid leaving an unnecessary blank gap.
+
+### Video Embed
+
+Render beneath the description or title.
+
+Preserve adequate spacing between text and the player.
+
+## 6. Structured YouTube Video Editor
+
+The Video Gallery block must support multiple videos.
+
+Each video entry should contain:
+
+- Title.
+- Description.
+- YouTube URL.
+
+Suggested data structure:
+
+```js
+[
+  {
+    id: "video-1",
+    title: "",
+    description: "",
+    youtubeUrl: ""
+  }
+]
+```
+
+### Gutenberg Controls
+
+Provide:
+
+1. Add Video.
+2. Remove Video.
+3. Move Video Up.
+4. Move Video Down.
+5. Video Title input.
+6. Optional Description input.
+7. YouTube URL input.
+
+Requirements:
+
+1. Support any reasonable number of videos.
+2. Preserve the order selected in WordPress.
+3. Persist saved videos and editing state.
+4. Use stable item identifiers.
+5. Require a non-empty title for each complete video entry.
+6. Validate video URLs.
+7. Provide clear editor feedback when an entry is incomplete.
+8. Do not publish invalid embeds.
+
+## 7. YouTube URL Handling
+
+The editor should accept normal YouTube URLs.
+
+At minimum, support:
+
+```text
+https://www.youtube.com/watch?v=VIDEO_ID
+https://youtu.be/VIDEO_ID
+```
+
+Support additional legitimate YouTube formats where practical.
+
+Requirements:
+
+1. Parse the URL.
+2. Extract and validate the YouTube video identifier.
+3. Generate a safe embed URL.
+4. Reject unsupported or malicious URLs.
+5. Do not render arbitrary iframe HTML supplied by the editor.
+6. Do not require the user to paste YouTube embed code.
+7. Use a meaningful iframe title.
+8. Enable fullscreen.
+9. Lazy-load videos where practical.
+10. Preserve responsive aspect ratio.
+
+Prefer the YouTube privacy-enhanced embed domain when appropriate:
+
+```text
+https://www.youtube-nocookie.com/embed/VIDEO_ID
+```
+
+Use the actual extracted video identifier.
+
+Do not require a YouTube API key for ordinary embeds.
+
+### Playback Behaviour
+
+Do not autoplay videos by default.
+
+Users should choose when to play them.
+
+## 8. Multiple Videos
+
+The user should be able to add as many videos as reasonably needed.
+
+Requirements:
+
+1. Display videos sequentially.
+2. Preserve WordPress order.
+3. Give each video its own title and optional description.
+4. Keep consistent spacing between videos.
+5. Maintain responsive video dimensions.
+6. Do not create a separate page for each video.
+7. Do not turn the video section into a carousel.
+
+The Video Gallery is a vertical sequence of large embedded videos.
+
+---
+
+# Part B — Photo Gallery
+
+## 9. Photo Section Appearance
+
+The Photo Gallery should appear beneath the Video Gallery.
+
+### Background
+
+Use the Light Blue theme:
+
+```scss
+background: #93B7BE;
+```
+
+Text should use the existing contrasting theme colours.
+
+### Heading
+
+Display:
+
+**フォトギャラリー**
+
+Requirements:
+
+1. Use the Secondary Japanese Heading style.
+2. Use Yusei Magic.
+3. Centre the heading.
+4. Preserve responsive sizing.
+5. Maintain appropriate space beneath it.
+6. Use a suitable semantic heading level.
+
+Do not introduce a separate English title.
+
+## 10. Use Slick Slider Syncing
+
+I want the same general functionality as the original Slick Slider Syncing example:
+
+https://kenwheeler.github.io/slick/
+
+The Photo Gallery should use two synchronised carousels:
+
+1. A large main-image carousel.
+2. A smaller thumbnail navigation carousel.
+
+### React Integration
+
+The frontend is React.
+
+Prefer `react-slick`, which supports the Slick carousel behaviour through React.
+
+Use the required Slick CSS and a compatible package version.
+
+Requirements:
+
+1. Use Slick's slider-syncing approach.
+2. Keep both carousels synchronised.
+3. Reuse a shared current image index where necessary.
+4. Preserve responsive functionality.
+5. Avoid direct jQuery manipulation of React-owned DOM.
+6. Do not introduce a second unrelated carousel library.
+7. Do not interfere with the existing Testimonials carousel.
+
+If the installed React version requires a compatibility adjustment, verify that before adding the dependency.
+
+## 11. Main Image Carousel
+
+The primary carousel should display one large image at a time.
+
+### Dimensions
+
+Requirements:
+
+1. Use nearly the full available page width.
+2. Respect the existing horizontal page gutters.
+3. Centre the main image carousel.
+4. Make images as large as practical.
+5. Preserve image aspect ratios.
+6. Support portrait, landscape and square images.
+7. Avoid unwanted image distortion.
+8. Limit excessive vertical height on smaller screens.
+9. Prevent horizontal overflow.
+10. Preserve responsive layout.
+
+Use a stable main-image display area.
+
+Prefer `object-fit: contain` so photographs are not unnecessarily cropped.
+
+Allow appropriate background space around images with unusual aspect ratios.
+
+The main-image region should feel immersive without forcing every photograph into an incorrect crop.
+
+### Carousel Behaviour
+
+Requirements:
+
+1. Display one main image at a time.
+2. Allow movement forwards and backwards.
+3. Support touch swiping.
+4. Support mouse dragging where appropriate.
+5. Preserve keyboard accessibility.
+6. Update the current caption when the image changes.
+7. Synchronise with the thumbnail carousel.
+8. Loop when there are enough images.
+9. Avoid flashing or sudden height changes.
+
+No automatic slide advancement is required.
+
+Use manual navigation by default.
+
+## 12. Main Carousel Controls
+
+The main carousel should have Previous and Next controls.
+
+They should overlap the left and right edges of the main image area.
+
+### Appearance
+
+Use the organic wavy circular blobs already established for Page Links.
+
+Colours:
+
+- Background: Dark Blue `#1B4672`.
+- Icon: Cream `#F1FFFA`.
+
+### Icons
+
+Use Font Awesome chevrons:
+
+- Chevron Left.
+- Chevron Right.
+
+These should be visually consistent with the existing Home Hero chevron style.
+
+### Requirements
+
+1. Position the Previous control over the left side of the main carousel.
+2. Position the Next control over the right side.
+3. Vertically centre both controls relative to the image area.
+4. Use the existing organic circle shape.
+5. Preserve the blob's visual irregularity.
+6. Keep icons centred and upright.
+7. Apply the established circle hover treatment.
+8. Preserve a sufficient touch target.
+9. Preserve accessible button labels.
+10. Prevent the buttons from overlapping surrounding page content.
+
+### Hover Animation
+
+Reuse the existing Page Links-style hover behaviour where practical.
+
+The shape may grow slightly and rotate.
+
+The chevron itself must remain correctly oriented.
+
+Do not rotate the entire button in a way that makes the arrow point in the wrong direction.
+
+Use separate layers for shape rotation and icon presentation if necessary.
+
+### Single Image Behaviour
+
+If only one image exists, do not display non-functional carousel arrows.
+
+## 13. Caption Area
+
+Directly beneath the main carousel, provide a dedicated area for the current image caption.
+
+Each photograph may have an optional caption.
+
+### Requirements
+
+1. Render the caption for the active image.
+2. Centre the caption.
+3. Use the existing body typography.
+4. Keep it to a single visible line.
+5. Support Japanese and English text.
+6. Preserve readable contrast.
+7. Do not add a caption heading.
+8. Update when the active image changes.
+
+### Prevent Layout Jumps
+
+The caption area must reserve its space even when an image has no caption.
+
+For example:
+
+```scss
+.photo-gallery__caption {
+  min-height: 1.5em;
+}
+```
+
+This is illustrative.
+
+Use the actual typography line height and padding.
+
+Requirements:
+
+1. Caption area always retains a consistent height.
+2. Empty captions render no visible text.
+3. Empty captions do not collapse the area.
+4. Changing images does not move the thumbnail carousel vertically.
+5. Long captions do not unexpectedly expand the layout.
+
+For overly long text, use an appropriate single-line truncation treatment while preserving accessible access to the full caption.
+
+## 14. Thumbnail Navigation Carousel
+
+Below the caption, display a second carousel showing thumbnails of other Gallery images.
+
+This should behave like Slick's Slider Syncing navigation.
+
+### Requirements
+
+1. Display multiple thumbnails.
+2. Use the same photograph collection as the main carousel.
+3. Synchronise the selected image with the main carousel.
+4. Highlight the currently selected thumbnail.
+5. Allow clicking a thumbnail to select its full-size image.
+6. Preserve image order.
+7. Support dragging or swiping through thumbnails.
+8. Preserve focus and keyboard accessibility.
+9. Keep thumbnail images proportionally cropped or contained within consistent thumbnail boxes.
+10. Avoid horizontal overflow.
+
+### Width
+
+The thumbnail carousel should use all the available horizontal space up to the existing page gutters.
+
+Do not restrict it to a small fixed-width strip unnecessarily.
+
+### Responsive Thumbnail Count
+
+The number of visible thumbnails should depend on the available width.
+
+Use appropriate responsive breakpoints or container-size calculation.
+
+Suggested target thumbnail widths:
+
+Approximately 100–160px, adjusted according to viewport size and spacing.
+
+For example:
+
+```js
+const visibleThumbnails = Math.min(
+  imageCount,
+  Math.max(
+    1,
+    Math.floor(
+      availableWidth / targetThumbnailWidth
+    )
+  )
+);
+```
+
+This is an illustrative approach.
+
+Requirements:
+
+1. Fit as many useful thumbnails as the available width allows.
+2. Preserve appropriate gaps.
+3. Avoid clipped half-thumbnails unless the chosen navigation design explicitly requires them.
+4. Support different numbers of gallery photographs.
+5. Avoid unnecessary blank space when only a few images exist.
+6. Recalculate when the viewport or container width changes.
+
+Do not create a completely different gallery layout at every breakpoint.
+
+## 15. Synchronise Both Carousels
+
+The main carousel and thumbnail carousel should always represent the same active image.
+
+### Main to Thumbnail
+
+When the user changes the main image:
+
+1. Update the selected index.
+2. Update the active thumbnail.
+3. Scroll the thumbnail navigation if necessary to keep the active thumbnail visible.
+4. Update the caption.
+
+### Thumbnail to Main
+
+When the user selects a thumbnail:
+
+1. Update the main image.
+2. Update the active index.
+3. Update the caption.
+4. Preserve a smooth transition.
+
+### Slick Configuration
+
+Use Slick's linked slider functionality, including `asNavFor`, where appropriate.
+
+Follow React Slick's documented ref-based integration.
+
+Avoid circular state updates that repeatedly trigger one slider from the other.
+
+Requirements:
+
+1. Keep the two sliders synchronised.
+2. Do not create duplicate slide-change events.
+3. Preserve the correct image after responsive changes.
+4. Correctly handle the final-to-first transition.
+5. Correctly handle removing or reordering images in WordPress.
+6. Avoid stale active indexes when image counts change.
+
+## 16. Mobile Photo Gallery
+
+On mobile, remove the thumbnail carousel.
+
+Display only:
+
+1. Large main-image carousel.
+2. Caption beneath it.
+
+### Requirements
+
+1. Preserve the main carousel.
+2. Preserve Previous and Next controls.
+3. Preserve touch swiping.
+4. Preserve responsive image sizing.
+5. Preserve caption space.
+6. Hide the thumbnail carousel entirely.
+7. Do not leave an empty thumbnail gap.
+8. Preserve current image when changing between mobile and desktop layouts.
+9. Prevent horizontal overflow.
+
+Use the existing project's mobile breakpoint.
+
+Do not introduce a different photo management system for mobile.
+
+## 17. WordPress Photo Gallery Editor
+
+The user should be able to manage all gallery photographs directly from the existing Gallery page editor.
+
+### Gutenberg Controls
+
+Provide:
+
+1. Add Images.
+2. Remove Image.
+3. Reorder Images.
+4. Edit Caption.
+5. Replace Image.
+6. Edit or preserve image alt text.
+
+Use the WordPress Media Library for selecting photographs.
+
+Support selecting multiple images in one action if the existing MediaUpload integration permits it.
+
+### Data Structure
+
+Use stable structured records, similar to:
+
+```js
+[
+  {
+    id: "photo-1",
+    mediaId: 123,
+    caption: "",
+    alt: ""
+  }
+]
+```
+
+Use the project's existing media data contract.
+
+The structure is illustrative, not a requirement to duplicate stored Media Library metadata unnecessarily.
+
+### Requirements
+
+1. Support any reasonable number of images.
+2. Preserve the editor-selected order.
+3. Preserve captions.
+4. Preserve Media Library references.
+5. Preserve image dimensions and metadata.
+6. Allow captions to remain empty.
+7. Avoid requiring code changes to update the gallery.
+8. Persist all values correctly.
+9. Restore the current list when reopening Gutenberg.
+10. Prevent deleted images from remaining in the rendered carousel.
+
+The public frontend must render the current saved WordPress gallery data.
+
+## 18. Empty and Single-Image States
+
+Handle different amounts of content gracefully.
+
+### No Images
+
+Do not render broken Slick controls or empty image frames.
+
+Show an informative placeholder in the Gutenberg editor.
+
+The public frontend should avoid displaying a broken carousel.
+
+### One Image
+
+Display the image and optional caption.
+
+Hide unnecessary navigation controls.
+
+Do not initialise a looping carousel that creates duplicate slides or incorrect navigation.
+
+### Multiple Images
+
+Enable the complete synchronised carousel system.
+
+Ensure the main and thumbnail sliders remain functional for small collections.
+
+## 19. Responsive Video and Photo Layout
+
+The entire Gallery page must work at different viewport sizes.
+
+Requirements:
+
+1. Preserve existing page gutters.
+2. Keep large videos responsive.
+3. Preserve 16:9 video aspect ratios.
+4. Keep photographs large and proportionally displayed.
+5. Keep carousel controls accessible on mobile.
+6. Hide thumbnails at the mobile breakpoint.
+7. Preserve caption height.
+8. Avoid horizontal overflow.
+9. Avoid unexpected vertical page jumps.
+10. Preserve smooth responsive transitions.
+
+Test with both portrait and landscape images.
+
+## 20. Loading and Performance
+
+Gallery images and YouTube videos may be large.
+
+Requirements:
+
+1. Lazy-load below-the-fold YouTube iframes.
+2. Lazy-load images where supported without breaking Slick measurements.
+3. Preserve responsive image variants where available.
+4. Avoid loading all full-resolution images unnecessarily.
+5. Use Media Library thumbnail images for the thumbnail carousel.
+6. Preserve high-quality sources for the main carousel.
+7. Avoid unnecessary React rerenders.
+8. Clean up carousel instances appropriately.
+9. Preserve existing site loading screens.
+10. Respect reduced-motion preferences.
+
+Ensure the Gallery page does not become unnecessarily slow when many photographs are added.
+
+## 21. Gallery Heading Semantics
+
+The Video section does not need a visible title.
+
+The Photo section displays フォトギャラリー.
+
+Preserve accessible heading structure.
+
+If the existing page template does not render a page-level H1, provide an appropriate visually hidden Gallery page H1 or equivalent accessible structure without adding an unwanted visible heading above the videos.
+
+Use suitable H2/H3 elements for individual sections and video titles.
+
+Apply Yusei Magic as a typography variant independently of the chosen semantic level.
+
+## 22. Static GitHub Pages Demo Compatibility
+
+The Gallery must work in the standalone demo created in Epic-010.
+
+### Videos
+
+YouTube videos should load from their public embed URLs.
+
+No live WordPress backend should be required after the content snapshot has been exported.
+
+### Photographs
+
+The demo exporter must:
+
+1. Export all gallery image data.
+2. Include required full-size images.
+3. Include thumbnail images.
+4. Preserve captions.
+5. Preserve alt text.
+6. Rewrite local WordPress media URLs.
+7. Preserve image ordering.
+
+Requirements:
+
+- No localhost WordPress dependencies.
+- Video embeds remain functional.
+- Main carousel works.
+- Thumbnail syncing works on desktop.
+- Mobile single-carousel layout works.
+- Responsive assets resolve correctly.
+- Updating the demo through `npm run demo:deploy` includes the latest published Gallery changes.
+
+## 23. Preserve Other Website Features
+
+Do not modify:
+
+- Homepage Hero beyond Feature-001.
+- Classes page content.
+- Class Section decorations.
+- Testimonials carousel.
+- Header navigation.
+- Footer.
+- Contact Us form.
+- Contact Us Jump.
+- Existing wave animations.
+- Existing WordPress Media Library assets.
+
+The new Gallery-specific Slick implementation must not interfere with the existing Testimonials carousel implementation.
+
+## Acceptance Criteria
+
+- Existing Gallery page is used.
+- Video Gallery and Photo Gallery are editable Gutenberg blocks.
+- Video section uses Cream background.
+- Video section has no visible overall heading.
+- Multiple YouTube videos can be added.
+- Every video requires a title.
+- Video description is optional.
+- Videos can be added, removed and reordered.
+- Standard YouTube URLs are accepted.
+- Video embeds are large and responsive.
+- Video titles use Yusei Magic.
+- Photo section uses Light Blue background.
+- Photo section displays フォトギャラリー.
+- Photo heading uses Yusei Magic.
+- Main photo carousel uses Slick.
+- Main images are large and responsive.
+- Previous and Next controls overlap the main image area.
+- Controls use organic Dark Blue blobs and Cream chevrons.
+- Existing blob hover styling is reused.
+- Caption is displayed beneath the main carousel.
+- Caption area retains its height when empty.
+- Thumbnail carousel appears beneath captions on desktop.
+- Thumbnail count adapts to available width.
+- Thumbnail carousel extends to the page gutters.
+- Both carousels remain synchronised.
+- Selecting a thumbnail updates the main image.
+- Changing the main image updates the active thumbnail.
+- Mobile hides the thumbnail carousel.
+- Mobile keeps the main carousel and caption.
+- WordPress Media Library images are editable and reorderable.
+- Empty and single-image states work.
+- Existing site functionality remains unchanged.
+- GitHub Pages demo supports the Gallery.
+- No horizontal overflow or layout jumps.
+
+---
+
+# Epic-013 Implementation Workflow
+
+Use:
+
+`//completeEpic-013`
+
+Follow `AGENTS.md`.
+
+Process features in written order and stop at required WordPress handovers.
+
+## Phase 1 — Inspect Existing Architecture
+
+Before implementation:
+
+1. Read `AGENTS.md`.
+2. Inspect the Home Hero component and existing logo sizing.
+3. Inspect the current SCSS typography system.
+4. Inspect the existing Japanese heading variants.
+5. Inspect the shared SwimmingTurtle component.
+6. Inspect water-section SVGs, masks and wave boundaries.
+7. Inspect the existing Gallery page and its WordPress content.
+8. Inspect custom Gutenberg block registration conventions.
+9. Inspect the WordPress REST data mapping.
+10. Inspect the static-demo exporter.
+
+Do not duplicate existing capabilities unnecessarily.
+
+## Phase 2 — Feature-001
+
+1. Increase Home Hero desktop logo target to 350px.
+2. Increase mobile target to 250px.
+3. Preserve Logo Style options.
+4. Preserve wave geometry.
+5. Preserve lower-third grouping.
+6. Preserve the current Home Hero animations.
+7. Verify no content clipping or overlap.
+
+No WordPress handover required.
+
+## Phase 3 — Feature-002
+
+1. Integrate LINE Seed JP.
+2. Update the standard Japanese heading typography token.
+3. Integrate M PLUS Rounded 1c.
+4. Apply it only to the Japanese Home Hero slogan.
+5. Integrate Yusei Magic.
+6. Register the secondary Japanese heading variant.
+7. Apply it to four Class Section headings.
+8. Ensure the Gallery components from Feature-004 can use this same variant.
+9. Preserve other fonts and existing responsive sizing.
+
+No WordPress handover required.
+
+## Phase 4 — Feature-003
+
+1. Inspect current turtle clipping.
+2. Compare clipping boundaries against actual rendered water shapes.
+3. Reuse existing wave geometry for turtle visibility.
+4. Improve start and end calculations.
+5. Account for rotated turtle dimensions.
+6. Preserve all four travel directions.
+7. Preserve distance-based speeds.
+8. Preserve the post-exit appearance delay.
+9. Verify natural entrance and disappearance.
+10. Test on Home Hero, Page Links and Classes Hero.
+
+No WordPress handover required.
+
+## Phase 5 — Feature-004 Gutenberg Coding
+
+Before the user edits WordPress:
+
+1. Register `aloha/video-gallery`.
+2. Register `aloha/photo-gallery`.
+3. Add video-list editor controls.
+4. Implement required titles.
+5. Implement optional video descriptions.
+6. Implement YouTube URL validation.
+7. Implement the structured photograph collection.
+8. Add Media Library selection.
+9. Add image removal and reordering.
+10. Add optional captions.
+11. Preserve image metadata.
+12. Implement Gutenberg previews.
+13. Extend REST integration.
+14. Build the required WordPress editor assets.
+
+Do not require the user to hand-edit block JSON.
+
+## Phase 6 — Gallery React Implementation
+
+1. Create Video Gallery frontend component.
+2. Render large responsive YouTube embeds.
+3. Create Photo Gallery frontend component.
+4. Install and integrate a compatible Slick React implementation.
+5. Configure the large main-image carousel.
+6. Implement the organic arrow buttons.
+7. Implement persistent-height captions.
+8. Configure the desktop thumbnail carousel.
+9. Synchronise both sliders.
+10. Add responsive thumbnail counts.
+11. Hide the thumbnail slider on mobile.
+12. Handle empty and single-image collections.
+13. Preserve loading performance and accessibility.
+14. Integrate the two sections into the existing Gallery route.
+15. Extend static-demo export for Gallery data and media.
+
+## Phase 7 — WordPress Handover
+
+Stop after the editor implementation is ready.
+
+Provide the user with exact steps.
+
+The user should:
+
+1. Open the existing Gallery page.
+2. Add the Video Gallery block first.
+3. Add one or more videos.
+4. Enter a title for each.
+5. Enter optional descriptions where desired.
+6. Paste YouTube URLs.
+7. Add the Photo Gallery block underneath.
+8. Select images from the Media Library.
+9. Reorder images if desired.
+10. Add optional captions.
+11. Save the page.
+12. Reopen the editor and verify saved content.
+
+No sample videos or photographs should be published without the user selecting them.
+
+## Phase 8 — Final Gallery Verification
+
+Once WordPress content is configured:
+
+1. Verify actual videos render correctly.
+2. Verify titles and descriptions.
+3. Verify YouTube playback.
+4. Verify main photo carousel.
+5. Verify custom arrow controls.
+6. Verify caption behaviour.
+7. Verify thumbnail syncing.
+8. Verify mobile single-carousel layout.
+9. Verify responsive image sizing.
+10. Verify no layout jumps.
+11. Verify static-demo export.
+12. Verify the overall Gallery page layout.
+
+Do not deploy to GitHub Pages automatically unless deployment is authorised.
+
+---
+
+# Testing Requirements
+
+Test at:
+
+- 320px.
+- 375px.
+- 430px.
+- 768px.
+- 1024px.
+- 1440px.
+- 1920px where appropriate.
+
+## Feature-001
+
+- Desktop logo at 350px target.
+- Mobile logo at 250px target.
+- Existing Home Hero layout.
+- Both Logo Styles.
+- Water boundary clearance.
+- Slogan spacing.
+- Scroll-down arrow.
+
+## Feature-002
+
+- LINE Seed JP standard headings.
+- M PLUS Rounded 1c Japanese slogan.
+- Leckerli One English slogan preserved.
+- Yusei Magic Class Section titles.
+- Yusei Magic Gallery headings.
+- Correct Japanese glyph rendering.
+- No unintended font changes.
+
+## Feature-003
+
+- Turtle crossing the diagonal Home Hero wave.
+- Turtle entering and exiting Page Links.
+- Turtle entering and exiting Classes Hero.
+- All four travel directions.
+- Correct masking at organic boundaries.
+- No premature rectangular clipping.
+- Preserved swimming speed and wiggle.
+- Correct post-exit timing.
+- Reduced-motion behaviour.
+
+## Feature-004
+
+- Add/remove/reorder YouTube videos.
+- Mandatory video titles.
+- Optional descriptions.
+- URL parsing and safe embeds.
+- Responsive video sizing.
+- Add/remove/reorder photographs.
+- Caption persistence.
+- Media Library references.
+- Main Slick carousel.
+- Custom arrow controls.
+- Thumbnail selection and syncing.
+- Adaptive thumbnail counts.
+- Empty captions without layout jumps.
+- Single-image and empty states.
+- Mobile carousel without thumbnails.
+- Direct Gallery route and refresh.
+- WordPress save/reopen behaviour.
+- Static-demo compatibility.
+
+Run relevant React and Gutenberg builds.
+
+Run focused tests for data contracts, URL validation and carousel state where practical.
+
+Do not claim visual or browser verification unless it was actually performed.
+
+---
+
+# General Development Constraints
+
+1. Follow `AGENTS.md`.
+2. Preserve Epics 001–012 functionality unless explicitly changed.
+3. Keep WordPress as the source of editable content.
+4. Keep public presentation in React and SCSS.
+5. Register new custom blocks under Aloha Academy Layouts.
+6. Preserve existing Gutenberg identities and synced patterns.
+7. Reuse existing design tokens and fonts.
+8. Reuse existing water wave geometry.
+9. Reuse the shared SwimmingTurtle component.
+10. Preserve existing turtle speed calculations.
+11. Reuse the established organic blob shape.
+12. Reuse existing Font Awesome icons.
+13. Do not add jQuery DOM manipulation to React components.
+14. Do not change the existing Testimonials carousel implementation.
+15. Do not invent Gallery content.
+16. Do not introduce unnecessary dependencies.
+17. Respect reduced-motion preferences.
+18. Preserve accessibility and keyboard support.
+19. Prevent horizontal overflow.
+20. Maintain GitHub Pages static-demo compatibility.
+21. Do not reset or destroy the WordPress environment.
+
+Develop WordPress plugin changes in the existing mapped source:
+
+`backend/plugins/alohaalpha-core/`
+
+Do not generate a plugin ZIP for ordinary local development.
+
+---
+
+# Feature Tracking
+
+Update:
+
+`src/vibe/epics/epic-013/features.txt`
+
+Use existing valid statuses:
+
+- not started
+- in progress
+- blocked
+- complete
+
+Follow the existing rollback rules.
+
+Keep independent rollback history for each feature.
+
+Do not modify `bugs.txt` unless explicitly instructed.
+
+---
+
+# Completion Report
+
+For each feature, report:
+
+1. Final status.
+2. Changes implemented.
+3. Files modified.
+4. Tests performed.
+5. Responsive verification.
+6. WordPress configuration required or completed.
+7. Remaining limitations.
+
+For Feature-001, confirm the requested sizes and preservation of the existing Hero geometry.
+
+For Feature-002, confirm which components use each Japanese font.
+
+For Feature-003, explain how turtle visibility follows organic wave boundaries.
+
+For Feature-004, confirm that the WordPress editor can manage videos and photos independently, and that both Slick carousels remain synchronised.
+
+**Scope:** Complete Epic-013 Features 001–004 only. Do not begin Epic-014 or unrelated work.

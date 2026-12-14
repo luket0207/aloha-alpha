@@ -1,6 +1,9 @@
 @use '../styles/variables' as tokens;
+@use '../styles/mixins';
 
 .aloha-access-map {
+  @include mixins.directional-entrance('.aloha-access-map__reveal', 2.5rem);
+
   width: min(calc(100% - 2.5rem), tokens.$container-width);
   margin: 1rem auto 2rem;
   overflow: visible;
@@ -10,22 +13,6 @@
     margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
     color: tokens.$green;
     text-align: center;
-  }
-
-  &__reveal {
-    opacity: 1;
-    transform: none;
-  }
-
-  &[data-motion-ready='true']:not(.is-revealed) &__reveal {
-    opacity: 0;
-    transform: translate3d(0, 2.5rem, 0);
-  }
-
-  &[data-motion-ready='true'][data-animate='true'] &__reveal {
-    transition:
-      opacity 1s ease,
-      transform 1s cubic-bezier(.22, 1, .36, 1);
   }
 
   &__frame {
@@ -69,7 +56,6 @@
     }
   }
 }
-
 @media (max-width: 599px) {
   .aloha-access-map {
     width: min(calc(100% - 2rem), tokens.$container-width);
@@ -77,13 +63,5 @@
     &__frame {
       height: clamp(21rem, 115vw, 27rem);
     }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .aloha-access-map__reveal {
-    opacity: 1 !important;
-    transition: none !important;
-    transform: none !important;
   }
 }

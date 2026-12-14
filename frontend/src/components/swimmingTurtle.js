@@ -40,6 +40,7 @@ export function createTurtleJourney({
   containerWidth,
   minDurationMs,
   maxDurationMs,
+  referenceWidth,
   random = Math.random,
   turtleHeight,
   turtleWidth,
@@ -82,8 +83,8 @@ export function createTurtleJourney({
 
   const distance = Math.hypot(end.x - start.x, end.y - start.y);
   // For a vertical pass, project the same random positions onto a reference horizontal pass.
-  const referenceDistance = vertical
-    ? Math.hypot(width + (2 * clearance), horizontalExit - horizontalEntry)
+  const referenceDistance = vertical || (referenceWidth && referenceWidth !== width)
+    ? Math.hypot((referenceWidth || width) + (2 * clearance), horizontalExit - horizontalEntry)
     : distance;
 
   return {
@@ -94,5 +95,25 @@ export function createTurtleJourney({
     heading: calculateTurtleHeading(start, end),
     start,
     end,
+  };
+}
+
+export function extendTurtleExit(journey, end, container, turtle) {
+  const vertical = journey.direction === 'top-to-bottom' || journey.direction === 'bottom-to-top';
+  const axis = vertical ? 'y' : 'x';
+  const dimension = vertical ? 'height' : 'width';
+  const delta = journey.end[axis] - journey.start[axis];
+  const center = end[axis] + turtle[dimension] / 2;
+  const radius = Math.hypot(turtle.width, turtle.height) / 2 + 4;
+  const remaining = delta > 0 ? container[dimension] + radius - center : center + radius;
+  if (remaining <= 1) return null;
+
+  const fraction = remaining / Math.abs(delta);
+  return {
+    end: {
+      x: end.x + (journey.end.x - journey.start.x) * fraction,
+      y: end.y + (journey.end.y - journey.start.y) * fraction,
+    },
+    duration: journey.duration * fraction,
   };
 }

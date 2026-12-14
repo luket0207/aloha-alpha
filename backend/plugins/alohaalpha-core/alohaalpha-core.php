@@ -13,18 +13,34 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'ALOHAALPHA_CORE_VERSION', '0.2.0' );
 
 require_once __DIR__ . '/contact-api.php';
+require_once __DIR__ . '/gallery.php';
 require_once __DIR__ . '/header-settings.php';
 require_once __DIR__ . '/home-hero.php';
 require_once __DIR__ . '/patterns.php';
 require_once __DIR__ . '/site-assets.php';
 
+add_filter( 'wp_theme_json_data_theme', function ( WP_Theme_JSON_Data $theme_json ) {
+    $data    = $theme_json->get_data();
+    $palette = array_column( $data['settings']['color']['palette']['theme'] ?? array(), null, 'slug' );
+    $palette['light-blue'] = array(
+        'name'  => __( 'Light Blue', 'alohaalpha-core' ),
+        'slug'  => 'light-blue',
+        'color' => '#98dbe9',
+    );
+
+    return $theme_json->update_with( array(
+        'version'  => WP_Theme_JSON::LATEST_SCHEMA,
+        'settings' => array( 'color' => array( 'palette' => array_values( $palette ) ) ),
+    ) );
+} );
+
 /**
- * Load the three approved typefaces in the editor canvas only.
+ * Load the site's typefaces in the editor canvas only.
  */
 function alohaalpha_enqueue_editor_styles() {
     wp_enqueue_style(
         'alohaalpha-google-fonts',
-        'https://fonts.googleapis.com/css2?family=Leckerli+One&family=Mochiy+Pop+P+One&family=Zen+Maru+Gothic:wght@400;700&display=swap',
+        'https://fonts.googleapis.com/css2?family=Leckerli+One&family=M+PLUS+Rounded+1c&family=Mochiy+Pop+P+One&family=Yusei+Magic&family=Zen+Maru+Gothic:wght@400;700&display=swap',
         array(),
         null
     );
@@ -33,7 +49,7 @@ function alohaalpha_enqueue_editor_styles() {
         'alohaalpha-editor-typography',
         plugins_url( 'assets/css/editor-typography.css', __FILE__ ),
         array( 'alohaalpha-google-fonts' ),
-        ALOHAALPHA_CORE_VERSION
+        (string) filemtime( __DIR__ . '/assets/css/editor-typography.css' )
     );
 }
 add_action( 'enqueue_block_assets', function () {
@@ -68,6 +84,14 @@ add_action( 'enqueue_block_editor_assets', function () {
  * when WordPress needs them.
  */
 add_action( 'init', function () {
+    wp_register_script(
+        'alohaalpha-gallery-editor',
+        plugins_url( 'assets/js/gallery-editor.js', __FILE__ ),
+        array( 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-core-data', 'wp-data', 'wp-element', 'wp-i18n' ),
+        (string) filemtime( __DIR__ . '/assets/js/gallery-editor.js' ),
+        true
+    );
+
     $block_directories = array(
         'logo',
         'image-frame',
@@ -81,6 +105,10 @@ add_action( 'init', function () {
         'contact-details',
         'testimonials',
         'access-map',
+        'video-gallery',
+        'photo-gallery',
+        'faq-accordion',
+        'line-friend-section',
     );
 
     foreach ( $block_directories as $block_directory ) {

@@ -75,6 +75,17 @@ test('lifts the complete desktop Hero stack by 70px at its existing horizontal o
   assert.equal(water.contentLift(group, items, offset), 70);
 });
 
+test('uses the larger logo where it fits and retains the lift in narrower water', () => {
+  const group = { width: 298, height: 330 };
+  const parts = [{ width: 200, top: 0, bottom: 200 }, { width: 298, top: 216, bottom: 330 }];
+  const wide = desktopHeroWater(1905, 998).fitLogo(group, parts, 78);
+  const narrow = desktopHeroWater(1425, 818).fitLogo(group, parts, 78);
+  assert.equal(wide.width, 350);
+  assert.equal(wide.lift, 70);
+  assert.ok(narrow.width > 200 && narrow.width < 350);
+  assert.equal(narrow.lift, 70);
+});
+
 test('keeps the desktop Hero stack in place if the lift would collide with the wave or Header', () => {
   const group = { top: 445, height: 311, width: 211 };
   const items = [{ top: 0, bottom: 200, width: 200 }, { top: 212, bottom: 311, width: 211 }];

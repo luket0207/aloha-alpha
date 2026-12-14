@@ -1,0 +1,18 @@
+.aloha-faq-editor__entry {
+    border: 1px solid var(--aloha-light-blue);
+    margin: 0 0 1rem;
+    min-width: 0;
+    padding: 1rem;
+}
+
+.aloha-faq-editor__entry legend,
+.aloha-faq-editor__label {
+    font-weight: 600;
+}
+
+.aloha-faq-editor__answer {
+    border: 1px solid #757575;
+    min-height: 5rem;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+}

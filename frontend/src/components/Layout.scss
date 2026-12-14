@@ -4,6 +4,7 @@
   --aloha-header-background: #{tokens.$dark-green};
   --aloha-floating-control-size: 3.75rem;
   --aloha-floating-control-bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 10px);
+  --aloha-section-wave-height: clamp(4rem, 7vw, 6rem);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -19,4 +20,10 @@
 
 .site-layout__content {
   flex: 1 0 auto;
+}
+
+// Let the preceding background continue into a neighbouring section's entry wave.
+[data-wave-underlay]:has(+ [data-wave-overlay]),
+.site-layout__content:has(+ [data-wave-overlay]) > main > .wp-content > [data-wave-underlay]:last-child {
+  --aloha-wave-underlay-extension: var(--aloha-section-wave-height);
 }

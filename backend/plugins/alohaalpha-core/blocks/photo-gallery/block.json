@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "aloha/photo-gallery",
+  "title": "Photo Gallery",
+  "description": "An ordered Media Library photo collection with optional captions.",
+  "category": "aloha-layouts",
+  "icon": "format-gallery",
+  "textdomain": "alohaalpha-core",
+  "attributes": { "photos": { "type": "array", "default": [] } },
+  "supports": { "html": false },
+  "editorScript": "alohaalpha-gallery-editor",
+  "render": "file:./render.php"
+}

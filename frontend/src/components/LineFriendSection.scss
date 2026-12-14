@@ -1,0 +1,79 @@
+@use '../styles/variables' as tokens;
+@use '../styles/mixins';
+
+$line-band-background: #f1fffadd;
+
+.aloha-line-friend {
+  @include mixins.directional-entrance('.aloha-line-friend__content', -2.5rem);
+
+  --aloha-line-wave-height: clamp(3rem, 6vw, 5rem);
+  position: relative;
+  display: flow-root;
+  background: tokens.$cream;
+
+  > .aloha-image-divider--background {
+    inset: 0 0 auto;
+    height: calc(100% + var(--aloha-wave-underlay-extension, 0px));
+  }
+
+  &__band,
+  &__entry-wave {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__entry-wave,
+  &__band-wave {
+    width: 100%;
+    height: var(--aloha-line-wave-height);
+    pointer-events: none;
+  }
+
+  &__entry-wave {
+    display: none;
+    fill: tokens.$cream;
+  }
+
+  &__band-wave {
+    display: block;
+    fill: $line-band-background;
+  }
+
+  &__band {
+    width: min(calc(100% - #{tokens.$content-inline-gutter * 2}), tokens.$container-width);
+    margin: clamp(1.5rem, 4vw, 3rem) auto;
+  }
+
+  &__panel {
+    padding-block: clamp(2rem, 18vw, 4rem);
+    background-color: $line-band-background;
+  }
+
+  &__content {
+    width: min(calc(100% - 2 * #{tokens.$content-inline-gutter}), tokens.$container-width);
+    margin-inline: auto;
+    text-align: center;
+
+    h2 {
+      margin: 0;
+      color: #1b4672;
+    }
+
+    h2 + .aloha-line-friend__qr {
+      margin-block-start: clamp(1.25rem, 3vw, 2rem);
+    }
+  }
+
+  &__content &__qr {
+    display: block;
+    width: min(100%, 220px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    margin-inline: auto;
+  }
+}
+
+.aloha-access-map + .aloha-line-friend > .aloha-line-friend__entry-wave {
+  display: block;
+}

@@ -1,0 +1,1244 @@
+# Epic-014 — FAQs Page and Homepage LINE Friend Section
+
+## Overview
+
+This Epic contains two features:
+
+- Feature-001 — Build a WordPress-editable FAQs page with an animated accordion.
+- Feature-002 — Add a WordPress-editable LINE Friend Section to the Homepage.
+
+Continue using the existing React, SCSS, headless WordPress and Gutenberg architecture.
+
+Read and follow `AGENTS.md`.
+
+Preserve all completed functionality from Epics 001–013 unless explicitly changed.
+
+### Important — Previous Epic References
+
+These features were previously specified as Epic-013 Features 005 and 006.
+
+They have now been reassigned to Epic-014 Features 001 and 002.
+
+Before implementation:
+
+1. Check whether either feature has already been implemented.
+2. Reuse existing working components, blocks and data structures.
+3. Do not register duplicate Gutenberg blocks.
+4. Do not create duplicate pages or Homepage sections.
+5. Preserve completed work and its rollback history.
+6. Update tracking appropriately so implementation is owned by Epic-014.
+
+If the old features were only specifications, implement them under Epic-014.
+
+---
+
+# WordPress Setup and Coding Prerequisites
+
+**IMPORTANT: Coding must precede manual WordPress configuration for both features.**
+
+The Gutenberg blocks and frontend components must be implemented before the user can configure them.
+
+## Feature-001 — WordPress Steps
+
+After the FAQ Accordion block has been implemented:
+
+1. Open WordPress Admin.
+2. Navigate to Pages.
+3. Open the existing FAQs page.
+4. Set its title to exactly:
+
+   `よくあるご質問（FAQs)`
+
+5. Preserve the existing `/faqs/` permalink.
+6. Insert the new **FAQ Accordion** block.
+7. Add the first question and its mandatory answer.
+8. Add any additional question/answer pairs.
+9. Reorder questions as necessary.
+10. Save the page.
+11. Reopen the editor to verify the saved entries.
+12. Preview the page and confirm the first question is expanded.
+
+The Header navigation label must remain:
+
+`FAQs`
+
+Do not invent question or answer content.
+
+## Feature-002 — WordPress Steps
+
+After the LINE Friend Section block has been implemented:
+
+1. Open WordPress Admin.
+2. Open the Homepage.
+3. Locate the Access Map section.
+4. Insert **LINE Friend Section** immediately after Access Map.
+5. Confirm the title is:
+
+   `LINEで友だち追加!`
+
+6. Select or upload the QR code using the WordPress Media Library.
+7. Select a background image using the Media Library.
+8. Save the Homepage.
+9. Confirm LINE Friend Section appears before Contact Us.
+10. Preview the frontend.
+11. Test that the QR code can be scanned successfully.
+
+If Contact Us is automatically appended by React, place the LINE block at the end of the editable Homepage content instead.
+
+Do not create a duplicate Contact Us block.
+
+---
+
+# Feature-001 — Editable FAQs Page
+
+**Status:** complete
+
+**Notes:** WordPress has the required title and eight saved questions with answers. All eight reopened in Gutenberg with their IDs and editing controls intact. Chrome verified the published order, formatting, first-open behaviour, exclusive toggles, keyboard focus and seven viewport widths. The exported page passed desktop and mobile browser checks with WordPress requests blocked.
+
+## Objective
+
+Create a simple FAQs page using the existing Cream colour scheme.
+
+The page should feature a heading and an accordion with an editable collection of questions and answers.
+
+The client must be able to add, remove, reorder and update FAQs entirely through WordPress.
+
+## 1. Page Layout
+
+Use the existing route:
+
+`/faqs/`
+
+### Page Title
+
+Display exactly:
+
+**よくあるご質問（FAQs)**
+
+Requirements:
+
+1. Use the standard Japanese heading style.
+2. Font: Yusei Magic.
+3. Render as a semantic H1.
+4. Centre the title.
+5. Preserve responsive font sizing.
+6. Provide appropriate spacing from the Header.
+7. Provide comfortable spacing above the accordion.
+8. Avoid duplicate page titles.
+
+If the page template already renders the WordPress page title as an H1, reuse that instead of rendering a second heading.
+
+### Background
+
+Use the existing Cream theme:
+
+`#F1FFFA`
+
+Requirements:
+
+1. Apply the Cream background throughout the main FAQ page.
+2. Use existing page gutters.
+3. Keep the layout clean and simple.
+4. Centre the accordion horizontally.
+5. Preserve a comfortable reading width.
+6. Avoid decorative background images.
+7. Avoid unnecessarily large cards or decorative sections.
+8. Preserve Header, Contact Us and Footer integration.
+
+The accordion should be the main visual element.
+
+## 2. Gutenberg FAQ Accordion Block
+
+Register:
+
+`aloha/faq-accordion`
+
+Category:
+
+**Aloha Academy Layouts**
+
+### Required Functionality
+
+The client must be able to:
+
+1. Add an FAQ.
+2. Edit its question.
+3. Edit its answer.
+4. Remove an FAQ.
+5. Reorder FAQs.
+6. Add any reasonable number of FAQs.
+7. Save all changes in WordPress.
+8. Reopen the editor without losing content.
+
+Use the existing Gutenberg editing conventions.
+
+### Suggested Data Structure
+
+```js
+[
+  {
+    id: "faq-1",
+    question: "",
+    answer: ""
+  }
+]
+```
+
+Adapt this to the project's existing block-data architecture.
+
+Use stable identifiers rather than relying exclusively on array indexes.
+
+## 3. FAQ Editing Controls
+
+Each entry should contain:
+
+- Question input.
+- Answer editor.
+- Remove Question control.
+- Move Up / Move Down controls.
+
+An **Add Question** button should appear below the existing entries.
+
+### Questions
+
+Requirements:
+
+1. A question is mandatory.
+2. Support Japanese and English characters.
+3. Allow questions to wrap.
+4. Store only the actual question text.
+5. Do not require the editor to enter the `Q.` prefix.
+6. Preserve text when questions are reordered.
+
+### Answers
+
+Requirements:
+
+1. An answer is mandatory for every question.
+2. Support multiline answers.
+3. Support paragraphs.
+4. Allow basic formatting and links.
+5. Preserve appropriate formatting in the frontend.
+6. Validate missing answers.
+7. Show clear Gutenberg validation messages.
+8. Prevent incomplete entries from being published as valid FAQs.
+
+Do not silently replace missing answers with invented content.
+
+Where Gutenberg cannot reliably prevent the entire page from publishing, implement the strongest appropriate editor-side validation and ensure invalid entries never render as broken public accordion items.
+
+## 4. Accordion Initial State
+
+When the page loads, the first valid question should be expanded automatically.
+
+All remaining questions should be collapsed.
+
+### Requirements
+
+1. Expand the first FAQ on initial render.
+2. Display its answer immediately.
+3. Keep every other FAQ collapsed.
+4. Support any number of FAQs.
+5. Handle an empty collection gracefully.
+6. Preserve the correct first entry after WordPress reordering.
+
+The first-open rule applies when the page initially loads.
+
+## 5. Exclusive Accordion Behaviour
+
+Only one question may be expanded at a time.
+
+### Opening Another Question
+
+When a user clicks a collapsed question:
+
+1. The currently open question collapses.
+2. The selected question expands.
+3. The new answer becomes visible.
+4. Both transitions animate smoothly.
+5. The active chevron updates.
+
+### Closing the Current Question
+
+Clicking an already-expanded question should collapse it.
+
+This may leave every question closed.
+
+Do not force the first question to reopen.
+
+### Requirements
+
+1. Maintain one shared active-question state.
+2. Avoid independent open states that allow multiple questions to expand.
+3. Preserve state during ordinary rerenders.
+4. Avoid unnecessary scroll-position changes.
+5. Correctly handle removed or reordered questions.
+
+## 6. Automatic Bold Q. Prefix
+
+Every question must visually begin with:
+
+**Q.**
+
+This prefix should be generated automatically.
+
+### Requirements
+
+1. Render `Q.` in bold before each question.
+2. Do not store it as part of the question content.
+3. Do not require manual entry in WordPress.
+4. Preserve suitable spacing after the prefix.
+5. Keep the prefix aligned correctly with wrapped questions.
+6. Avoid duplicate prefixes.
+7. Keep the question itself independently editable.
+
+The prefix can be rendered as a separate inline element inside the accordion trigger.
+
+## 7. Question Typography
+
+Use the site's standard Japanese heading font:
+
+**Yusei Magic**
+
+Requirements:
+
+1. Apply to all accordion questions.
+2. Preserve readable responsive sizing.
+3. Preserve appropriate line height.
+4. Use the existing suitable text colour.
+5. Make the `Q.` prefix bold.
+6. Do not force the questions to use oversized page-title dimensions.
+
+This is standard Japanese heading typography, not a secondary heading variant.
+
+## 8. Answer Typography
+
+Use the standard Japanese body font:
+
+**Zen Maru Gothic**
+
+Requirements:
+
+1. Use normal body-text sizing.
+2. Support multiple paragraphs.
+3. Preserve line breaks and links.
+4. Use comfortable line height.
+5. Provide clear separation from the question.
+6. Preserve readable contrast.
+7. Handle long answers without clipping.
+
+## 9. Wavy Circle Chevron Controls
+
+Each question should have an organic wavy-circle button design to its left.
+
+Reuse the established shape used for Page Links and Gallery navigation.
+
+### Colours
+
+Circle background:
+
+`#1B4672`
+
+Chevron:
+
+`#F1FFFA`
+
+### Icon
+
+Use Font Awesome chevrons.
+
+### Closed State
+
+Chevron points down.
+
+### Open State
+
+Chevron points up.
+
+### Requirements
+
+1. Position the circle to the left of the question.
+2. Keep it vertically aligned with the question.
+3. Preserve enough spacing between icon and text.
+4. Use an appropriate responsive size.
+5. Animate the chevron rotation when opening and closing.
+6. Preserve the existing organic blob hover effect.
+7. Keep the chevron centred and upright relative to its intended orientation.
+8. Avoid continuous unnecessary rotation.
+
+The blob and chevron should have independent transform layers if required.
+
+## 10. Question Hover Effects
+
+Make the entire question header interactive.
+
+Requirements:
+
+1. Change the pointer cursor.
+2. Apply a subtle hover effect.
+3. Reuse the organic circle's established hover animation.
+4. Provide suitable text or background feedback.
+5. Preserve readable contrast.
+6. Add a visible keyboard focus state.
+7. Keep animations smooth.
+8. Make the entire question heading clickable, not only the chevron.
+
+Avoid excessive movement.
+
+## 11. Smooth Accordion Open/Close Animation
+
+Both expansion and collapse must animate.
+
+### Opening
+
+- Chevron rotates upwards.
+- Answer panel smoothly expands.
+- Answer becomes visible.
+- Following questions move down naturally.
+
+### Closing
+
+- Chevron rotates downwards.
+- Answer panel smoothly collapses.
+- Answer becomes hidden.
+- Following questions move upwards naturally.
+
+### Requirements
+
+1. Support answers of different lengths.
+2. Avoid fixed `max-height` values that clip long answers.
+3. Prevent sudden layout jumps.
+4. Preserve smooth easing.
+5. Avoid flickering when rapidly switching questions.
+6. Avoid unwanted opacity flashes.
+7. Keep the panel's measured height correct when content changes.
+8. Respect `prefers-reduced-motion`.
+
+Use an established accessible accordion implementation pattern or a suitable height/grid transition.
+
+Do not introduce a dependency merely for a simple accordion unless necessary.
+
+## 12. FAQ Spacing
+
+The page should be simple but well spaced.
+
+Requirements:
+
+1. Provide generous padding inside each question row.
+2. Provide appropriate padding inside expanded answers.
+3. Separate FAQ items using subtle dividers or spacing.
+4. Preserve consistent text alignment.
+5. Preserve comfortable spacing between the wavy controls and text.
+6. Preserve existing page gutters.
+7. Avoid excessive decorative cards.
+8. Support long Japanese questions.
+9. Scale spacing appropriately on mobile.
+
+## 13. Accessibility
+
+Requirements:
+
+1. Use semantic buttons for accordion triggers.
+2. Provide `aria-expanded`.
+3. Link triggers and panels using stable IDs.
+4. Preserve keyboard Tab navigation.
+5. Support Enter and Space activation.
+6. Use visible focus states.
+7. Prevent keyboard focus from entering collapsed content.
+8. Preserve accessible links inside answers.
+9. Respect reduced-motion preferences.
+10. Maintain appropriate text and background contrast.
+
+## 14. WordPress Integration
+
+Requirements:
+
+1. Preserve `/faqs/`.
+2. Preserve Header navigation label `FAQs`.
+3. Use WordPress as the source of FAQ content.
+4. Preserve question ordering.
+5. Preserve basic answer formatting.
+6. Ensure saved data can be read through the existing REST integration.
+7. Avoid hardcoded FAQ entries in React.
+8. Do not require clients to modify code.
+
+## 15. GitHub Pages Demo Compatibility
+
+Ensure the static demo exporter includes:
+
+- Page title.
+- FAQ questions.
+- FAQ answers.
+- Question ordering.
+- Required formatting.
+- Accordion functionality.
+
+The accordion must function without a live WordPress connection.
+
+## Acceptance Criteria
+
+- FAQ page uses the Cream theme.
+- Page heading is `よくあるご質問（FAQs)`.
+- Page heading uses Yusei Magic.
+- Navigation label remains `FAQs`.
+- WordPress editor supports adding FAQs.
+- WordPress editor supports removing FAQs.
+- WordPress editor supports reordering FAQs.
+- Questions and answers are mandatory.
+- First FAQ expands by default.
+- Opening another question collapses the previous one.
+- Clicking the active question closes it.
+- Question text uses Yusei Magic.
+- Answer text uses Zen Maru Gothic.
+- `Q.` appears automatically in bold.
+- Wavy-circle Dark Blue chevrons appear on the left.
+- Chevron rotation is animated.
+- Opening and closing are animated smoothly.
+- Question headings have hover effects.
+- Responsive spacing is correct.
+- Keyboard and accessibility behaviour works.
+- WordPress data persists.
+- Static demo works.
+- No horizontal overflow.
+
+---
+
+# Feature-002 — Homepage LINE Friend Section
+
+**Status:** complete
+
+**Notes:** The published section is below Access Map and above Contact Us. The saved title, QR code and background reopened in Gutenberg. Chrome verified seven widths, desktop parallax, mobile static imagery, the downward entrance, reduced motion and the wave underlay. A local decoder read the real QR at its displayed size and identified a LINE HTTPS destination. The exported section passed desktop and mobile checks with WordPress requests blocked.
+
+## Objective
+
+Add a new Homepage section encouraging users to add Aloha Academy as a friend on LINE.
+
+The section should feature:
+
+1. An editable image background.
+2. A wide, opaque wavy content area.
+3. The title `LINEで友だち追加!`.
+4. A centred, editable LINE QR code.
+
+The section should appear below Access Map and above Contact Us.
+
+## 1. Homepage Position
+
+The new Homepage order should include:
+
+```text
+Existing Homepage Content
+          |
+       Access Map
+          |
+          v
+    LINE Friend Section
+          |
+          v
+       Contact Us
+          |
+         Footer
+```
+
+### Requirements
+
+1. Insert immediately after Access Map.
+2. Place before Contact Us.
+3. Preserve Access Map functionality.
+4. Preserve Contact Us functionality.
+5. Do not create a duplicate Contact Us section.
+6. Preserve the Header and Footer.
+7. Ensure WordPress controls the section content.
+8. Allow future sections to be inserted beneath LINE.
+
+Do not make LINE depend on Contact Us being its permanent next sibling.
+
+## 2. Gutenberg LINE Friend Section Block
+
+Register:
+
+`aloha/line-friend-section`
+
+Category:
+
+**Aloha Academy Layouts**
+
+### Required Editor Fields
+
+- Title.
+- QR Code Image.
+- Background Image.
+
+### Default Title
+
+`LINEで友だち追加!`
+
+Requirements:
+
+1. Prepopulate the title.
+2. Allow it to be edited.
+3. Allow Media Library selection for both images.
+4. Allow replacing either image.
+5. Allow removing either image.
+6. Preserve Media Library attachment references.
+7. Display an editor preview.
+8. Preserve settings when reopening Gutenberg.
+9. Keep QR image and background image independent.
+
+The user should not need to edit React or SCSS to update the section.
+
+## 3. Background Image
+
+Reuse the established Image Divider / Testimonials background implementation.
+
+### Requirements
+
+1. Use the WordPress-selected background image.
+2. Preserve the original image aspect ratio.
+3. Cover the section appropriately.
+4. Avoid excessive zoom.
+5. Preserve responsive sizing.
+6. Reuse shared background positioning.
+7. Reuse organic clipping and wave behaviour.
+8. Prevent exposed image edges.
+9. Keep the image behind content.
+10. Avoid horizontal overflow.
+
+Do not invent a background photograph or hardcode a Media Library attachment ID.
+
+### Desktop Parallax
+
+Use the existing working desktop Image Divider-style parallax.
+
+Requirements:
+
+1. Move the image in response to page scrolling.
+2. Preserve existing scroll progress calculations.
+3. Preserve correct centre alignment.
+4. Provide adequate image overscan.
+5. Prevent visible image edges.
+6. Avoid arbitrary movement multipliers that make parallax imperceptible.
+7. Keep parallax independent of content animation.
+
+### Mobile
+
+Follow the established mobile Testimonials treatment:
+
+1. Static image background.
+2. Responsive image coverage.
+3. No unnecessary additional zoom.
+4. Correct organic clipping.
+5. No exposed edges.
+
+Do not modify the existing Testimonials or Image Divider components' behaviour.
+
+## 4. Full-Width Opaque Content Band
+
+Place a solid content band over the background photograph.
+
+This should resemble the established Testimonials / Image Divider visual treatment, but the opaque content region should span the entire section width.
+
+### Background Colour
+
+Use the Cream theme:
+
+`#F1FFFA`
+
+### Width
+
+**100% of the section's available width.**
+
+The band itself should reach the section's edges.
+
+Its inner content should still respect the site's normal horizontal gutters.
+
+### Requirements
+
+1. Make the opaque band full width.
+2. Preserve a separate photographic background layer.
+3. Add organic top and bottom boundaries to the band.
+4. Reuse the existing wave shapes.
+5. Preserve correct mobile wave dimensions.
+6. Keep the band fully opaque.
+7. Avoid a narrow floating-card appearance.
+8. Avoid unwanted borders or shadows.
+9. Preserve enough padding around the content.
+10. Keep the image visible around the organic boundaries.
+
+### Layering
+
+Use:
+
+1. Background image.
+2. Background-only overlay if required by the shared component.
+3. Cream opaque wavy band.
+4. Title and QR code.
+
+Do not apply transparency to the QR code or heading.
+
+## 5. Vertical Padding
+
+Use the same content padding as Testimonials:
+
+```scss
+padding-block: clamp(8rem, 18vw, 9rem);
+```
+
+Use this exact expression.
+
+### Requirements
+
+1. Apply the padding inside the content band.
+2. Preserve ample space above the title.
+3. Preserve ample space beneath the QR code.
+4. Maintain appropriate spacing between title and QR.
+5. Prevent wave boundaries from overlapping content.
+6. Keep wave depth independent of the section height.
+7. Allow section height to adapt to its content.
+8. Avoid unnecessary layout shifts.
+
+Do not apply this padding to the image itself.
+
+## 6. Title
+
+Display:
+
+**LINEで友だち追加!**
+
+### Typography
+
+Font:
+
+**Yusei Magic**
+
+Requirements:
+
+1. Use the standard Japanese heading style.
+2. Centre horizontally.
+3. Use the correct semantic heading level within the Homepage.
+4. Preserve responsive text size.
+5. Preserve existing suitable heading colour.
+6. Provide appropriate spacing below the title.
+7. Keep the title editable in Gutenberg.
+8. Do not introduce the removed secondary heading variant.
+
+## 7. QR Code
+
+Use an image selected through the WordPress Media Library.
+
+### Editor Functionality
+
+The client must be able to:
+
+1. Upload a QR code.
+2. Select an existing QR code.
+3. Replace the QR code.
+4. Remove the QR code.
+5. Save and reopen the block.
+6. See a useful preview.
+
+### Frontend Appearance
+
+Requirements:
+
+1. Centre the QR image horizontally.
+2. Preserve its original aspect ratio.
+3. Display it sharply.
+4. Avoid blurring or image filters.
+5. Do not rotate it.
+6. Do not crop it.
+7. Do not stretch it disproportionately.
+8. Preserve sufficient quiet space around the QR code.
+9. Make it suitable for smartphone scanning.
+10. Keep it within the viewport on mobile.
+
+### Suggested Sizing
+
+Use approximately 250–300px maximum width as the starting point.
+
+Constrain responsively on mobile.
+
+Do not enlarge a low-resolution QR code excessively.
+
+Prefer crisp image rendering where appropriate.
+
+### Accessibility
+
+Provide appropriate alternative text.
+
+Suggested default:
+
+`LINE友だち追加用QRコード`
+
+Use Media Library metadata where available.
+
+### Missing Image
+
+Do not invent a QR code.
+
+If no QR code is selected:
+
+- Show a helpful placeholder inside Gutenberg.
+- Avoid a broken image on the public frontend.
+- Preserve the ability to configure the block later.
+
+## 8. Scroll Entrance Animation
+
+The content band should use the same scroll-trigger conditions as Access Map.
+
+However, its movement direction should be reversed.
+
+### Existing Access Map Behaviour
+
+The Access Map content moves upwards into its final position.
+
+### New LINE Behaviour
+
+The LINE content should move **downwards** into its final position.
+
+### Requirements
+
+1. Reuse the existing Access Map visibility trigger.
+2. Use the same IntersectionObserver approach.
+3. Preserve the current trigger threshold.
+4. Preserve the existing scroll-direction rules.
+5. Preserve the current reset behaviour.
+6. Preserve the current animation duration.
+7. Preserve the current easing.
+8. Reverse only the movement direction.
+9. Apply the animation to the title and QR code together.
+10. Respect reduced-motion preferences.
+
+### Motion
+
+Begin slightly above the final resting position.
+
+Move downwards and fade into place.
+
+Illustrative:
+
+```scss
+.line-friend__content {
+  opacity: 0;
+  transform: translateY(-40px);
+}
+
+.line-friend__content.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+```
+
+Use the actual Access Map movement distance and timing where possible.
+
+### Important
+
+Do not animate:
+
+- The section's background image as part of the entrance.
+- The opaque band's organic boundaries.
+- The entire section's layout height.
+
+Only the title and QR code content should perform the downward entrance.
+
+The background may continue its independent desktop parallax behaviour.
+
+## 9. Access Map to LINE Transition
+
+The background must interact correctly with the section above.
+
+### Requirements
+
+1. Inspect the existing Access Map lower boundary.
+2. Reuse the established section-transition approach.
+3. Ensure the LINE background continues behind the appropriate wave region.
+4. Preserve Access Map appearance.
+5. Avoid exposed white gaps.
+6. Avoid straight background seams.
+7. Avoid duplicate competing waves.
+8. Preserve responsive wave geometry.
+
+Do not rely on arbitrary negative margins to cover a broken transition.
+
+Use the existing background-underlay conventions.
+
+## 10. LINE to Contact Us Transition
+
+The Contact Us section currently follows LINE.
+
+Its top wave must integrate seamlessly with the LINE section.
+
+### Requirements
+
+1. Preserve the existing Contact Us top wave.
+2. Preserve Contact Us Green background.
+3. Ensure the correct preceding LINE background shows behind its transparent wave areas.
+4. Prevent exposed white gaps.
+5. Prevent Cream or background-image seams where they are not intended.
+6. Preserve organic wave shape.
+7. Preserve correct layering.
+8. Avoid altering Contact Us content.
+9. Ensure mobile wave depth remains correct.
+
+The transition should look intentional rather than like two separate rectangular components.
+
+## 11. Future-Proof Section Boundaries
+
+Another section will be inserted beneath LINE in a future Epic.
+
+Design the LINE section so this can happen without extensive rewriting.
+
+### Requirements
+
+1. Do not hardcode Contact Us as the permanent next sibling.
+2. Do not use selectors that only work when LINE is immediately followed by Contact Us.
+3. Make background-underlay behaviour reusable.
+4. Allow the next section to provide its own wave or boundary.
+5. Support different neighbouring section colours.
+6. Avoid duplicate or overlapping waves when another component is inserted.
+7. Preserve the current visual appearance until additional sections are introduced.
+
+## 12. Responsive Behaviour
+
+### Desktop
+
+Verify:
+
+- Full-width photographic background.
+- Smooth background parallax.
+- Full-width opaque content band.
+- Organic top and bottom band edges.
+- Centred heading.
+- Centred QR code.
+- Appropriate padding.
+- Downward content entrance.
+
+### Mobile
+
+Verify:
+
+- Static photographic background.
+- Correct image scaling.
+- Full-width opaque content.
+- Non-stretched waves.
+- Responsive heading.
+- Appropriately sized QR code.
+- Preserved quiet space for scanning.
+- Downward entrance.
+- No horizontal overflow.
+
+## 13. Preserve Other Homepage Features
+
+Do not change:
+
+- Home Hero.
+- Page Links.
+- Testimonials.
+- Class Sections.
+- Access Map location or map functionality.
+- Access Map entrance animation.
+- Contact Us fields.
+- Contact Us booking buttons.
+- Header.
+- Footer.
+- Existing loading screens.
+
+Reuse established shared components without altering their behaviour elsewhere.
+
+## 14. GitHub Pages Demo Compatibility
+
+Extend the existing demo exporter.
+
+The export must include:
+
+- LINE block data.
+- Saved title.
+- QR code image.
+- Background image.
+- Relevant media metadata.
+- Valid rewritten media URLs.
+
+Requirements:
+
+1. Do not depend on localhost WordPress URLs.
+2. Preserve frontend animations.
+3. Preserve responsive behaviour.
+4. Preserve static mobile background.
+5. Preserve desktop parallax.
+6. Ensure selected images load in the static demo.
+
+Do not deploy automatically without authorisation.
+
+## Acceptance Criteria
+
+- LINE section appears below Access Map.
+- LINE section appears above Contact Us.
+- Title is `LINEで友だち追加!`.
+- Title uses Yusei Magic.
+- QR code is centred.
+- QR image is editable through WordPress.
+- Background image is editable through WordPress.
+- Shared Image Divider-style background is used.
+- Desktop parallax works.
+- Mobile background remains static.
+- Opaque Cream content band spans the full section width.
+- Band has organic top and bottom boundaries.
+- Vertical padding matches Testimonials.
+- QR code preserves its aspect ratio and remains scannable.
+- Content animates downwards into view.
+- Scroll trigger matches Access Map.
+- Background and waves do not move with content entrance.
+- Adjacent section transitions have no exposed gaps.
+- Future sections can be inserted below LINE.
+- Existing Homepage components remain unchanged.
+- WordPress content persists.
+- GitHub Pages demo supports the section.
+- No horizontal overflow.
+
+---
+
+# Epic-014 Implementation Workflow
+
+## Phase 1 — Preparation
+
+1. Read `AGENTS.md`.
+2. Inspect Epic-013 Features 005 and 006 for any existing implementation.
+3. Reuse work already completed where applicable.
+4. Inspect the existing FAQs page.
+5. Inspect the Homepage section structure.
+6. Inspect Gutenberg block registration conventions.
+7. Inspect the existing typography tokens.
+8. Inspect organic blob controls and shared wave components.
+9. Inspect Testimonials and Image Divider background systems.
+10. Inspect Access Map animation triggers.
+11. Inspect Contact Us boundary integration.
+12. Inspect the static-demo exporter.
+
+## Phase 2 — Feature-001 Gutenberg Implementation
+
+1. Register `aloha/faq-accordion`.
+2. Implement editable question/answer records.
+3. Implement Add Question.
+4. Implement Remove Question.
+5. Implement reordering.
+6. Implement mandatory-field validation.
+7. Preserve stable item IDs.
+8. Implement Gutenberg previews.
+9. Integrate block data with the existing REST system.
+
+## Phase 3 — Feature-001 React Implementation
+
+1. Use the existing `/faqs/` route.
+2. Render the required H1 once.
+3. Apply Cream theme.
+4. Render the FAQ accordion.
+5. Open the first FAQ by default.
+6. Implement exclusive accordion state.
+7. Generate the bold `Q.` prefix.
+8. Apply Yusei Magic to questions.
+9. Apply Zen Maru Gothic to answers.
+10. Add organic Dark Blue chevron controls.
+11. Animate opening and closing.
+12. Add hover and keyboard focus feedback.
+13. Implement accessibility.
+14. Add static-demo support.
+
+## Phase 4 — Feature-002 Gutenberg Implementation
+
+1. Register `aloha/line-friend-section`.
+2. Add editable title.
+3. Add QR Media Library selection.
+4. Add background Media Library selection.
+5. Preserve image metadata.
+6. Implement Gutenberg preview.
+7. Integrate block data with the existing REST system.
+
+## Phase 5 — Feature-002 React Implementation
+
+1. Create the LINE section component.
+2. Reuse the shared background-parallax implementation.
+3. Implement the opaque Cream wavy band.
+4. Make the band full width.
+5. Apply Testimonials vertical padding.
+6. Render the title and QR code.
+7. Reuse Access Map scroll-trigger logic.
+8. Reverse entrance movement to downward.
+9. Insert the section after Access Map.
+10. Preserve Contact Us below it.
+11. Integrate section-background underlays.
+12. Preserve future neighbouring-section compatibility.
+13. Extend the static-demo exporter.
+
+## Phase 6 — WordPress Handover
+
+After the editor and frontend code is ready, stop and provide the user with the required WordPress steps.
+
+### FAQs
+
+1. Open the existing FAQs page.
+2. Confirm its title.
+3. Insert FAQ Accordion.
+4. Add the question/answer pairs.
+5. Save the page.
+6. Preview the accordion.
+
+### LINE Friend Section
+
+1. Open the Homepage.
+2. Insert LINE Friend Section below Access Map.
+3. Confirm the title.
+4. Select or upload QR code.
+5. Select the background image.
+6. Save.
+7. Preview the page.
+
+Do not fabricate FAQ entries, background photography or a QR code.
+
+## Phase 7 — Final Verification
+
+After WordPress setup:
+
+1. Verify FAQ editing and persistence.
+2. Verify accordion default state.
+3. Verify exclusive expansion.
+4. Verify `Q.` prefix.
+5. Verify smooth open/close animation.
+6. Verify keyboard behaviour.
+7. Verify LINE section positioning.
+8. Verify title and QR rendering.
+9. Verify QR scanning.
+10. Verify the background image.
+11. Verify the full-width opaque band.
+12. Verify downward scroll entrance.
+13. Verify seamless section boundaries.
+14. Verify mobile and desktop.
+15. Verify static-demo export.
+16. Run focused tests and builds.
+
+---
+
+# Testing Requirements
+
+Test at:
+
+- 320px.
+- 375px.
+- 430px.
+- 768px.
+- 1024px.
+- 1440px.
+- 1920px where appropriate.
+
+## Feature-001
+
+Test:
+
+1. No FAQs.
+2. One FAQ.
+3. Multiple FAQs.
+4. Long question text.
+5. Multiline answers.
+6. Missing mandatory answers.
+7. Add/remove/reorder operations.
+8. First-question default expansion.
+9. Switching between questions.
+10. Closing the active question.
+11. Automatic `Q.` prefix.
+12. Animated chevrons.
+13. Hover and keyboard focus.
+14. Reduced-motion behaviour.
+15. WordPress persistence.
+
+## Feature-002
+
+Test:
+
+1. Correct Homepage placement.
+2. Editable title.
+3. QR code upload and replacement.
+4. Background image selection.
+5. QR image rendering and scanning.
+6. Full-width content band.
+7. Correct wave dimensions.
+8. Correct vertical padding.
+9. Desktop parallax.
+10. Mobile static background.
+11. Downward entrance animation.
+12. Access Map trigger parity.
+13. Seamless section transitions.
+14. Future-section compatibility.
+15. Static-demo export.
+
+Do not claim browser or WordPress verification unless actually performed.
+
+---
+
+# Development Constraints
+
+1. Follow `AGENTS.md`.
+2. Keep WordPress as the source of editable content.
+3. Keep React and SCSS responsible for the public presentation.
+4. Register new blocks under Aloha Academy Layouts.
+5. Preserve existing Gutenberg block identities.
+6. Avoid duplicate implementation from Epic-013.
+7. Use Yusei Magic for Japanese headings.
+8. Use Zen Maru Gothic for Japanese body text.
+9. Preserve current Home Hero slogan fonts.
+10. Use the existing design palette.
+11. Use `#98DBE9` as Light Blue.
+12. Preserve established organic waves and shapes.
+13. Reuse Font Awesome icons.
+14. Reuse existing scroll animation conditions.
+15. Preserve existing page gutters.
+16. Respect reduced-motion preferences.
+17. Preserve accessibility.
+18. Preserve existing synced patterns.
+19. Preserve GitHub Pages demo compatibility.
+20. Do not reset the WordPress database.
+21. Do not modify unrelated Epics.
+
+---
+
+# Feature Tracking
+
+Create or update:
+
+`src/vibe/epics/epic-014/features.txt`
+
+Track:
+
+- Feature-001 — Editable FAQs Page.
+- Feature-002 — Homepage LINE Friend Section.
+
+Use the existing statuses:
+
+- not started
+- in progress
+- blocked
+- complete
+
+Follow the rollback and implementation-history conventions in `AGENTS.md`.
+
+Maintain independent rollback records.
+
+If previous Epic-013 entries exist, mark their reassignment appropriately rather than duplicating the work or losing historical progress.
+
+---
+
+# Completion Report
+
+For each feature, report:
+
+1. Final status.
+2. Changes implemented.
+3. Files modified.
+4. Tests performed.
+5. Responsive verification.
+6. WordPress configuration required or completed.
+7. Remaining limitations.
+
+For Feature-001, confirm that the client can add, remove, reorder and edit questions and answers without code changes.
+
+For Feature-002, confirm that the QR code and background are editable, the content band is full width, the content animates downwards and all neighbouring waves remain seamless.
+
+**Scope:** Implement Epic-014 Features 001 and 002 only. Do not begin Epic-015 or unrelated work.

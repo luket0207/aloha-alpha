@@ -77,9 +77,8 @@
   display: none;
 }
 
-.aloha-hero__turtle {
-  right: calc(100% - var(--aloha-hero-water-width));
-  clip-path: polygon(0 0, 91% 0, 96% 52%, 100% 100%, 0 100%);
+.aloha-hero__water-clip {
+  position: absolute;
 }
 
 .aloha-hero__lower-third {
@@ -160,7 +159,7 @@
 }
 
 .aloha-hero__slogan--japanese {
-  font-family: tokens.$font-heading-japanese;
+  font-family: tokens.$font-slogan-japanese;
 }
 
 .aloha-hero__slogan--english {
@@ -227,7 +226,14 @@
   }
 
   .aloha-hero__turtle {
+    --aloha-swimming-reference-width-ratio: 0.75;
+    right: auto;
+    width: var(--aloha-hero-desktop-water-end);
     clip-path: var(--aloha-hero-desktop-water-clip);
+  }
+
+  .aloha-hero__turtle .aloha-swimming-turtle__traveller {
+    max-width: 16.5%;
   }
 
   .aloha-hero__lower-third {
@@ -243,6 +249,7 @@
 
   .aloha-hero__content {
     grid-template-rows: auto auto;
+    grid-template-columns: minmax(0, 1fr);
     flex: none;
     inset-block-start: calc(-1 * var(--aloha-hero-content-lift, 0px));
     justify-items: center;
@@ -256,6 +263,10 @@
     pointer-events: auto;
   }
 
+  .aloha-hero__logo {
+    width: var(--aloha-hero-desktop-logo-width, min(100%, var(--aloha-hero-logo-width)));
+  }
+
   .aloha-hero__slogans {
     grid-row: 2;
     padding-block-end: 0;
@@ -264,7 +275,8 @@
 
 @media (max-width: 767px) {
   .aloha-hero {
-    --aloha-hero-logo-width: 120px;
+    --aloha-hero-logo-width: 250px;
+    --aloha-hero-mobile-water-top: 38%;
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -279,15 +291,14 @@
   }
 
   .aloha-hero__wave--mobile {
-    top: 38%;
+    top: var(--aloha-hero-mobile-water-top);
     display: block;
-    height: 62%;
+    height: calc(100% - var(--aloha-hero-mobile-water-top));
   }
 
   .aloha-hero__turtle {
-    top: 38%;
-    right: 0;
-    clip-path: polygon(0 23%, 19% 5%, 37% 33%, 59% 17%, 78% 3%, 100% 12%, 100% 100%, 0 100%);
+    top: var(--aloha-hero-mobile-water-top);
+    clip-path: url('#aloha-hero-mobile-water-clip');
   }
 
   .aloha-hero__content {
@@ -308,15 +319,11 @@
   .aloha-hero {
     --aloha-hero-scroll-bottom: 4.4rem;
     --aloha-hero-scroll-size: 3rem;
+    --aloha-hero-mobile-water-top: 35%;
   }
 
   .aloha-hero__slides {
     height: 55%;
-  }
-
-  .aloha-hero__wave--mobile {
-    top: 35%;
-    height: 65%;
   }
 
   .aloha-hero__content {

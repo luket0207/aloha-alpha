@@ -82,6 +82,8 @@ Styles are written in SCSS, compiled automatically by Vite using the `sass` deve
 - For component-level styling, create an `Example.scss` next to `Example.jsx` and import it from that component; use `@use` for shared tokens and mixins.
 - The generated CSS is saved into `backend/themes/alohaalpha/dist` when you run `npm run build` or `npm run build:watch`.
 
+Light Blue is `#98DBE9`. Use `$light-blue` in SCSS or `--aloha-light-blue` in CSS. The AlohaAlpha Core plugin registers the Gutenberg preset under the `light-blue` slug. Run `node --test frontend/src/styles/palette.test.js` to check that the frontend and editor values agree and the retired colour stays out of runtime source.
+
 **Do not delete `backend/themes/alohaalpha/style.css`.** WordPress requires its theme header comment to identify the theme, even though the frontend styles come from SCSS.
 
 ## Notes

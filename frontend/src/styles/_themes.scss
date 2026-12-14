@@ -5,6 +5,7 @@
   --aloha-green: #{tokens.$green};
   --aloha-dark-green: #{tokens.$dark-green};
   --aloha-light-blue: #{tokens.$light-blue};
+  --wp--preset--color--light-blue: var(--aloha-light-blue);
   --aloha-cream: #{tokens.$cream};
   --aloha-mocha: #{tokens.$mocha};
   --aloha-grey: #{tokens.$grey};
@@ -14,6 +15,11 @@
   --aloha-font-heading-japanese: #{tokens.$font-heading-japanese};
   --aloha-font-body: #{tokens.$font-body};
 }
+
+// Match Gutenberg's preset classes in the static export, which has no WordPress global styles.
+.has-light-blue-color { color: var(--wp--preset--color--light-blue) !important; }
+.has-light-blue-background-color { background-color: var(--wp--preset--color--light-blue) !important; }
+.has-light-blue-border-color { border-color: var(--wp--preset--color--light-blue) !important; }
 
 .theme-green {
   @include mixins.theme(tokens.$green, tokens.$cream, tokens.$yellow);

@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   calculateTurtleHeading,
   createTurtleJourney,
+  extendTurtleExit,
   randomTurtleDuration,
   randomTurtleInterval,
   TURTLE_DURATION_MAX_MS,
@@ -167,4 +168,17 @@ test('vertical routes match horizontal speed on short or tall layouts without cl
     assert.ok(Math.abs(distance(vertical) / vertical.duration - distance(horizontal) / horizontal.duration) < 1e-10);
     assert.ok(containerWidth > containerHeight ? vertical.duration < 10000 : vertical.duration > 14000);
   }
+});
+
+test('extends the exit after a resize without increasing swimming speed', () => {
+  const dimensions = { width: 100, height: 80 };
+  const pass = createTurtleJourney({
+    containerWidth: 400, containerHeight: 300, referenceWidth: 300,
+    turtleWidth: dimensions.width, turtleHeight: dimensions.height, random: () => 0,
+  });
+  const extension = extendTurtleExit(pass, pass.end, { width: 600, height: 300 }, dimensions);
+  const length = (start, end) => Math.hypot(end.x - start.x, end.y - start.y);
+  assert.ok(pass.duration > 5000);
+  assert.ok(Math.abs(length(pass.end, extension.end) / extension.duration - length(pass.start, pass.end) / pass.duration) < 1e-10);
+  assert.equal(extendTurtleExit(pass, extension.end, { width: 600, height: 300 }, dimensions), null);
 });

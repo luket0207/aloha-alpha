@@ -1,0 +1,203 @@
+@use '../styles/variables' as tokens;
+
+$faq-dark-blue: #1b4672;
+
+.faqs-page {
+  .wp-content {
+    width: min(calc(100% - 2 * #{tokens.$content-inline-gutter}), tokens.$container-width);
+    margin-inline: auto;
+  }
+
+  h1 {
+    margin-block-end: clamp(1.75rem, 5vw, 3.5rem);
+    color: $faq-dark-blue;
+    text-align: center;
+  }
+}
+
+.site-layout__content:has(> .faqs-page) + .contact-us__full .contact-us__top-wave {
+  background-color: tokens.$light-blue;
+}
+
+.aloha-faq {
+  --faq-control-size: clamp(2.75rem, 5vw, 3.5rem);
+  --faq-gap: clamp(0.75rem, 2vw, 1.25rem);
+  --faq-edge-height: clamp(0.5rem, 2vw, 0.875rem);
+  --faq-transition: 320ms cubic-bezier(.22, 1, .36, 1);
+  width: min(100%, 52rem);
+  margin-inline: auto;
+
+  &__item {
+    padding-block-end: 1px;
+  }
+
+  &__question {
+    margin: 0;
+  }
+
+  &__trigger {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: var(--faq-gap);
+    padding: clamp(0.85rem, 2.5vw, 1.5rem) 0;
+    border: 0;
+    background: transparent;
+    color: $faq-dark-blue;
+    cursor: pointer;
+    font: 400 clamp(1.2rem, 2.5vw, 1.65rem) / 1.45 tokens.$font-heading-japanese;
+    text-align: start;
+    overflow-wrap: anywhere;
+
+    &:focus-visible {
+      outline: 3px solid tokens.$green;
+      outline-offset: 3px;
+    }
+  }
+
+  &__decoration {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0.5px;
+    pointer-events: none;
+  }
+
+  &__hover-background {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 240ms ease;
+
+    &::before {
+      position: absolute;
+      inset-block: calc(var(--faq-edge-height) - 1px);
+      inset-inline: 0;
+      background-color: tokens.$cream;
+      content: '';
+    }
+  }
+
+  &__trigger:focus-visible &__hover-background {
+    opacity: 1;
+  }
+
+  &__edge {
+    position: absolute;
+    inset-inline-start: 0;
+    width: 100%;
+    height: var(--faq-edge-height);
+    overflow: visible;
+    fill: tokens.$cream;
+  }
+
+  &__edge--top {
+    inset-block-start: 0;
+  }
+
+  &__edge--bottom {
+    inset-block-end: 0;
+  }
+
+  &__separator {
+    fill: none;
+    stroke: $faq-dark-blue;
+    stroke-width: 1px;
+    stroke-linecap: round;
+  }
+
+  &__label {
+    display: flex;
+    min-width: 0;
+    gap: 0.45em;
+
+    > strong {
+      white-space: nowrap;
+    }
+  }
+
+  &__control {
+    position: relative;
+    display: grid;
+    flex: 0 0 var(--faq-control-size);
+    aspect-ratio: 1;
+    place-items: center;
+    color: tokens.$cream;
+  }
+
+  &__blob {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: $faq-dark-blue;
+    transition: transform 420ms cubic-bezier(.2, .8, .2, 1);
+  }
+
+  &__chevron {
+    position: relative;
+    font-size: 0.8em;
+    transition: transform var(--faq-transition);
+  }
+
+  &__trigger[aria-expanded='true'] &__chevron {
+    transform: rotate(180deg);
+  }
+
+  &__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--faq-transition);
+
+    &[data-expanded='true'] {
+      grid-template-rows: 1fr;
+    }
+  }
+
+  &__panel-clip {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  &__answer {
+    padding: 0.25rem 0 clamp(1rem, 3vw, 1.8rem) calc(var(--faq-control-size) + var(--faq-gap));
+    color: $faq-dark-blue;
+    font: 1rem / 1.75 tokens.$font-body;
+    overflow-wrap: anywhere;
+
+    :last-child {
+      margin-block-end: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    a:focus-visible {
+      outline: 2px solid tokens.$green;
+      outline-offset: 2px;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &__trigger:hover &__hover-background {
+      opacity: 1;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    &__trigger:hover &__blob {
+      transform: scale(1.05) rotate(90deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__hover-background,
+    &__panel,
+    &__chevron {
+      transition: none;
+    }
+  }
+}

@@ -129,7 +129,7 @@ export async function exportWordPress({ source, base, output }) {
     return (await request(new URL('wp-json/' + endpoint, source), label)).json();
   }
 
-  const pageFields = 'id,slug,link,status,content';
+  const pageFields = 'id,slug,link,status,content,title';
   const pages = await Promise.all(siteRoutes.map(async ({ slug }) => {
     const records = await get('wp/v2/pages?slug=' + encodeURIComponent(slug)
       + '&status=publish&_fields=' + pageFields, 'published page ' + slug);
@@ -143,9 +143,9 @@ export async function exportWordPress({ source, base, output }) {
   }));
   const rewriter = createRewriter({ source, base, publishedPages: pages });
   const snapshots = new Map();
-  for (const { id, slug, link, content } of pages) {
+  for (const { id, slug, link, title, content } of pages) {
     snapshots.set('pages/' + slug + '.json', [{
-      id, slug, content: { rendered: rewriter.rewriteHtml(content.rendered, slug, new URL(link)), protected: false },
+      id, slug, title, content: { rendered: rewriter.rewriteHtml(content.rendered, slug, new URL(link)), protected: false },
     }]);
   }
   await Promise.all(sections.map(async (slug) => {

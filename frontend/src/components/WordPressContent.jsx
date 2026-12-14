@@ -1,12 +1,15 @@
-import { createElement, useMemo } from 'react';
+import { createElement, lazy, Suspense, useMemo } from 'react';
 import AccessMap from './AccessMap.jsx';
 import { accessMapDataFromElement } from './accessMap.js';
 import ClassSection from './ClassSection.jsx';
 import { classSectionDataFromElement } from './classSection.js';
+import FaqAccordion from './FaqAccordion.jsx';
+import { photosFromElement, videosFromElement } from './gallery.js';
 import ImageDivider from './ImageDivider.jsx';
 import { imageDividerDataFromElement, imageDividerHeightFromElement } from './imageDivider.js';
 import ImageFrame from './ImageFrame.jsx';
 import { imageFrameDataFromElement } from './imageFrame.js';
+import LineFriendSection from './LineFriendSection.jsx';
 import PageLinks, { PageLinksContinuity } from './PageLinks.jsx';
 import { pageLinksDataFromElement } from './pageLinks.js';
 import Testimonials from './Testimonials.jsx';
@@ -17,6 +20,9 @@ import {
   normalizeTextImageLayout,
   normalizeTextImageWidth,
 } from './textImageSection.js';
+
+const VideoGallery = lazy(() => import('./Gallery.jsx').then(({ VideoGallery }) => ({ default: VideoGallery })));
+const PhotoGallery = lazy(() => import('./Gallery.jsx').then(({ PhotoGallery }) => ({ default: PhotoGallery })));
 
 const ATTRIBUTE_NAMES = {
   class: 'className',
@@ -63,6 +69,29 @@ function renderWordPressNode(node, key, options = {}) {
   if (node.nodeType === Node.TEXT_NODE) return node.textContent;
   if (node.nodeType !== Node.ELEMENT_NODE) return null;
 
+  if (node.matches('.wp-block-aloha-faq-accordion')) {
+    const entries = Array.from(node.querySelectorAll(':scope > [data-faq-id]')).flatMap((item) => {
+      const question = item.querySelector('.aloha-faq-source__question')?.textContent.trim();
+      const answer = item.querySelector('.aloha-faq-source__answer');
+      return question && answer ? [{
+        id: item.dataset.faqId,
+        question,
+        answer: renderWordPressNode(answer, item.dataset.faqId, options),
+      }] : [];
+    });
+    return <FaqAccordion entries={entries} key={key} />;
+  }
+
+  if (node.matches('.wp-block-aloha-video-gallery')) {
+    const videos = videosFromElement(node);
+    return videos.length ? <Suspense key={key}><VideoGallery videos={videos} /></Suspense> : null;
+  }
+
+  if (node.matches('.wp-block-aloha-photo-gallery')) {
+    const photos = photosFromElement(node);
+    return photos.length ? <Suspense key={key}><PhotoGallery photos={photos} /></Suspense> : null;
+  }
+
   if (node.matches('.wp-block-aloha-image-frame')) {
     const frame = imageFrameDataFromElement(node);
     return frame ? <ImageFrame {...frame} key={key} /> : null;
@@ -93,6 +122,21 @@ function renderWordPressNode(node, key, options = {}) {
 
   if (node.matches('.wp-block-aloha-access-map')) {
     return <AccessMap {...accessMapDataFromElement(node)} key={key} />;
+  }
+
+  if (node.matches('.wp-block-aloha-line-friend-section')) {
+    const imageFor = (role) => {
+      const container = node.querySelector('[data-line-image="' + role + '"]');
+      return container ? imageDividerDataFromElement(container) : null;
+    };
+    return (
+      <LineFriendSection
+        background={imageFor('background')}
+        key={key}
+        qr={imageFor('qr')}
+        title={node.querySelector('[data-line-title]')?.textContent.trim()}
+      />
+    );
   }
 
   if (node.matches('.wp-block-aloha-testimonials')) {

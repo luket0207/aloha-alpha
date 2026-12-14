@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "aloha/video-gallery",
+  "title": "Video Gallery",
+  "description": "An ordered collection of YouTube videos with titles and optional descriptions.",
+  "category": "aloha-layouts",
+  "icon": "video-alt3",
+  "textdomain": "alohaalpha-core",
+  "attributes": { "videos": { "type": "array", "default": [] } },
+  "supports": { "html": false },
+  "editorScript": "alohaalpha-gallery-editor",
+  "render": "file:./render.php"
+}

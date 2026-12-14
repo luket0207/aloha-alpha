@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
-import Wave from './Wave.jsx';
+import Wave, { WaveClipPath } from './Wave.jsx';
 import { ROUND_FRAME_PATH } from './imageFrame.js';
 import { desktopHeroWater, findNextPageSection, getStickyHeaderOffset, HERO_BOTTOM_WAVE, normalizeHeroLogoStyle } from './hero.js';
 import { useSiteAssets } from './SiteAssetsContext.jsx';
@@ -12,6 +12,7 @@ import './Hero.scss';
 
 export const SLIDE_DURATION_MS = 5000;
 export const CROSSFADE_DURATION_MS = 1000;
+const MOBILE_WATER_PATH = 'M0 91C77 19 147 131 234 68C313 11 359 75 400 47V400H0Z';
 export {
   WaterSurface,
   WATER_RIPPLE_PRIMARY_DURATION_SECONDS,
@@ -44,6 +45,7 @@ export default function Hero({ logoHtml, logoStyle = 'writing', slides, slogans 
       if (!width) return;
 
       const group = contentRef.current;
+      hero.style.removeProperty('--aloha-hero-desktop-logo-width');
       const content = group.getBoundingClientRect();
       const items = Array.from(group.children, (item) => {
         const box = item.getBoundingClientRect();
@@ -56,16 +58,10 @@ export default function Hero({ logoHtml, logoStyle = 'writing', slides, slogans 
       const wave = water.getBoundingClientRect();
       const height = wave.height;
       if (!height) return;
-      const desktop = desktopHeroWater(width, height);
-      const bottomMargin = layout.bottomMargin(height);
-      const placement = {
-        top: height - padding - content.height - bottomMargin,
-        height: content.height,
-        width: content.width,
-      };
-      const offset = desktop.contentOffset(placement, items);
-      const lift = desktop.contentLift(placement, items, offset);
-      hero.style.setProperty('--aloha-hero-content-bottom-margin', `${bottomMargin}px`);
+      const placement = desktopHeroWater(width, height).fitLogo(content, items, padding);
+      const { margin, offset, lift } = placement;
+      hero.style.setProperty('--aloha-hero-desktop-logo-width', `${placement.width}px`);
+      hero.style.setProperty('--aloha-hero-content-bottom-margin', `${margin}px`);
       hero.style.setProperty('--aloha-hero-content-offset', `${offset}px`);
       hero.style.setProperty('--aloha-hero-content-lift', `${lift}px`);
       setWaterSize((previous) => (
@@ -145,6 +141,7 @@ export default function Hero({ logoHtml, logoStyle = 'writing', slides, slogans 
       style={{
         '--aloha-hero-crossfade-duration': `${CROSSFADE_DURATION_MS}ms`,
         '--aloha-hero-desktop-water-start': `${desktopWater.top}px`,
+        '--aloha-hero-desktop-water-end': `${desktopWater.edgeAt(1)}px`,
         '--aloha-hero-desktop-water-clip': `path("${desktopWater.path}")`,
       }}
     >
@@ -198,11 +195,12 @@ export default function Hero({ logoHtml, logoStyle = 'writing', slides, slogans 
       >
         <WaterSurface
           id="aloha-hero-water-mobile"
-          path="M0 91C77 19 147 131 234 68C313 11 359 75 400 47V400H0Z"
+          path={MOBILE_WATER_PATH}
           reducedMotion={reducedMotion}
         />
       </svg>
 
+      <WaveClipPath className="aloha-hero__water-clip" id="aloha-hero-mobile-water-clip" path={MOBILE_WATER_PATH} transform="scale(0.0025)" />
       <SwimmingTurtle asset={turtle} className="aloha-hero__turtle" />
 
       <div className="aloha-hero__lower-third">

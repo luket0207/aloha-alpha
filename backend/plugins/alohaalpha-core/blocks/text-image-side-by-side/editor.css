@@ -49,7 +49,7 @@
 }
 
 .editor-styles-wrapper .wp-block-aloha-text-image-side-by-side.aloha-text-image--light-blue {
-    --aloha-side-background: var(--aloha-light-blue, #93b7be);
+    --aloha-side-background: var(--aloha-light-blue);
     --aloha-side-text: var(--aloha-mocha, #4e3d42);
 }
 

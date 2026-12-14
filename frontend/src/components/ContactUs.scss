@@ -2,12 +2,11 @@
 @use '../styles/mixins';
 
 $contact-footer-wave-height: clamp(4rem, 7vw, 5.5rem);
-$contact-top-wave-height: clamp(4rem, 7vw, 6rem);
 
 .contact-us__full {
   position: relative;
   flex: 0 0 auto;
-  margin-top: calc(#{$contact-top-wave-height} - 1px);
+  margin-top: calc(var(--aloha-section-wave-height) - 1px);
   padding: clamp(3rem, 6vw, 5.25rem) max(1.25rem, env(safe-area-inset-right)) $contact-footer-wave-height max(1.25rem, env(safe-area-inset-left));
   background: tokens.$green;
   color: tokens.$cream;
@@ -22,7 +21,7 @@ $contact-top-wave-height: clamp(4rem, 7vw, 6rem);
   left: 0;
   display: block;
   width: 100%;
-  height: $contact-top-wave-height;
+  height: var(--aloha-section-wave-height);
   color: tokens.$green;
   pointer-events: none;
 

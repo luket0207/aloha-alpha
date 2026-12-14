@@ -18,7 +18,8 @@ $page-links-blue: tokens.$dark-blue;
   isolation: isolate;
 }
 
-.aloha-page-links-continuity__water {
+.aloha-page-links-continuity__water,
+.aloha-page-links-continuity__turtle {
   position: absolute;
   z-index: 0;
   top: var(--aloha-page-links-water-top, 100%);
@@ -34,7 +35,7 @@ $page-links-blue: tokens.$dark-blue;
   pointer-events: none;
 }
 
-.aloha-page-links-continuity[data-continuity-ready='true'] > .aloha-page-links-continuity__water {
+.aloha-page-links-continuity[data-continuity-ready='true'] > :is(.aloha-page-links-continuity__water, .aloha-page-links-continuity__turtle) {
   opacity: 1;
 }
 
@@ -46,7 +47,6 @@ $page-links-blue: tokens.$dark-blue;
 }
 
 .aloha-page-links {
-  --aloha-swimming-turtle-opacity: 0.4;
   position: relative;
   width: 100%;
   max-width: none !important;

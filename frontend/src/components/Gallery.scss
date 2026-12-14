@@ -1,0 +1,193 @@
+@use '../styles/variables' as tokens;
+
+.gallery-page {
+  padding-block: 0;
+}
+
+.gallery-page__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.aloha-gallery {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  background: var(--aloha-theme-background);
+  color: var(--aloha-theme-text);
+  text-align: center;
+
+  &__inner {
+    width: min(calc(100% - 2 * #{tokens.$content-inline-gutter}), tokens.$container-width);
+    margin-inline: auto;
+  }
+
+  &.aloha-gallery--photo {
+    padding-block-start: 0;
+
+    > .aloha-gallery__inner {
+      padding-block-start: clamp(1rem, 2.5vw, 2rem);
+    }
+  }
+
+  &__photo-wave {
+    display: block;
+    width: 100%;
+    height: clamp(3rem, 6vw, 5rem);
+    background: tokens.$cream;
+    color: var(--aloha-theme-background);
+    pointer-events: none;
+
+    path {
+      fill: currentColor;
+    }
+  }
+
+  &--video &__inner {
+    display: grid;
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+
+  &__video {
+    h2 {
+      margin-block-end: 1rem;
+    }
+
+    p {
+      max-width: 65ch;
+      margin: 0 auto 1rem;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    iframe {
+      display: block;
+      width: min(100%, calc(75svh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      margin-inline: auto;
+      border: 0;
+    }
+  }
+
+  &__main {
+    --aloha-gallery-image-height: clamp(16rem, 56svh, 38rem);
+    position: relative;
+    height: var(--aloha-gallery-image-height);
+    margin-block-start: clamp(1rem, 3vw, 2rem);
+
+    @media (max-width: 1023px) {
+      --aloha-gallery-image-height: clamp(14rem, 42svh, 26rem);
+    }
+
+    @media (max-width: 599px) {
+      --aloha-gallery-image-height: clamp(10rem, 36svh, 15rem);
+    }
+  }
+
+  &__main-slider,
+  &__main-slider .slick-list,
+  &__main-slider .slick-track,
+  &__main-slider .slick-slide,
+  &__main-slider .slick-slide > div,
+  &__slide {
+    height: var(--aloha-gallery-image-height);
+  }
+
+  &--photo &__main img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  &__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: grid;
+    width: clamp(2.75rem, 6vw, 4rem);
+    aspect-ratio: 1;
+    translate: 0 -50%;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: tokens.$cream;
+    cursor: pointer;
+    transition: scale 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    &--previous { inset-inline-start: 0.25rem; }
+    &--next { inset-inline-end: 0.25rem; }
+
+    > svg:not(.aloha-gallery__arrow-shape) {
+      position: relative;
+    }
+  }
+
+  &__arrow-shape {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: #1b4672;
+    transition: rotate 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  &__caption {
+    block-size: 1.75em;
+    margin: 0.75rem 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__thumbnails {
+    margin-inline: auto;
+  }
+
+  &__thumbnail {
+    display: block;
+    width: min(10rem, calc(100% - 12px));
+    margin: 0 auto;
+    padding: 2px;
+    border: 3px solid transparent;
+    border-radius: 0.375rem;
+    background: transparent;
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      border-color: #1b4672;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 0.15rem;
+    }
+  }
+
+  :is(&__arrow, &__thumbnail):focus-visible {
+    outline: 3px solid tokens.$yellow;
+    outline-offset: -3px;
+  }
+}
+
+.site-layout__content:has(.gallery-page .wp-content > .aloha-gallery--photo:last-child) + .contact-us__full .contact-us__top-wave {
+  background-color: var(--aloha-light-blue);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .aloha-gallery__arrow:hover {
+    scale: 1.05;
+
+    .aloha-gallery__arrow-shape {
+      rotate: 90deg;
+    }
+  }
+}

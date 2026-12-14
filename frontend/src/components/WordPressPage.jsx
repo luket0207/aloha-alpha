@@ -6,6 +6,7 @@ import { extractHeroSlogans, normalizeHeroLogoStyle } from './hero.js';
 import LoadingScreen from './LoadingScreen.jsx';
 import useLoadingScreen from './useLoadingScreen.js';
 import WordPressContent from './WordPressContent.jsx';
+import './Gallery.scss';
 import './WordPressPage.scss';
 
 const PAGE_REQUEST_TIMEOUT_MS = 30000;
@@ -80,7 +81,7 @@ export default function WordPressPage({ slug }) {
     async function loadPage() {
       try {
         const response = await fetch(
-          getWordPressRestUrl(`wp/v2/pages?slug=${encodeURIComponent(slug)}&_fields=id,slug,content`),
+          getWordPressRestUrl(`wp/v2/pages?slug=${encodeURIComponent(slug)}&_fields=id,slug,content,title`),
           { signal: controller.signal },
         );
         if (!response.ok) throw new Error(`WordPress API error ${response.status}`);
@@ -141,10 +142,24 @@ export default function WordPressPage({ slug }) {
   }
 
   const classesPage = slug === 'classes';
-  const pageClass = classesPage ? 'classes-page container' : slug === 'home' ? 'home-page' : 'container';
+  const galleryPage = slug === 'gallery';
+  const html = page.content.rendered;
+  if (slug === 'faqs') {
+    const titleHtml = page.title?.rendered || '';
+    const title = new DOMParser().parseFromString(titleHtml, 'text/html').body.textContent.trim();
+    return (
+      <main className="faqs-page theme-light-blue" key={page.id}>
+        {title && !/<h1(?:\s|>)/i.test(html) && <h1 className="container" lang="ja">{title}</h1>}
+        <WordPressContent className="wp-content" html={html} />
+      </main>
+    );
+  }
+
+  const pageClass = classesPage ? 'classes-page container' : galleryPage ? 'gallery-page' : slug === 'home' ? 'home-page' : 'container';
   return (
     <main className={pageClass} key={page.id}>
-      <WordPressContent className="wp-content" classesPage={classesPage} html={page.content.rendered} />
+      {galleryPage && !/<h1(?:\s|>)/i.test(html) && <h1 className="gallery-page__title">ギャラリー</h1>}
+      <WordPressContent className="wp-content" classesPage={classesPage} html={html} />
     </main>
   );
 }

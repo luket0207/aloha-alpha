@@ -43,6 +43,7 @@ export function normalizeHeroLogoStyle(logoStyle) {
 const DESKTOP_WATER_SLOPE = 250;
 const DESKTOP_WATER_CLEARANCE = 8;
 const DESKTOP_CONTENT_LIFT = 70;
+const DESKTOP_LOGO_MAX_WIDTH = 350;
 
 export function desktopHeroWater(width, height) {
   const bottom = width / 3;
@@ -69,13 +70,15 @@ export function desktopHeroWater(width, height) {
     return Math.min(edgeAt(start), edgeAt(end), edgeAt(Math.min(end, Math.max(start, trough))));
   }
 
+  const minimumCenter = (group, items) => Math.max(group.width, ...items.map((item) => item.width)) / 2;
+
   function contentOffset(group, items) {
     const preferredCenter = edgeAt((group.top + group.height / 2) / height) / 2;
     const farthestCenter = Math.min(...items.map((item) => (
       narrowestEdge((group.top + item.top) / height, (group.top + item.bottom) / height)
         - item.width / 2 - DESKTOP_WATER_CLEARANCE
     )));
-    return Math.max(0, Math.min(preferredCenter, farthestCenter) - group.width / 2);
+    return Math.max(minimumCenter(group, items), Math.min(preferredCenter, farthestCenter)) - group.width / 2;
   }
 
   function contentLift(group, items, offset) {
@@ -92,7 +95,7 @@ export function desktopHeroWater(width, height) {
 
   function contentLayout(group, items, bottomPadding) {
     const fits = items.map((item) => {
-      const neededWidth = (group.width + item.width) / 2 + DESKTOP_WATER_CLEARANCE;
+      const neededWidth = minimumCenter(group, items) + item.width / 2 + DESKTOP_WATER_CLEARANCE;
       let start = 0;
       let end = 1;
       // Find the first vertical position from which the remaining water is wide enough.
@@ -114,7 +117,36 @@ export function desktopHeroWater(width, height) {
     return { minimumHeight, bottomMargin };
   }
 
-  return { path, edgeAt, contentOffset, contentLift, contentLayout, top };
+  function fitLogo(group, items, padding) {
+    const [logo, ...copy] = items;
+    const layoutFor = (width) => {
+      const growth = logo.width ? (logo.bottom - logo.top) * (width / logo.width - 1) : 0;
+      const stack = { width: group.width, height: group.height + growth };
+      const parts = [{ ...logo, width, bottom: logo.bottom + growth }, ...copy.map((item) => ({
+        ...item, top: item.top + growth, bottom: item.bottom + growth,
+      }))];
+      const layout = contentLayout(stack, parts, padding);
+      const margin = layout.bottomMargin(height);
+      stack.top = height - padding - stack.height - margin;
+      const offset = contentOffset(stack, parts);
+      return { width, margin, offset, lift: contentLift(stack, parts, offset), fits: layout.minimumHeight <= height };
+    };
+
+    let best = layoutFor(logo.width);
+    const existingLift = best.lift;
+    if (!logo.width || logo.bottom === logo.top) return best;
+    const target = layoutFor(DESKTOP_LOGO_MAX_WIDTH);
+    if (target.fits && target.lift >= existingLift) return target;
+    let upper = DESKTOP_LOGO_MAX_WIDTH;
+    while (upper - best.width > 0.5) {
+      const candidate = layoutFor((upper + best.width) / 2);
+      if (candidate.fits && candidate.lift >= existingLift) best = candidate;
+      else upper = candidate.width;
+    }
+    return best;
+  }
+
+  return { path, edgeAt, contentOffset, contentLift, contentLayout, fitLogo, top };
 }
 
 export function extractHeroSlogans(content, legacyBlock) {

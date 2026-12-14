@@ -207,7 +207,7 @@ export default function ContactUs() {
 
   return (
     <>
-      <section className="contact-us__full aloha-contact-full theme-green" id="contact-us" ref={fullRef}>
+      <section className="contact-us__full aloha-contact-full theme-green" data-wave-overlay="" id="contact-us" ref={fullRef}>
         <Wave className="contact-us__top-wave" {...CONTACT_TOP_WAVE} />
         {full.status === 'ready' && (
           <ContactDecorations

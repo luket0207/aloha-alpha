@@ -11,6 +11,44 @@ const source = wordpressSource('http://localhost:8888/');
 const base = '/aloha-alpha/';
 const publishedPages = [{ id: 15, slug: 'classes', link: source.href + 'classes/' }];
 
+test('exports Gallery photos, responsive sources and thumbnails through the saved page snapshot', () => {
+  const { rewriteHtml, media } = createRewriter({ source, base, publishedPages });
+  const rendered = rewriteHtml('<figure data-photo-id="first"><img class="aloha-gallery-source" '
+    + 'src="/wp-content/uploads/main.jpg" srcset="/wp-content/uploads/large.jpg 1200w" alt="Alt">'
+    + '<img class="aloha-gallery-thumbnail" src="/wp-content/uploads/thumb.jpg"><figcaption>Caption</figcaption></figure>'
+    + '<div data-video-id="abcdEFG_123"></div>', 'gallery');
+  assert.equal(media.size, 3);
+  assert.match(rendered, /data-photo-id="first".*\/aloha-alpha\/media\/.*alt="Alt".*<figcaption>Caption<\/figcaption>/);
+  assert.match(rendered, /data-video-id="abcdEFG_123"/);
+  assert.doesNotMatch(rendered, /wp-content\/uploads/);
+});
+
+test('preserves FAQ order and rich answer formatting while rewriting internal links', () => {
+  const { rewriteHtml } = createRewriter({ source, base, publishedPages });
+  const html = '<div class="wp-block-aloha-faq-accordion" hidden>'
+    + '<div data-faq-id="first"><span class="aloha-faq-source__question">最初の質問</span>'
+    + '<div class="aloha-faq-source__answer"><p><strong>First paragraph.</strong></p>'
+    + '<p><a href="/classes/">Classes</a></p></div></div>'
+    + '<div data-faq-id="second"><span class="aloha-faq-source__question">Second question</span>'
+    + '<div class="aloha-faq-source__answer"><p>Second answer.</p></div></div></div>';
+  const rendered = rewriteHtml(html, 'faqs');
+  assert.match(rendered, /data-faq-id="first".*最初の質問.*<p><strong>First paragraph\.<\/strong><\/p>.*href="\/aloha-alpha\/classes\/".*data-faq-id="second"/);
+});
+
+test('rewrites LINE QR and background media independently while preserving the saved title and dimensions', () => {
+  const { rewriteHtml, media } = createRewriter({ source, base, publishedPages });
+  const html = '<div class="wp-block-aloha-line-friend-section" hidden>'
+    + '<span data-line-title>LINEで友だち追加!</span>'
+    + '<div data-line-image="qr"><img src="/wp-content/uploads/line-code.png" alt="LINE QR" width="400" height="400"></div>'
+    + '<div data-line-image="background"><img src="/wp-content/uploads/line-bg.jpg" '
+    + 'srcset="/wp-content/uploads/line-bg-small.jpg 600w, /wp-content/uploads/line-bg.jpg 1200w" width="1200" height="800" alt=""></div></div>';
+  const rendered = rewriteHtml(html, 'home');
+  assert.equal(media.size, 3);
+  assert.match(rendered, /data-line-title="">LINEで友だち追加!/);
+  assert.match(rendered, /data-line-image="qr"><img src="\/aloha-alpha\/media\/[^"]+\.png" alt="LINE QR" width="400" height="400"/);
+  assert.match(rendered, /data-line-image="background"><img src="\/aloha-alpha\/media\/[^"]+\.jpg" srcset="\/aloha-alpha\/media\/[^"]+\.jpg 600w,/);
+});
+
 test('rewrites links and deduplicates responsive images referenced in markup, data, and CSS', () => {
   const rewriter = createRewriter({ source, base, publishedPages });
   const original = '/wp-content/uploads/2026/11/hero.png';

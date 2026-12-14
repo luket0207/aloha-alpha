@@ -6,6 +6,7 @@ import {
 import useReducedMotion from './useReducedMotion.js';
 import {
   createTurtleJourney,
+  extendTurtleExit,
   randomTurtleInterval,
 } from './swimmingTurtle.js';
 import './SwimmingTurtle.scss';
@@ -120,12 +121,12 @@ export default function SwimmingTurtle({ asset, className = '', minDurationMs, m
         containerWidth: containerBounds.width,
         minDurationMs,
         maxDurationMs,
+        referenceWidth: containerBounds.width * (Number.parseFloat(
+          getComputedStyle(layer).getPropertyValue('--aloha-swimming-reference-width-ratio'),
+        ) || 1),
         turtleHeight: turtleBounds.height,
         turtleWidth: turtleBounds.width,
       });
-      const startTransform = `translate3d(${journey.start.x}px, ${journey.start.y}px, 0)`;
-      const endTransform = `translate3d(${journey.end.x}px, ${journey.end.y}px, 0)`;
-
       if (typeof traveller.animate !== 'function') {
         scheduleNext();
         return;
@@ -140,30 +141,37 @@ export default function SwimmingTurtle({ asset, className = '', minDurationMs, m
       layer.dataset.startY = journey.start.y.toFixed(2);
       layer.dataset.endX = journey.end.x.toFixed(2);
       layer.dataset.endY = journey.end.y.toFixed(2);
-      traveller.style.transform = startTransform;
       heading.style.transform = `rotate(${journey.heading}deg)`;
       layer.dataset.active = 'true';
 
-      const animation = traveller.animate(
-        [{ transform: startTransform }, { transform: endTransform }],
-        {
-          duration: journey.duration,
-          easing: 'linear',
-          fill: 'forwards',
-        },
-      );
-      animationRef.current = animation;
-      animation.addEventListener('finish', () => {
-        if (animationRef.current !== animation) {
+      function playSegment(start, end, duration) {
+        const transform = ({ x, y }) => `translate3d(${x}px, ${y}px, 0)`;
+        traveller.style.transform = transform(start);
+        const animation = traveller.animate(
+          [{ transform: transform(start) }, { transform: transform(end) }],
+          { duration, easing: 'linear', fill: 'forwards' },
+        );
+        animationRef.current = animation;
+        animation.addEventListener('finish', () => {
+          if (animationRef.current !== animation) {
+            animation.cancel();
+            return;
+          }
+          // If the water grew during this pass, continue from the same point at the same speed.
+          const extension = extendTurtleExit(journey, end, layer.getBoundingClientRect(), traveller.getBoundingClientRect());
           animation.cancel();
-          return;
-        }
-        layer.dataset.active = 'false';
-        layer.dataset.lastExitAt = performance.now().toFixed(2);
-        animation.cancel();
-        if (animationRef.current === animation) animationRef.current = null;
-        scheduleNext();
-      }, { once: true });
+          if (extension) {
+            playSegment(end, extension.end, extension.duration);
+            return;
+          }
+          layer.dataset.active = 'false';
+          layer.dataset.lastExitAt = performance.now().toFixed(2);
+          animationRef.current = null;
+          scheduleNext();
+        }, { once: true });
+      }
+
+      playSegment(journey.start, journey.end, journey.duration);
     }
 
     scheduleNext();

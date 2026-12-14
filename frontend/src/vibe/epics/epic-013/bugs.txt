@@ -1,0 +1,1137 @@
+# Epic-013 — Bugs 001–003
+
+## Overview
+
+This bug-fix phase contains three changes:
+
+- Bug-001 — Simplify Japanese typography and use Yusei Magic for all Japanese headings.
+- Bug-002 — Add and integrate organic wave borders on the Gallery page.
+- Bug-003 — Constrain the main Photo Gallery carousel by height.
+
+Follow `AGENTS.md` and preserve the functionality established in Epics 001–013 unless explicitly changed below.
+
+---
+
+# Bug-001 — Remove Secondary Japanese Heading and Use Yusei Magic Globally
+
+**Status:** complete
+
+**Notes:** Frontend and Gutenberg use one shared Japanese heading style with Yusei Magic. LINE Seed JP and the secondary variant were removed. Chrome verified the real font downloads, seven viewport widths, heading semantics, and the original M PLUS Rounded 1c and Leckerli One Hero slogans.
+
+## Issue
+
+Epic-013 introduced LINE Seed JP as the standard Japanese heading font and Yusei Magic as a secondary Japanese heading style.
+
+I do not like LINE Seed JP.
+
+I want to simplify the typography system by removing the distinction between standard and secondary Japanese headings.
+
+**All Japanese headings should now use Yusei Magic.**
+
+The Home Hero slogan fonts are already correct and must remain unchanged.
+
+## 1. Change the Standard Japanese Heading Font
+
+Set the main Japanese heading font to:
+
+**Yusei Magic**
+
+Requirements:
+
+1. Replace LINE Seed JP with Yusei Magic as the standard Japanese heading font.
+2. Update the existing shared Japanese heading SCSS token.
+3. Apply the new font to all headings using the standard Japanese heading style.
+4. Preserve existing font sizes.
+5. Preserve existing line heights unless adjustment is necessary for correct rendering.
+6. Preserve heading margins and spacing.
+7. Preserve heading colours.
+8. Preserve responsive typography.
+9. Preserve the actual heading text.
+10. Do not change the semantic heading levels.
+
+This should include Japanese headings throughout the website, including:
+
+- Classes Hero.
+- Class Section titles.
+- Page Links heading.
+- Access Map heading.
+- Gallery headings.
+- Contact Us heading where it uses the standard Japanese heading treatment.
+- Other Japanese headings using the established typography system.
+
+Do not change ordinary body text, labels or buttons merely because they contain Japanese characters.
+
+## 2. Remove the Secondary Japanese Heading Variant
+
+The secondary Japanese heading style is no longer needed.
+
+Remove it from the design system.
+
+### Requirements
+
+1. Remove the secondary Japanese heading font token.
+2. Remove secondary-specific typography classes where they are no longer necessary.
+3. Remove secondary heading component variants where they are no longer needed.
+4. Update components currently using the secondary variant to use the standard Japanese heading style.
+5. Remove unnecessary imports or references.
+6. Avoid keeping duplicate styles that both resolve to Yusei Magic.
+7. Preserve existing visual sizing and spacing.
+
+For example, if the existing SCSS includes:
+
+```scss
+$font-japanese-heading: "LINE Seed JP", sans-serif;
+
+$font-japanese-heading-secondary:
+  "Yusei Magic", sans-serif;
+```
+
+Simplify this to the equivalent of:
+
+```scss
+$font-japanese-heading: "Yusei Magic", sans-serif;
+```
+
+Adapt the actual implementation to the project's established naming conventions.
+
+### Existing Components
+
+Update:
+
+- Kids Class title.
+- First Class title.
+- Second Class title.
+- Third Class title.
+- Gallery video titles.
+- Photo Gallery heading.
+
+These should all use the normal Japanese heading style.
+
+Do not create another special heading variant for Gallery.
+
+### Gutenberg Compatibility
+
+If the secondary heading style is only applied through React/SCSS, remove the styling distinction directly.
+
+If a saved Gutenberg attribute or block variation refers to the secondary typography style, retain backward compatibility with existing content.
+
+Existing saved blocks must continue rendering correctly without requiring manual reconfiguration.
+
+Remove obsolete editor options where appropriate.
+
+## 3. Preserve Heading Semantics
+
+This change concerns typography, not document structure.
+
+Requirements:
+
+1. Preserve the existing H1/H2/H3 levels.
+2. Do not convert all headings into the same HTML element.
+3. Keep Classes Hero as the page's H1.
+4. Keep individual Class Section titles as H2.
+5. Preserve the Gallery page's accessible heading hierarchy.
+6. Keep existing content editable through Gutenberg.
+
+A normal Japanese heading style should be usable regardless of semantic heading level.
+
+## 4. Preserve Home Hero Fonts Exactly
+
+The Home Hero slogan fonts are already correct.
+
+Do not alter them.
+
+### Japanese Slogan
+
+Keep:
+
+**M PLUS Rounded 1c**
+
+### English Slogan
+
+Keep:
+
+**Leckerli One**
+
+Requirements:
+
+1. Preserve both fonts.
+2. Preserve existing font sizes.
+3. Preserve existing colours.
+4. Preserve existing spacing.
+5. Preserve existing responsive behaviour.
+6. Preserve the Japanese-above-English order.
+7. Preserve WordPress slogan editing.
+
+The Japanese Home Hero slogan is a specific typography exception and should not inherit the global Yusei Magic heading font.
+
+Use a suitable explicit slogan-specific class or token to preserve this.
+
+## 5. Preserve Other Typography
+
+Do not change:
+
+- Zen Maru Gothic body text.
+- Leckerli One English headings.
+- Leckerli One single-character Page Links icons.
+- Existing timetable text.
+- Testimonial text.
+- Contact Form input typography.
+- Existing button styles.
+
+## 6. Font Loading Cleanup
+
+Remove unnecessary LINE Seed JP font loading.
+
+Requirements:
+
+1. Stop loading LINE Seed JP if nothing else requires it.
+2. Keep Yusei Magic loaded.
+3. Keep M PLUS Rounded 1c loaded.
+4. Keep Leckerli One loaded.
+5. Preserve existing body fonts.
+6. Avoid duplicate font requests.
+7. Preserve sensible fallback fonts.
+8. Ensure the correct fonts load in the GitHub Pages demo.
+
+Do not delete unrelated font assets or alter WordPress content.
+
+## Acceptance Criteria
+
+- All normal Japanese headings use Yusei Magic.
+- LINE Seed JP is no longer the standard heading font.
+- The secondary Japanese heading variant has been removed.
+- Class Section titles use normal Japanese heading styling.
+- Gallery headings use normal Japanese heading styling.
+- Existing heading sizes and semantic elements remain unchanged.
+- Home Hero Japanese slogan remains M PLUS Rounded 1c.
+- Home Hero English slogan remains Leckerli One.
+- Body text and unrelated typography remain unchanged.
+- Existing Gutenberg content remains compatible.
+- No unnecessary LINE Seed JP request remains.
+- No responsive typography regressions.
+
+---
+
+# Bug-002 — Add Organic Waves to Gallery Sections
+
+**Status:** complete
+
+**Notes:** The shared organic Photo Gallery wave transitions from Cream to Light Blue (#93B7BE). The same Light Blue extends beneath the existing Green Contact Us wave. Chrome confirmed aligned edges and responsive wave heights at all seven requested widths.
+
+## Issue
+
+The Gallery page currently lacks the organic wave transitions used throughout the rest of the website.
+
+The Video Gallery can keep its existing top edge without a wave.
+
+However, the Photo Gallery needs an organic wave at its top.
+
+Its Light Blue background must also continue behind the top wave of the Contact Us section beneath it.
+
+I do not want any white or exposed background gaps between these sections.
+
+## 1. Preserve the Video Gallery
+
+The Video Gallery currently uses the Cream background.
+
+Preserve:
+
+- Cream theme background.
+- YouTube video embeds.
+- Video titles.
+- Optional descriptions.
+- Video spacing.
+- Responsive behaviour.
+- WordPress editing functionality.
+
+No new top wave is required for the Video Gallery.
+
+Do not introduce unnecessary decorative elements into the video section.
+
+## 2. Add a Top Wave to the Photo Gallery
+
+The Photo Gallery currently uses:
+
+**Light Blue — `#93B7BE`**
+
+Add an organic wave-shaped top boundary between the Video Gallery and Photo Gallery.
+
+### Requirements
+
+1. Reuse the existing section wave component or shared wave system.
+2. Match the site's established organic wave style.
+3. Apply the wave to the top edge of the Photo Gallery.
+4. Preserve the Light Blue background.
+5. Ensure the wave spans the full viewport width.
+6. Ensure the transition from the Cream Video Gallery to the Light Blue Photo Gallery is seamless.
+7. Preserve correct wave orientation.
+8. Prevent straight edges or exposed background gaps.
+9. Keep the wave's height consistent across different section heights.
+10. Prevent vertical stretching on mobile.
+
+The Light Blue region should appear to rise into the Cream region through the wave boundary.
+
+Do not create an unrelated wave shape specifically for Gallery.
+
+### Background Integration
+
+The top wave should use the same background colour as the Photo Gallery.
+
+The Cream background from the Video Gallery should remain visible on the opposite side of the organic boundary.
+
+Do not introduce white filler layers behind the wave.
+
+## 3. Photo Gallery Content Spacing
+
+The new top wave must not overlap the Photo Gallery heading or carousel.
+
+Requirements:
+
+1. Preserve the フォトギャラリー heading.
+2. Keep it horizontally centred.
+3. Preserve its Yusei Magic typography from Bug-001.
+4. Ensure adequate padding beneath the new wave.
+5. Preserve the main carousel.
+6. Preserve the caption area.
+7. Preserve the thumbnail carousel.
+8. Avoid adding excessive empty space.
+9. Maintain responsive page gutters.
+
+Account for the wave depth in the section's top padding.
+
+## 4. Extend Light Blue Behind Contact Us Wave
+
+The Contact Us section appears beneath the Photo Gallery.
+
+It has its own organic top wave.
+
+Currently, an unwanted white or exposed background region can appear between these sections.
+
+I want the Photo Gallery's Light Blue background to continue behind the Contact Us wave.
+
+### Requirements
+
+1. Preserve the existing Contact Us wave.
+2. Preserve the Contact Us Green background.
+3. Ensure Light Blue remains visible behind the transparent regions of the Contact Us top wave.
+4. Do not leave white or Cream gaps between the sections.
+5. Do not introduce a separate rectangular background strip.
+6. Preserve the Contact Us wave's shape and depth.
+7. Preserve the correct stacking order.
+8. Ensure the Photo Gallery background continues far enough to cover the wave transition.
+9. Avoid visible seams during scrolling.
+10. Preserve mobile responsiveness.
+
+### Important
+
+The Photo Gallery does not need an additional competing bottom wave if the existing Contact Us top wave already provides the desired transition.
+
+Prefer integrating with that existing wave rather than stacking two unrelated waves.
+
+The intended transition is:
+
+```text
+VIDEO GALLERY
+Cream background
+
+~~~~~~~~~~~~~~
+PHOTO GALLERY
+Light Blue background
+
+~~~~~~~~~~~~~~
+CONTACT US
+Green background
+```
+
+Both transitions should be organic and seamless.
+
+## 5. Preserve Existing Wave Geometry
+
+Inspect the existing successful wave transitions used elsewhere, including:
+
+- Image Divider.
+- Class Sections.
+- Contact Us.
+- Other adjacent sections with different backgrounds.
+
+Requirements:
+
+1. Reuse shared wave geometry.
+2. Preserve consistent wave depth.
+3. Preserve responsive sizing.
+4. Prevent SVG distortion.
+5. Avoid scaling wave height with container height.
+6. Preserve existing background layering conventions.
+7. Avoid hardcoded white backgrounds in pseudo-elements.
+
+Do not solve gaps by covering them with unrelated white or cream overlays.
+
+## 6. Preserve Gallery Functionality
+
+Do not change:
+
+- Video Gallery editing.
+- YouTube playback.
+- Photo Gallery editing.
+- Main Slick carousel.
+- Thumbnail Slick carousel.
+- Slider syncing.
+- Image captions.
+- Carousel controls.
+- Existing Dark Blue blob buttons.
+- Existing hover animations.
+
+The new wave should not clip carousel controls or interfere with interactions.
+
+## 7. Responsive Behaviour
+
+Verify:
+
+- Desktop.
+- Tablet.
+- Mobile.
+
+Requirements:
+
+1. Photo Gallery top wave remains proportional.
+2. Wave height does not increase with section height.
+3. Video-to-photo transition remains seamless.
+4. Photo-to-contact transition remains seamless.
+5. No white gaps appear.
+6. Existing page gutters remain intact.
+7. No horizontal overflow.
+
+## Acceptance Criteria
+
+- Video Gallery remains Cream.
+- Video Gallery requires no new top wave.
+- Photo Gallery has an organic top wave.
+- Top wave uses the established site design.
+- Cream-to-Light-Blue transition is seamless.
+- Light Blue background continues behind Contact Us top wave.
+- No white gaps appear between Gallery and Contact Us.
+- Existing Contact Us wave remains unchanged.
+- Gallery heading and carousel are not obscured.
+- Waves retain correct mobile dimensions.
+- Existing Gallery functionality remains intact.
+- No horizontal overflow.
+
+---
+
+# Bug-003 — Constrain Main Photo Gallery Carousel by Height
+
+**Status:** complete
+
+**Notes:** Gallery image sizing now takes precedence over the general WordPress image rule. Slick shares a fixed height across slides, with photos centred at their original aspect ratios. At the seven tested viewports the frame measured 240, 240, 240, 378, 430.1, 504 and 604.8 px. Chrome verified stable transitions, captions and thumbnails, mobile swiping, and the locally exported demo with WordPress requests blocked.
+
+## Issue
+
+The large Photo Gallery carousel currently sizes its images primarily based on width.
+
+This can result in photographs becoming excessively tall.
+
+I want the main carousel to be constrained by height instead.
+
+All main slides should occupy a consistent height regardless of the original image dimensions.
+
+I do not mind images appearing narrower when necessary to preserve a shorter, consistent presentation.
+
+The original image aspect ratios should be maintained.
+
+## 1. Use a Consistent Main Carousel Height
+
+Introduce a shared responsive height for the main carousel's image display area.
+
+Requirements:
+
+1. All main carousel slides must have the same display-area height.
+2. Changing images must not change the carousel height.
+3. Do not determine carousel height from each individual image's natural height.
+4. Preserve a large, immersive gallery appearance.
+5. Constrain excessive vertical height.
+6. Use responsive values appropriate to different viewport sizes.
+7. Avoid unnecessarily tall photographs dominating the page.
+
+### Suggested Dimensions
+
+Use responsive viewport-based height constraints.
+
+For example:
+
+```scss
+.photo-gallery__main-image-area {
+  height: clamp(240px, 65svh, 700px);
+}
+```
+
+This is an illustrative starting point.
+
+Choose final dimensions appropriate to the existing layout and responsive breakpoints.
+
+The height must remain consistent between slides at a given viewport size.
+
+### Important
+
+The main carousel should be sized based on its designated display height.
+
+Do not use the widest photograph to determine the carousel's height.
+
+Do not use each photograph's individual aspect ratio to resize the carousel container.
+
+## 2. Preserve Image Aspect Ratios
+
+Images may have different dimensions:
+
+- Portrait.
+- Landscape.
+- Square.
+- Panoramic.
+
+Requirements:
+
+1. Preserve each image's original aspect ratio.
+2. Do not stretch images vertically or horizontally.
+3. Fit photographs within the fixed-height display area.
+4. Centre images horizontally and vertically.
+5. Allow narrower images to occupy less horizontal space.
+6. Use the available width appropriately.
+7. Prevent images extending outside the carousel.
+8. Avoid unnecessary cropping.
+
+### Preferred Image Behaviour
+
+Use an approach equivalent to:
+
+```scss
+.photo-gallery__main-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+```
+
+The fixed-height container should remain consistent.
+
+The actual image should be displayed as large as possible within that area without distortion.
+
+For example:
+
+- A portrait photograph may appear tall and relatively narrow.
+- A landscape photograph may occupy more width.
+- A panoramic photograph may use most of the width with unused vertical space.
+
+This is acceptable.
+
+The important result is that the **carousel display area has a constant height** and does not jump when changing images.
+
+Do not force extreme aspect-ratio images to fill the entire frame through disproportionate stretching.
+
+## 3. Keep Images Visually Centred
+
+Requirements:
+
+1. Centre the current photograph horizontally.
+2. Centre it vertically within the display area.
+3. Preserve consistent spacing around photographs.
+4. Avoid aligning shorter images to the top.
+5. Preserve the overall carousel's centred position.
+6. Prevent visible layout shifts when moving between photographs.
+
+Use a consistent image container for every slide.
+
+## 4. Preserve Carousel Controls
+
+The Previous and Next buttons should remain overlaid on the main carousel.
+
+Requirements:
+
+1. Keep controls vertically centred relative to the fixed-height image display area.
+2. Preserve their left and right positions.
+3. Preserve the organic Dark Blue circle designs.
+4. Preserve Cream Font Awesome chevrons.
+5. Preserve hover effects.
+6. Keep controls accessible when images are narrower than the carousel.
+7. Do not move the controls to follow individual image widths.
+
+The controls should be positioned relative to the carousel display area, not the rendered photograph's actual width.
+
+## 5. Preserve Caption Position
+
+The caption area should remain immediately beneath the main carousel.
+
+Requirements:
+
+1. Preserve the existing single-line caption area.
+2. Preserve its reserved height when empty.
+3. Keep captions horizontally centred.
+4. Prevent the caption from jumping when changing images.
+5. Preserve the current image/caption relationship.
+
+The fixed carousel height should make caption positioning more stable.
+
+## 6. Preserve Thumbnail Carousel
+
+The desktop thumbnail navigation should remain beneath the caption.
+
+Do not change:
+
+- Thumbnail sizing.
+- Responsive thumbnail counts.
+- Thumbnail navigation.
+- Active thumbnail styling.
+- Synchronisation with the main carousel.
+- Existing image order.
+
+The main carousel's new height constraint must not affect thumbnail slider calculations.
+
+## 7. Responsive Behaviour
+
+Apply a suitable fixed display height at each responsive range.
+
+### Desktop
+
+Use a substantial height while preventing very tall images from overwhelming the page.
+
+### Tablet
+
+Reduce the height appropriately.
+
+### Mobile
+
+Use a smaller height suitable for narrow and short screens.
+
+Requirements:
+
+1. Maintain a consistent carousel height across slides.
+2. Preserve touch swiping.
+3. Preserve overlay controls.
+4. Preserve the caption area.
+5. Keep the thumbnail carousel hidden on mobile.
+6. Avoid horizontal overflow.
+7. Avoid forcing the gallery to extend beyond the available viewport height unnecessarily.
+
+Use the site's existing breakpoints where possible.
+
+## 8. Slick Carousel Integration
+
+Slick can behave unexpectedly when slides have variable intrinsic image dimensions.
+
+Requirements:
+
+1. Ensure Slick slides use the designated display height.
+2. Ensure internal slide wrappers stretch to the correct height.
+3. Avoid intrinsic image sizes overriding the slide height.
+4. Do not enable variable-height carousel behaviour.
+5. Inspect `adaptiveHeight` and disable it for the main image carousel if currently enabled.
+6. Preserve normal slide transitions.
+7. Preserve drag/swipe functionality.
+8. Preserve main-thumbnail synchronisation.
+9. Avoid unnecessary reinitialisation when images load.
+
+If necessary, update Slick's internal slide wrappers with appropriately scoped styles.
+
+Do not apply global Slick CSS changes that affect unrelated carousels.
+
+## 9. Preserve WordPress Editing
+
+Do not modify:
+
+- Photo Gallery Gutenberg block identity.
+- Saved Media Library references.
+- Captions.
+- Image order.
+- Alt text.
+- Image selection and replacement controls.
+
+This is a frontend layout adjustment.
+
+Existing published Gallery content must continue working without reconfiguration.
+
+## 10. Static Demo Compatibility
+
+Ensure the same fixed-height carousel behaviour works in the GitHub Pages demo.
+
+Do not introduce dependencies on live WordPress image dimensions that are unavailable in the exported data.
+
+Use existing exported image metadata where necessary.
+
+## Acceptance Criteria
+
+- Main Photo Gallery carousel has a consistent display-area height.
+- Slides no longer change height based on image dimensions.
+- Images are constrained vertically.
+- Extremely tall photographs no longer make the carousel excessively tall.
+- Original image aspect ratios are preserved.
+- Portrait images can appear narrower.
+- Images remain centred.
+- No unnecessary cropping or distortion.
+- Previous/Next controls remain vertically centred.
+- Caption area remains stable.
+- Thumbnail carousel remains functional.
+- Main-thumbnail syncing remains correct.
+- Mobile gallery uses a suitable consistent height.
+- No layout jumps when switching between different image proportions.
+- WordPress content is preserved.
+- GitHub Pages demo remains compatible.
+- No horizontal overflow.
+
+---
+
+# Epic-013 Bug Implementation Instructions
+
+## Preparation
+
+Before implementing:
+
+1. Read and follow `AGENTS.md`.
+2. Review Epic-013 Features 002 and 004.
+3. Inspect the existing Japanese typography system.
+4. Inspect Home Hero slogan font overrides.
+5. Inspect Class Section and Gallery heading styles.
+6. Inspect Gallery section backgrounds and wave implementations.
+7. Inspect Contact Us wave integration.
+8. Inspect Photo Gallery Slick configuration.
+9. Preserve all existing WordPress content.
+
+## Implementation Order
+
+### Bug-001
+
+1. Change the standard Japanese heading font to Yusei Magic.
+2. Remove the secondary Japanese heading style.
+3. Update Class Section and Gallery heading references.
+4. Remove unnecessary LINE Seed JP loading.
+5. Preserve both Home Hero slogan fonts.
+6. Verify heading semantics and responsive typography.
+
+### Bug-002
+
+1. Add the shared organic top wave to Photo Gallery.
+2. Preserve the Video Gallery's Cream background.
+3. Preserve the Photo Gallery's Light Blue background.
+4. Ensure Light Blue continues behind Contact Us top wave.
+5. Preserve existing wave depths and responsive sizing.
+6. Verify no exposed white gaps.
+
+### Bug-003
+
+1. Inspect the current main Photo Gallery layout.
+2. Identify the rules causing images to determine carousel height.
+3. Introduce a fixed responsive carousel display height.
+4. Preserve original image aspect ratios.
+5. Centre images within the available area.
+6. Verify Slick slide wrappers respect the fixed height.
+7. Disable adaptive height if necessary.
+8. Preserve custom carousel controls, captions and thumbnail syncing.
+9. Verify different image proportions do not cause layout shifts.
+
+---
+
+# Testing Requirements
+
+Test at:
+
+- 320px.
+- 375px.
+- 430px.
+- 768px.
+- 1024px.
+- 1440px.
+- 1920px where appropriate.
+
+## Bug-001
+
+Verify:
+
+- Yusei Magic throughout standard Japanese headings.
+- No remaining secondary heading styling.
+- No unnecessary LINE Seed JP loading.
+- Home Hero Japanese slogan remains M PLUS Rounded 1c.
+- Home Hero English slogan remains Leckerli One.
+- Class Section titles.
+- Gallery video titles.
+- Photo Gallery heading.
+- Existing heading semantics.
+- No responsive typography regressions.
+
+## Bug-002
+
+Verify:
+
+- Video Gallery Cream background.
+- Photo Gallery top wave.
+- Correct Cream-to-Light-Blue transition.
+- Light Blue continuation behind Contact Us wave.
+- No white gaps.
+- Correct mobile wave dimensions.
+- No interference with Gallery controls.
+
+## Bug-003
+
+Test images with:
+
+- Portrait aspect ratio.
+- Landscape aspect ratio.
+- Square aspect ratio.
+- Very wide panoramic aspect ratio.
+- Different intrinsic pixel dimensions.
+
+Verify:
+
+- Identical carousel display height across slides.
+- No height changes during transitions.
+- Images not distorted.
+- Images visually centred.
+- Stable caption position.
+- Stable thumbnail position.
+- Main-thumbnail synchronisation.
+- Correct mobile behaviour.
+- No horizontal overflow.
+
+Run focused frontend tests and relevant build checks.
+
+Where browser testing is available, inspect the actual Gallery page with images of different aspect ratios.
+
+Do not claim visual verification unless it was performed.
+
+---
+
+# WordPress Integration
+
+No manual WordPress changes are required.
+
+Preserve:
+
+- Existing Gutenberg blocks.
+- Class Section data.
+- Home Hero slogans.
+- Gallery videos.
+- Gallery photographs.
+- Media Library references.
+- Existing synced patterns.
+
+The changes should also appear in the GitHub Pages demo after its next deployment.
+
+---
+
+# Tracking and Completion
+
+Update:
+
+`src/vibe/epics/epic-013/bugs.txt`
+
+Follow the existing status and rollback conventions in `AGENTS.md`.
+
+Maintain independent rollback records for Bugs 001–003.
+
+Do not modify unrelated Epic files.
+
+## Completion Report
+
+For each bug, report:
+
+1. Root cause or implementation finding.
+2. Changes made.
+3. Files modified.
+4. Tests performed.
+5. Responsive verification.
+6. Remaining limitations.
+
+For Bug-001, confirm that the Home Hero slogan fonts were not changed.
+
+For Bug-002, confirm the Light Blue background extends behind the Contact Us wave.
+
+For Bug-003, report the final carousel heights at the relevant responsive breakpoints.
+
+**Scope:** Implement Epic-013 Bugs 001–003 only. Do not begin Epic-014 or unrelated functionality.
+
+
+# Epic-013 — Bug-004
+
+## Bug-004 — Replace Light Blue Colour Globally
+
+**Status:** complete
+
+**Notes:** Removed the remaining old Light Blue overrides. The Gallery, Contact wave, native Gutenberg `light-blue` preset and five editor previews now resolve to the shared `#98DBE9`. The saved WordPress content audit found no legacy colour literals to migrate. Both builds and the palette regression checks passed. Chrome verified Gutenberg and the public and static sites at desktop and mobile widths.
+
+### Issue
+
+I want to update the Light Blue colour used throughout the entire Aloha Academy website.
+
+The existing colour is:
+
+`#93B7BE`
+
+Replace it with:
+
+`#98DBE9`
+
+**The old colour must no longer be used anywhere in the website. All future uses of Light Blue must use the new value.**
+
+This is a global design system change, not a component-specific adjustment.
+
+---
+
+## 1. Update the Global Colour Palette
+
+Update the existing Light Blue design token to:
+
+```scss
+$light-blue: #98DBE9;
+```
+
+Use the project's actual token naming conventions.
+
+If the colour is also exposed as a CSS custom property, update that too.
+
+For example:
+
+```scss
+:root {
+  --aloha-light-blue: #98DBE9;
+}
+```
+
+Do not introduce a second Light Blue token alongside the old one.
+
+**Replace the existing value rather than creating a competing colour definition.**
+
+### Requirements
+
+1. Replace all uses of the previous Light Blue value.
+2. Update global SCSS variables.
+3. Update CSS custom properties.
+4. Update JavaScript and TypeScript colour constants.
+5. Update React component styling.
+6. Update Gutenberg editor styling.
+7. Update WordPress theme and plugin colour configurations.
+8. Update shared patterns and relevant block defaults.
+9. Update SVG fills and strokes using the old colour.
+10. Update gradients using the old colour.
+11. Update relevant animation colour values.
+12. Update colour documentation and examples.
+
+---
+
+## 2. Update All Existing Components
+
+Inspect all components using the previous Light Blue.
+
+This includes, but is not limited to:
+
+- Home Hero water background.
+- Page Links animated background.
+- Classes Hero background.
+- First Class section.
+- Third Class section.
+- Photo Gallery background.
+- Testimonials styling.
+- Contact Us transitions and wave boundaries.
+- Footer theme variants.
+- Shared decorative elements.
+- Buttons and hover states.
+- Loading screens.
+- Shared wave SVGs.
+- Gutenberg editor previews.
+
+Any element previously using `#93B7BE` as part of the design system must use `#98DBE9` instead.
+
+### Important
+
+Preserve all existing component behaviour.
+
+Do not change:
+
+- Component dimensions.
+- Layout positioning.
+- Animations.
+- Wave geometry.
+- Typography.
+- Responsive breakpoints.
+- Carousel behaviour.
+- WordPress-managed content.
+
+This is a colour replacement only.
+
+---
+
+## 3. Update WordPress Theme and Gutenberg Integration
+
+Inspect the WordPress theme and AlohaAlpha Core plugin.
+
+Requirements:
+
+1. Update the Light Blue palette entry.
+2. Preserve its existing slug and identifier.
+3. Update Gutenberg block colour defaults.
+4. Update editor preview styles.
+5. Update synced pattern definitions where applicable.
+6. Ensure existing saved blocks use the new colour.
+7. Preserve all existing content and settings.
+
+### Saved Gutenberg Content
+
+Some existing blocks or patterns may contain the old colour as a literal value rather than referencing the shared palette.
+
+Inspect these cases carefully.
+
+If necessary, implement a safe migration or compatibility mapping so existing content renders using the new Light Blue.
+
+Do not overwrite unrelated custom colours or user-entered content.
+
+Do not reset the WordPress database.
+
+---
+
+## 4. Update Gradients, SVGs and Water Backgrounds
+
+Some components may use the old Light Blue within gradients, SVG paths or animations.
+
+Requirements:
+
+1. Replace the old colour in gradient stops.
+2. Replace it in SVG fills and strokes.
+3. Replace it in relevant animation keyframes.
+4. Preserve gradient stop positions.
+5. Preserve animation timing.
+6. Preserve existing SVG paths.
+7. Preserve wave amplitude and geometry.
+8. Preserve opacity and transparency.
+
+If an equivalent RGB or HSL value was derived specifically from the old Light Blue, update it to the equivalent representation of the new colour.
+
+New RGB equivalent:
+
+`rgb(152, 219, 233)`
+
+Do not alter unrelated colours that merely look similar.
+
+If a raster image contains the old colour as an intentional flat design colour, update the relevant design asset while preserving transparency, artwork and proportions. Do not indiscriminately recolour photographs or user-uploaded content.
+
+---
+
+## 5. Prevent Future Use of the Old Colour
+
+The old colour should no longer be used.
+
+### Requirements
+
+1. Search the entire project for the old hex value, case-insensitively.
+2. Replace all active styling references.
+3. Update design-system documentation.
+4. Update relevant agent instructions and design references.
+5. Ensure new components use the central Light Blue token.
+6. Avoid introducing hardcoded Light Blue hex values when a shared token exists.
+
+Add a lightweight regression check or repository validation where practical to catch accidental reintroduction of the old colour.
+
+A historical migration or test fixture may retain the old value only if necessary to identify and convert legacy content. Such references must never render the old colour.
+
+### Final Search
+
+Run a repository-wide search for:
+
+`#93B7BE`
+
+Also inspect case variants and equivalent colour representations where they represent the same old design token.
+
+Any remaining references must be either removed or explicitly justified as non-rendering migration compatibility code.
+
+---
+
+## 6. Preserve the Rest of the Colour Palette
+
+Do not change the other existing colours:
+
+| Colour | Hex |
+|---|---|
+| Green | `#066C4C` |
+| Dark Green | `#033626` |
+| Cream | `#F1FFFA` |
+| Mocha | `#4E3D42` |
+| Grey | `#6D6466` |
+| Red | `#D81E5B` |
+| Yellow | `#E8AA14` |
+| Dark Blue | `#1B4672` |
+| **Light Blue (New)** | **`#98DBE9`** |
+
+Only the Light Blue palette value is changing.
+
+Do not redesign other colours or adjust the existing palette unnecessarily.
+
+---
+
+## 7. Static Demo Compatibility
+
+Ensure the GitHub Pages demo uses the new colour.
+
+Requirements:
+
+1. Update shared frontend styles.
+2. Update exported block styles.
+3. Update any static configuration containing the previous value.
+4. Ensure exported Gutenberg content resolves Light Blue correctly.
+5. Prevent stale styling from retaining the old colour.
+
+Do not deploy automatically unless deployment is authorised.
+
+---
+
+## Acceptance Criteria
+
+- Light Blue is globally defined as `#98DBE9`.
+- Previous Light Blue usage has been replaced throughout the website.
+- Home Hero and water backgrounds use the new colour.
+- Class Sections use the new colour.
+- Photo Gallery uses the new colour.
+- Footer theme variants use the new colour.
+- SVGs and gradients use the new colour where applicable.
+- Gutenberg editor previews display the new colour.
+- Existing saved WordPress content displays correctly.
+- No active styling uses the old colour.
+- Other palette colours remain unchanged.
+- No animations or layout behaviour change.
+- GitHub Pages demo uses the new colour.
+- Repository validation prevents accidental reintroduction.
+
+---
+
+# Implementation Instructions
+
+1. Read and follow `AGENTS.md`.
+2. Inspect the global design-system palette.
+3. Update the existing Light Blue token.
+4. Search all frontend, theme and plugin files for the previous hex.
+5. Replace all active occurrences.
+6. Update relevant RGB/HSL equivalents.
+7. Update gradients, SVGs and animations.
+8. Inspect Gutenberg palette configuration and saved block data.
+9. Preserve existing WordPress content.
+10. Update shared design-system documentation and agent guidance.
+11. Update static-demo assets and configuration.
+12. Run repository-wide validation.
+13. Run relevant React and Gutenberg builds.
+14. Visually check key pages for colour regressions.
+15. Update Bug-004 in `src/vibe/epics/epic-013/bugs.txt`.
+
+## WordPress Setup
+
+No manual WordPress configuration should be required.
+
+If existing saved Gutenberg content contains literal colour values that require migration, implement the migration safely and document it.
+
+## Completion Report
+
+Report:
+
+1. Colour token changes.
+2. Components and assets updated.
+3. WordPress compatibility handling.
+4. Results of the repository-wide old-colour search.
+5. Files modified.
+6. Tests performed.
+7. Any remaining historical references and why they are required.
+
+**Scope:** Implement Epic-013 Bug-004 only. Do not change unrelated functionality or begin Epic-014.
+

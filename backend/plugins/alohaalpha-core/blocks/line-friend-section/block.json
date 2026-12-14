@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "aloha/line-friend-section",
+  "title": "LINE Friend Section",
+  "description": "An editable LINE heading, QR code and background image.",
+  "category": "aloha-layouts",
+  "icon": "format-image",
+  "textdomain": "alohaalpha-core",
+  "attributes": {
+    "title": { "type": "string", "default": "LINEで友だち追加!" },
+    "qrId": { "type": "integer", "default": 0 },
+    "backgroundId": { "type": "integer", "default": 0 }
+  },
+  "supports": { "html": false, "multiple": false },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./editor.css",
+  "render": "file:./render.php"
+}

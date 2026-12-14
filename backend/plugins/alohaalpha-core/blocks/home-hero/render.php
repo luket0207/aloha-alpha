@@ -33,7 +33,7 @@ if ( 'round' === $logo_style ) {
                 'class'    => 'aloha-home-hero__round-logo',
                 'decoding' => 'async',
                 'loading'  => 'eager',
-                'sizes'    => '(max-width: 767px) 120px, 200px',
+                'sizes'    => '(max-width: 767px) 250px, 350px',
             )
         )
         : '';
