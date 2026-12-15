@@ -1020,7 +1020,9 @@ Report:
 
 ## Bug-003 — FAQ Text Colours, Organic Separators and Unique Hover Shapes
 
-**Status:** in progress
+**Status:** complete
+
+**Notes:** The title and questions use `#1B4672`. Each saved FAQ ID selects a deterministic set of curves, and the 1px separator traces the same lower curve as its Cream highlight. Chrome verified all eight shapes at the six requested widths, including hover, focus, touch, wrapped questions and a temporary reordered WordPress response. The production and demo builds, 13 focused tests and the offline static preview passed.
 
 ### Issue
 
