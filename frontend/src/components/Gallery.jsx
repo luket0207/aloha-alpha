@@ -67,9 +67,8 @@ export function PhotoGallery({ photos }) {
   const reducedMotion = useReducedMotion();
   const multiple = photos.length > 1;
   const activeIndex = galleryIndex(photos, activeId);
-  const thumbnailCount = visibleGalleryThumbnails(width, photos.length);
-  const showThumbnails = multiple && !mobile;
-  const navigationScrolls = showThumbnails && thumbnailCount < photos.length;
+  const thumbnailCount = visibleGalleryThumbnails(width, photos.length, mobile);
+  const navigationScrolls = multiple && thumbnailCount < photos.length;
   const speed = reducedMotion ? 0 : 360;
   const collectionKey = JSON.stringify(photos.map(({ id }) => id));
 
@@ -123,9 +122,12 @@ export function PhotoGallery({ photos }) {
             <>
               <Slider
                 adaptiveHeight={false}
-                afterChange={(index) => setActiveId(photos[index]?.id ?? null)}
                 arrows={false}
-                beforeChange={(_, index) => showActiveThumbnail(index)}
+                beforeChange={(_, index) => {
+                  // Slick can cancel its completion callback when slide images load or the viewport resizes.
+                  setActiveId(photos[index]?.id ?? null);
+                  showActiveThumbnail(index);
+                }}
                 className="aloha-gallery__main-slider"
                 infinite
                 initialSlide={activeIndex}
@@ -145,12 +147,12 @@ export function PhotoGallery({ photos }) {
           ) : <GalleryImage eager image={photos[0].image} />}
         </div>
         <p aria-live="polite" className="aloha-gallery__caption" title={caption || undefined}>{caption}</p>
-        {showThumbnails && (
+        {multiple && (
           <div
             aria-label="写真の選択"
             className="aloha-gallery__thumbnails"
             role="group"
-            style={navigationScrolls ? undefined : { maxWidth: `${photos.length * 172}px` }}
+            style={navigationScrolls ? undefined : { '--aloha-gallery-thumbnail-count': photos.length }}
           >
             <Slider
               arrows={false}

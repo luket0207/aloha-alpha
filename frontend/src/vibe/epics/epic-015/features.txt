@@ -1,0 +1,1390 @@
+# Epic-015 — FAQs Decorations, Navigation Logo, Mobile Gallery and LINE Section
+
+## Overview
+
+This Epic contains four features:
+
+- Feature-001 — Refine the FAQs page layout, organic hover effects and decorative animations.
+- Feature-002 — Increase the Header navigation logo size.
+- Feature-003 — Restore the Photo Gallery thumbnail carousel on mobile.
+- Feature-004 — Add organic side edges to the LINE content section and a white QR code frame.
+
+Continue using the existing React, SCSS, headless WordPress and Gutenberg architecture.
+
+Read and follow `AGENTS.md`.
+
+Preserve all relevant functionality from Epics 001–014 unless explicitly changed.
+
+---
+
+# WordPress Setup and Prerequisites
+
+No new Gutenberg blocks are required.
+
+All four features should be implemented using the existing components, shared styles, animations and WordPress-managed assets.
+
+## Feature-001 — WordPress
+
+No manual configuration required.
+
+The FAQ Shaka should reuse the existing shared Shaka SVG.
+
+The FAQ Flower should reuse `flower.png` from the existing WordPress Media Library, already used in the Third Class section.
+
+Do not reupload or duplicate either asset.
+
+## Feature-002 — WordPress
+
+No manual configuration required.
+
+Preserve the existing Header logo image and WordPress synced pattern settings.
+
+## Feature-003 — WordPress
+
+No manual configuration required.
+
+The Photo Gallery should continue using the same WordPress-managed image collection and captions.
+
+## Feature-004 — WordPress
+
+No manual configuration required.
+
+Preserve the existing LINE Friend Section Gutenberg block and QR image selection.
+
+---
+
+# Feature-001 — Refine FAQs Layout, Organic Shapes and Decorations
+
+**Status:** complete
+**Notes:** Verified eight saved FAQ shapes, 3px separators, 18px answers, keyboard operation, directional artwork and reduced motion at 320–1920px in local Chrome.
+
+## Objective
+
+Improve the FAQs page's spacing, typography, organic decorative shapes and animations.
+
+I also want to introduce two decorative elements already used on the Classes page:
+
+1. A Shaka at the top right.
+2. A horizontally mirrored Flower at the bottom left.
+
+Preserve the existing FAQ accordion behaviour and WordPress editing functionality.
+
+## 1. Increase Spacing Between FAQ Questions
+
+The current accordion questions are positioned too close together.
+
+I want more vertical breathing room.
+
+### Requirements
+
+1. Increase vertical spacing between individual FAQ question blocks.
+2. Preserve the existing accordion width.
+3. Preserve the existing horizontal page gutters.
+4. Maintain consistent spacing throughout the accordion.
+5. Ensure the organic hover backgrounds have enough space to display their complete outlines.
+6. Prevent neighbouring organic backgrounds from overlapping.
+7. Preserve the existing question padding unless adjustment is necessary.
+8. Keep expanded answers visually associated with their respective questions.
+9. Maintain responsive spacing on mobile.
+10. Do not introduce excessive blank space when an answer is expanded.
+
+Use the existing FAQ item spacing variables or SCSS rules.
+
+Increase the spacing noticeably but proportionally.
+
+Do not create large independent card layouts.
+
+## 2. Increase Organic Separator Thickness
+
+The FAQ question separators currently have thin, Dark Blue organic lines.
+
+Increase their thickness by:
+
+**2px relative to their current stroke width.**
+
+For example:
+
+If the current separator is 1px thick, the new separator should be 3px.
+
+### Requirements
+
+1. Inspect the current separator stroke width.
+2. Add 2px to that existing value.
+3. Preserve Dark Blue `#1B4672`.
+4. Preserve the existing organic wave geometry.
+5. Preserve each FAQ's unique separator shape.
+6. Preserve the matching relationship between the separator and its hover background.
+7. Avoid changing separator placement.
+8. Prevent the increased stroke width from clipping.
+9. Preserve responsive scaling.
+10. Do not reintroduce straight separator lines.
+
+### Important
+
+The existing organic separator paths should remain intact.
+
+Only their stroke thickness should increase.
+
+If the separator shares an SVG path with the organic hover background, preserve that shared geometry.
+
+## 3. Increase FAQ Answer Font Size
+
+Increase the FAQ answer text by:
+
+**2px**
+
+### Requirements
+
+1. Identify the existing computed answer font size.
+2. Increase it by 2px.
+3. Preserve Zen Maru Gothic.
+4. Preserve Dark Blue `#1B4672`.
+5. Preserve current font weight.
+6. Preserve paragraph formatting.
+7. Preserve bold and italic formatting.
+8. Preserve links and supported lists.
+9. Maintain comfortable line height.
+10. Ensure the accordion expands to accommodate the larger text.
+
+Apply the increase consistently with the existing responsive typography system.
+
+For example, if an answer currently renders at 16px, it should render at 18px.
+
+Do not accidentally apply the increase multiple times through nested elements or breakpoint overrides.
+
+Do not change question font sizes.
+
+## 4. Add Left Padding Before the Chevron Circle
+
+The wavy-circle chevrons are currently too close to the left edge of the FAQ question block.
+
+Introduce additional padding between the left edge and the circle.
+
+### Requirements
+
+1. Add noticeable internal left padding.
+2. Apply the padding to the question header layout.
+3. Keep the full wavy circle visible.
+4. Preserve the circle's existing dimensions.
+5. Preserve the current smaller chevron size.
+6. Preserve the circle's hover animation.
+7. Preserve spacing between the circle and `Q.`.
+8. Keep the question text aligned consistently.
+9. Maintain a suitable left margin on mobile.
+10. Do not reduce the accordion's overall width unnecessarily.
+
+The new padding should exist inside the question's organic background area.
+
+Do not move the entire accordion away from the page gutter.
+
+## 5. Make the Hover Background Wavy on All Four Sides
+
+The existing FAQ hover backgrounds already have organic waves along their top and bottom edges.
+
+However, their left and right edges are currently straight.
+
+I want all four sides to be organically wavy.
+
+### Requirements
+
+1. Preserve the existing organic top edge.
+2. Preserve the existing organic bottom edge.
+3. Introduce wavy geometry on the left side.
+4. Introduce wavy geometry on the right side.
+5. Use gently irregular curves.
+6. Avoid sharp corners.
+7. Avoid exaggerated wave depth.
+8. Connect all four sides smoothly.
+9. Preserve the Cream hover colour `#F1FFFA`.
+10. Preserve the existing hover transition.
+
+### Desired Geometry
+
+The hover background should be one complete, organic shape.
+
+It should not look like a rectangular panel with wavy strips attached to its top and bottom.
+
+### Implementation
+
+Inspect the existing Square Frame organic mask and FAQ hover geometry.
+
+Prefer using a single closed SVG path or equivalent clipping geometry describing the complete perimeter.
+
+The path should include:
+
+- Top organic edge.
+- Right organic edge.
+- Bottom organic edge.
+- Left organic edge.
+
+Ensure the corners transition smoothly between these edges.
+
+Do not distort the entire shape using a global SVG scale that produces disproportionately large side waves.
+
+### Unique FAQ Shapes
+
+Preserve the functionality established in Epic-014 Bug-003.
+
+Every FAQ should continue having its own distinctive organic outline.
+
+Requirements:
+
+1. Generate unique variations on all four sides.
+2. Associate each shape with the FAQ's stable identifier.
+3. Preserve the shape between React rerenders.
+4. Preserve the shape when questions open or close.
+5. Preserve the shape after WordPress reordering.
+6. Avoid generating new random shapes on every render.
+7. Maintain the same overall visual style.
+
+The existing Dark Blue separator should continue matching the bottom edge of its corresponding organic background.
+
+Do not create an unrelated separator path.
+
+### Layering
+
+The organic background must remain behind:
+
+- Wavy-circle chevron.
+- Automatic bold `Q.`.
+- Question text.
+
+Do not clip or distort the foreground content.
+
+## 6. Add Shaka Decoration at the Top Right
+
+Add the existing Shaka decoration to the FAQs page.
+
+### Asset
+
+Reuse the same shared Shaka SVG used in First Class.
+
+Do not create a new SVG.
+
+### Position
+
+**Top right of the FAQs page.**
+
+Requirements:
+
+1. Position relative to the FAQs main content section.
+2. Keep it near the upper-right side of the page.
+3. Preserve appropriate clearance from the Header.
+4. Preserve the existing FAQ heading.
+5. Keep the Shaka behind or outside the primary content area.
+6. Avoid overlapping question text.
+7. Prevent horizontal overflow.
+8. Do not make it a fixed viewport element.
+
+The Shaka should move naturally with the page when scrolling.
+
+### Colour
+
+Use the same white Shaka treatment as First Class:
+
+`#FFFFFF`
+
+Preserve the existing SVG fill behaviour.
+
+Do not introduce an additional outline.
+
+### Animation
+
+Reuse the existing First Class Shaka animation.
+
+This includes:
+
+1. Existing entrance behaviour.
+2. Existing shake movement.
+3. Existing rotation and transform origin.
+4. Existing shake duration.
+5. Existing repeated shake cycle on desktop.
+
+Preserve the established desktop animation timing:
+
+- 1.5 seconds shaking.
+- 3.5 seconds resting.
+- Repeat.
+
+Do not change the shared Contact Us or Class Section Shaka animations.
+
+### Entrance Trigger
+
+Reuse the same scroll-observation conventions as the Class Section decorations.
+
+For the FAQs page, associate the Shaka's entrance with the upper FAQ content becoming visible.
+
+Do not introduce an unrelated global page-load animation.
+
+Preserve the existing downward-scroll and reset conventions where applicable.
+
+## 7. Add Mirrored Flower Decoration at the Bottom Left
+
+Reuse the existing Flower image from Third Class.
+
+### Asset
+
+`flower.png`
+
+Use the existing WordPress Media Library reference and shared decorative-media resolution.
+
+Do not reupload, recreate or globally replace the Flower image.
+
+### Position
+
+Place the Flower at the:
+
+**Bottom left of the FAQs page.**
+
+Requirements:
+
+1. Position it relative to the main FAQ content section.
+2. Keep it inside the FAQ area.
+3. Keep it above the transition into Contact Us.
+4. Preserve appropriate spacing from the section boundaries.
+5. Avoid covering FAQ answers.
+6. Avoid covering interactive controls.
+7. Prevent clipping.
+8. Prevent horizontal overflow.
+
+The Flower should remain a decorative background element rather than participating in the accordion layout.
+
+Its dimensions must not increase the normal document height.
+
+### Horizontal Mirroring
+
+The Flower currently faces left in its Third Class presentation.
+
+On the FAQs page, it should face:
+
+**Right.**
+
+Mirror the artwork horizontally using the equivalent of:
+
+```scss id="d4t6sj"
+transform: scaleX(-1);
+```
+
+This is illustrative.
+
+Use the existing transform composition conventions.
+
+### Important
+
+Do not rotate the Flower by 180 degrees to reverse its direction.
+
+It must remain upright.
+
+The result should be a true horizontal mirror.
+
+### Animation
+
+Reuse the falling animation from Third Class.
+
+However, because the image is mirrored, the falling motion should be mirrored too.
+
+Requirements:
+
+1. Preserve the original falling animation's duration.
+2. Preserve its easing.
+3. Preserve the bottom-centre rotation pivot.
+4. Mirror the original rotation direction.
+5. Preserve its general entrance movement.
+6. Make the animation visually consistent with the Flower's new right-facing orientation.
+7. Ensure the image finishes in its correct resting position.
+8. Do not introduce a jump when the animation ends.
+
+The FAQ Flower should therefore behave like a horizontally mirrored version of the Third Class Flower animation.
+
+### Transform Handling
+
+Keep the horizontal mirror transform separate from the animated rotation transform.
+
+Suggested conceptual structure:
+
+```text id="6o3dfx"
+Flower Positioning Wrapper
+│
+└── Horizontal Mirror Wrapper
+    │
+    └── Falling Animation Wrapper
+        │
+        └── flower.png
+```
+
+Use an equivalent structure appropriate to the existing component.
+
+Do not allow the animation's transforms to overwrite the permanent horizontal mirror.
+
+### Animation Trigger
+
+Use the existing Class Section decoration trigger conventions.
+
+On the FAQs page, associate the Flower's entrance with the lower FAQ content entering the viewport.
+
+Preserve the original animation timing and easing.
+
+Do not make the Flower animate repeatedly while the user is simply expanding accordion questions.
+
+## 8. Responsive Decorations
+
+On desktop, Shaka and Flower should occupy their requested positions without interfering with the accordion.
+
+On mobile, adapt the decorations to the available width.
+
+### Requirements
+
+1. Preserve the same Shaka and Flower assets.
+2. Scale them appropriately for mobile.
+3. Keep Shaka in the upper-right area.
+4. Keep Flower in the lower-left area.
+5. Preserve the Flower's horizontal mirroring.
+6. Keep decorations behind actual FAQ content.
+7. Use the existing mobile decorative opacity convention of 0.2 where they overlap text.
+8. Preserve fully opaque question and answer text.
+9. Preserve all accordion interactions.
+10. Prevent horizontal overflow.
+
+For the FAQ Shaka, follow the established mobile one-shot shake behaviour rather than running an indefinite repeated shake cycle.
+
+For the Flower, preserve its mirrored falling entrance.
+
+Respect `prefers-reduced-motion`.
+
+### Important
+
+Do not apply opacity to a wrapper containing the FAQ content.
+
+The decorations must remain independent layers.
+
+## 9. Preserve Existing FAQs Functionality
+
+Do not change:
+
+- FAQs page Light Blue `#98DBE9` background.
+- Page title `よくあるご質問（FAQs)`.
+- Dark Blue heading and question text.
+- Automatic bold `Q.` prefixes.
+- Exclusive accordion functionality.
+- First question expanded by default.
+- Existing smooth open/close animations.
+- Existing chevron circle design.
+- Existing chevron icon size.
+- Existing hover timing.
+- WordPress FAQ editing.
+- FAQ ordering and validation.
+- Contact Us section.
+
+Only make the visual and decorative changes specified.
+
+## Acceptance Criteria
+
+- More spacing exists between FAQ questions.
+- Organic separators are 2px thicker than before.
+- FAQ answer text is 2px larger.
+- Additional padding appears to the left of the chevron circles.
+- Chevron circles and their animations remain unchanged.
+- Hover backgrounds have wavy edges on all four sides.
+- Every FAQ retains its unique organic shape.
+- Organic separators still follow their corresponding hover backgrounds.
+- Shaka appears in the top-right FAQ area.
+- Shaka reuses the First Class animation.
+- Flower appears in the bottom-left FAQ area.
+- Flower is horizontally mirrored and faces right.
+- Flower's falling animation is mirrored correctly.
+- Decorations do not obstruct FAQ content.
+- Mobile decoration layering remains appropriate.
+- Accordion behaviour remains unchanged.
+- WordPress content remains editable.
+- No clipping, layout shifts or horizontal overflow.
+
+---
+
+# Feature-002 — Increase Header Navigation Logo Size
+
+**Status:** complete
+**Notes:** Verified 85px desktop and 75px mobile at the existing 900px breakpoint, preserving image ratio, Header wave, navigation and Hero sizing.
+
+## Objective
+
+Increase the logo size in the site's Header navigation.
+
+## 1. New Dimensions
+
+### Desktop
+
+Set the Header navigation logo width to:
+
+**85px**
+
+### Mobile
+
+Set the Header navigation logo width to:
+
+**75px**
+
+### Requirements
+
+1. Apply these dimensions to the Header logo only.
+2. Preserve its original aspect ratio.
+3. Do not stretch the image.
+4. Use the existing responsive Header breakpoint.
+5. Keep the logo vertically aligned within the navigation.
+6. Preserve existing logo link behaviour.
+7. Preserve existing Header padding conventions where practical.
+8. Prevent the enlarged logo from overlapping navigation items.
+9. Prevent clipping against the Header wave.
+10. Prevent horizontal overflow.
+
+### Important
+
+Do not change the Home Hero logo dimensions.
+
+The Home Hero must continue using:
+
+- 350px desktop.
+- 250px mobile.
+
+Do not change Footer logos or other logo instances.
+
+## 2. Header Layout Integration
+
+Inspect the Header's existing layout and wave geometry.
+
+Requirements:
+
+1. Preserve the existing Header colour themes.
+2. Preserve the shallow organic Header wave.
+3. Preserve navigation alignment.
+4. Preserve active-link styling.
+5. Preserve hamburger menu behaviour.
+6. Preserve the mobile close icon.
+7. Preserve menu opening and closing.
+8. Preserve sticky/fixed positioning where currently implemented.
+9. Preserve responsive menu spacing.
+
+Allow the Header's internal layout to accommodate the larger logo without unnecessarily increasing its overall height.
+
+If a small layout adjustment is required, make it without redesigning the navigation.
+
+## 3. Preserve WordPress Integration
+
+The Header remains controlled by its existing synced WordPress pattern.
+
+Do not create a separate Header component or Gutenberg block.
+
+Preserve:
+
+- Existing logo image.
+- Existing navigation labels.
+- Existing links.
+- Existing Header colour setting.
+- Existing saved pattern data.
+
+No manual WordPress configuration should be required.
+
+## Acceptance Criteria
+
+- Header logo width is 85px on desktop.
+- Header logo width is 75px on mobile.
+- Aspect ratio is preserved.
+- Header alignment remains correct.
+- Header wave remains intact.
+- Mobile menu works normally.
+- Navigation items do not overlap.
+- Home Hero and Footer logos remain unchanged.
+- Existing WordPress synced pattern remains functional.
+- No horizontal overflow.
+
+---
+
+# Feature-003 — Show Photo Gallery Thumbnail Carousel on Mobile
+
+**Status:** complete
+**Notes:** Verified compact mobile thumbnails, Slick tap/swipe and wrap synchronization, responsive selection, stable main and caption height, and zero-, one- and two-photo cases in Chrome.
+
+## Objective
+
+The Photo Gallery currently uses two synchronised Slick carousels on desktop:
+
+1. Main image carousel.
+2. Thumbnail navigation carousel.
+
+On mobile, the thumbnail carousel is currently hidden.
+
+I want to display it on mobile as well, using smaller thumbnails and fewer images per visible row.
+
+Both carousels must remain synchronised.
+
+## 1. Restore Mobile Thumbnail Carousel
+
+Remove the existing mobile rule that hides the thumbnail slider.
+
+### Requirements
+
+1. Display the thumbnail carousel beneath the main carousel on mobile.
+2. Preserve the caption area between the two carousels.
+3. Preserve the existing image collection.
+4. Preserve image order.
+5. Preserve the active thumbnail state.
+6. Preserve thumbnail navigation functionality.
+7. Keep the carousel within the existing page gutters.
+8. Avoid horizontal overflow.
+
+### Mobile Layout
+
+The order should be:
+
+```text id="5ie7oe"
+PHOTO GALLERY
+
+┌──────────────────────────────┐
+│                              │
+│       MAIN PHOTOGRAPH        │
+│                              │
+└──────────────────────────────┘
+
+       CURRENT CAPTION
+
+┌──────┬──────┬──────┐
+│ IMG  │ IMG  │ IMG  │
+└──────┴──────┴──────┘
+
+   THUMBNAIL NAVIGATION
+```
+
+The number of thumbnails shown should adapt to available width.
+
+The diagram is illustrative.
+
+## 2. Reduce Thumbnail Size on Mobile
+
+The desktop thumbnail size is too large for the mobile layout.
+
+Use smaller thumbnail boxes.
+
+### Suggested Mobile Dimensions
+
+Target approximately 60–90px thumbnails where practical, adapting to the available gallery width.
+
+### Requirements
+
+1. Reduce thumbnail dimensions on mobile.
+2. Preserve consistent thumbnail aspect ratios.
+3. Preserve spacing between thumbnails.
+4. Keep thumbnails visually identifiable.
+5. Maintain accessible touch targets.
+6. Prevent images from stretching.
+7. Preserve correct active-thumbnail styling.
+8. Preserve the existing thumbnail hover behaviour where applicable.
+9. Prevent clipping against the Gallery gutters.
+
+Use the actual thumbnail carousel container width when calculating how many images fit.
+
+## 3. Responsive Thumbnail Count
+
+The number of visible thumbnails should adapt to screen width.
+
+Requirements:
+
+1. Show fewer thumbnails on narrow mobile screens.
+2. Show more thumbnails when additional width is available.
+3. Preserve even spacing.
+4. Avoid unnecessary blank space.
+5. Avoid partially clipped thumbnails unless intentionally supported by the existing Slick design.
+6. Support small image collections.
+7. Recalculate when the screen width changes.
+8. Preserve active-thumbnail visibility.
+
+### Suggested Approach
+
+Use the existing React Slick responsive settings or container-width calculations.
+
+At typical mobile widths, aim to display approximately 2–4 thumbnails, depending on the usable space.
+
+Do not force a fixed number that produces tiny thumbnails on 320px screens.
+
+The available width and minimum usable thumbnail size should determine the count.
+
+## 4. Preserve Slider Synchronisation
+
+The main carousel and thumbnail carousel must remain linked.
+
+### Main Image to Thumbnail
+
+When the user changes the main photograph:
+
+1. Update the active index.
+2. Highlight the matching thumbnail.
+3. Keep the selected thumbnail visible.
+4. Update the caption.
+
+### Thumbnail to Main Image
+
+When the user taps a thumbnail:
+
+1. Move the main carousel to that photograph.
+2. Update the active thumbnail.
+3. Update the caption.
+4. Preserve a smooth transition.
+
+### Requirements
+
+1. Reuse the existing Slick `asNavFor` integration.
+2. Preserve current slider refs and state management.
+3. Prevent circular update loops.
+4. Preserve correct navigation when looping.
+5. Preserve synchronisation after window resizing.
+6. Avoid unnecessary slider remounting.
+7. Preserve the active image when crossing breakpoints.
+
+## 5. Preserve Main Carousel Height
+
+Epic-013 introduced consistent height-constrained main images.
+
+Do not change this behaviour.
+
+Preserve:
+
+- Current desktop main carousel height.
+- Current tablet height.
+- Current mobile height.
+- `object-fit: contain`.
+- Existing image aspect ratios.
+- Main carousel controls.
+- Caption positioning.
+- Stable carousel height across images.
+
+The addition of thumbnails must not cause the main image to become taller or smaller unexpectedly.
+
+## 6. Preserve Caption Area
+
+The caption must remain between the main carousel and the thumbnail carousel.
+
+Requirements:
+
+1. Preserve the single-line caption.
+2. Preserve its reserved height when empty.
+3. Prevent vertical layout jumps.
+4. Preserve current typography.
+5. Update the caption with the selected image.
+6. Maintain suitable spacing above the thumbnails.
+
+## 7. Touch Interaction
+
+The mobile thumbnail carousel should support touch interaction.
+
+Requirements:
+
+1. Allow tapping thumbnails.
+2. Allow swiping through thumbnail navigation.
+3. Preserve main carousel swiping.
+4. Avoid gesture conflicts between the two sliders.
+5. Preserve smooth animations.
+6. Keep controls accessible.
+
+The user should be able to navigate the gallery naturally with either carousel.
+
+## 8. Empty and Small Collections
+
+### No Images
+
+Do not render broken carousel controls.
+
+### One Image
+
+Display the main image and caption.
+
+Do not show a redundant thumbnail carousel.
+
+### Two or More Images
+
+Display the thumbnail navigation.
+
+If all thumbnails fit within the available width, do not create unnecessary scrolling or duplicated clones solely to fill space.
+
+Preserve correct active-thumbnail highlighting.
+
+## 9. Preserve WordPress Editing
+
+Do not change:
+
+- Photo Gallery Gutenberg block.
+- Media Library integration.
+- Image order.
+- Optional captions.
+- Alt text.
+- Add and Remove Image functionality.
+- Saved image metadata.
+
+The same collection should feed the desktop and mobile carousels.
+
+Do not create separate mobile image-management controls.
+
+## Acceptance Criteria
+
+- Thumbnail carousel appears on mobile.
+- Thumbnails are smaller than desktop thumbnails.
+- Thumbnail count adapts to available width.
+- Thumbnail carousel respects page gutters.
+- Main and thumbnail sliders remain synchronised.
+- Tapping a thumbnail updates the main image.
+- Swiping the main carousel updates the selected thumbnail.
+- Active thumbnails remain visible.
+- Caption remains between the sliders.
+- Empty captions do not cause layout jumps.
+- Main carousel height remains unchanged.
+- Portrait and landscape images render correctly.
+- Touch controls work.
+- WordPress editing remains unchanged.
+- GitHub Pages demo supports mobile thumbnails.
+- No horizontal overflow.
+
+---
+
+# Feature-004 — Organic LINE Panel Side Edges and QR Code Frame
+
+**Status:** complete
+**Notes:** Verified original top and bottom waves, organic sides, Header gutters, 220px QR in a 230px frame, screen-captured QR decoding, entrance, parallax, and static demo rendering.
+
+## Objective
+
+Refine the Homepage LINE Friend Section.
+
+There are two changes required:
+
+1. Give the content panel organic, wavy left and right edges.
+2. Add a white background frame around the QR code with 5px padding and 5px rounded corners.
+
+Everything else in the LINE section is correct and should remain unchanged.
+
+## 1. Add Organic Waves to the Panel's Side Edges
+
+The content band already has organic waves along its top and bottom edges.
+
+These are correct.
+
+However, its left and right edges are straight.
+
+I want all four sides to have wavy organic boundaries.
+
+### Requirements
+
+1. Preserve the existing top edge geometry.
+2. Preserve the existing bottom edge geometry.
+3. Add organic waves to the left edge.
+4. Add organic waves to the right edge.
+5. Use smooth irregular curves.
+6. Avoid exaggerated wave amplitude.
+7. Avoid sharp corners.
+8. Join the four edges smoothly.
+9. Preserve the panel's current width and horizontal positioning.
+10. Preserve the existing Header navigation gutters.
+
+### Important
+
+Do not change the top and bottom waves simply to add side waves.
+
+They already look correct.
+
+The new side edges should complement the existing top and bottom boundaries.
+
+### Implementation
+
+Inspect the existing content-band wave implementation.
+
+Prefer updating the shared organic shape or mask to support all four boundaries.
+
+Use a single continuous closed perimeter where practical.
+
+The organic outline should adapt to:
+
+- Panel width.
+- Panel height.
+- Different viewport widths.
+- Responsive padding.
+
+Do not stretch a fixed SVG until its side waves become disproportionate.
+
+### Side Wave Variation
+
+The two side edges do not need to be perfect mirror images.
+
+They should have slightly different natural irregularities while remaining visually balanced.
+
+Preserve the existing top/bottom visual rhythm.
+
+## 2. Preserve Panel Background
+
+The content band's current background must remain:
+
+**`#F1FFFADD`**
+
+Requirements:
+
+1. Preserve the exact translucent Cream colour.
+2. Apply it consistently across the entire organic shape.
+3. Include the new side-wave regions.
+4. Preserve the background photo's visibility through the band.
+5. Keep the heading fully opaque.
+6. Keep the QR code fully opaque.
+7. Prevent straight rectangular remnants outside the shape.
+
+Do not apply `opacity` to the whole content container.
+
+Keep the semi-transparent background independent of the foreground content.
+
+## 3. Preserve Content Band Width and Padding
+
+The content band currently uses the same horizontal gutters as the Header navigation.
+
+Preserve these.
+
+Also preserve:
+
+```scss id="o2p03h"
+padding-block: clamp(2rem, 18vw, 4rem);
+```
+
+### Requirements
+
+1. Do not make the content band full viewport width again.
+2. Preserve horizontal centring.
+3. Preserve existing title positioning.
+4. Preserve existing title-to-QR spacing.
+5. Preserve current vertical padding.
+6. Ensure the new side waves do not clip content.
+7. Keep all content comfortably inside the organic perimeter.
+8. Prevent horizontal overflow.
+
+If required, reserve a small amount of internal horizontal space for the new side-wave depth without changing the outer container boundaries.
+
+## 4. Add White QR Code Frame
+
+The QR code currently displays at:
+
+**220px × 220px**
+
+I want a small white frame surrounding it.
+
+### Frame Requirements
+
+- Background: White `#FFFFFF`.
+- Padding: 5px.
+- Border radius: 5px.
+
+### Desired Structure
+
+```text id="rd8aeo"
+White QR Container
+┌────────────────────────────┐
+│  ┌──────────────────────┐  │
+│  │                      │  │
+│  │                      │  │
+│  │       QR CODE        │  │
+│  │      220×220px       │  │
+│  │                      │  │
+│  │                      │  │
+│  └──────────────────────┘  │
+└────────────────────────────┘
+```
+
+### Requirements
+
+1. Wrap the QR image in a dedicated container.
+2. Set its background to White.
+3. Apply 5px internal padding.
+4. Apply 5px rounded corners.
+5. Preserve horizontal centring.
+6. Preserve QR code image quality.
+7. Preserve its original aspect ratio.
+8. Prevent clipping.
+9. Prevent distortion.
+10. Preserve its existing WordPress media reference.
+
+### Exact Sizing
+
+The QR image itself should remain:
+
+**220×220px**
+
+The resulting outer frame should normally be:
+
+**230×230px**
+
+This accounts for 5px padding on each side.
+
+Do not reduce the QR image to 210px merely to keep the old outer dimension of 220px.
+
+### Suggested SCSS
+
+```scss id="38mdb5"
+.line-friend__qr-frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px;
+  background-color: #FFFFFF;
+  border-radius: 5px;
+}
+
+.line-friend__qr-image {
+  display: block;
+  width: 220px;
+  height: 220px;
+  max-width: 100%;
+  object-fit: contain;
+}
+```
+
+This is illustrative.
+
+Adapt class names and responsive sizing to the existing component.
+
+### Mobile
+
+If the available width is exceptionally narrow:
+
+1. Keep the frame within the viewport.
+2. Preserve the padding.
+3. Reduce the QR image proportionally only when required.
+4. Preserve the white background.
+5. Preserve rounded corners.
+6. Keep the QR code scannable.
+
+Do not apply CSS transforms or filters that blur the QR code.
+
+## 5. Preserve LINE Title
+
+The title must remain:
+
+`LINEで友だち追加!`
+
+Preserve:
+
+- Yusei Magic.
+- Dark Blue `#1B4672`.
+- Current font size.
+- Current text alignment.
+- Current margins and spacing.
+- WordPress editability.
+
+Do not modify other headings.
+
+## 6. Preserve Background and Animations
+
+Do not change:
+
+- Background Media Library image.
+- Background parallax.
+- Mobile static background.
+- Existing image scaling.
+- Existing background overlay.
+- LINE content entrance animation.
+- Downward entrance direction.
+- Access Map-based trigger conditions.
+- Animation duration and easing.
+- Reduced-motion behaviour.
+
+The white QR frame should animate with the existing QR content.
+
+Do not animate the organic panel shape independently.
+
+## 7. Preserve Adjacent Section Transitions
+
+The LINE section remains below Access Map and above Contact Us.
+
+Requirements:
+
+1. Preserve existing Access Map waves.
+2. Preserve existing Contact Us waves.
+3. Preserve background underlay behaviour.
+4. Avoid exposed white gaps.
+5. Avoid clipping from the new side waves.
+6. Maintain future-section compatibility.
+
+The white QR frame must not be confused with an unwanted background seam.
+
+It should exist only around the QR code.
+
+## 8. Preserve WordPress Integration
+
+Do not change:
+
+- LINE Friend Section Gutenberg block identity.
+- QR Media Library selection.
+- Background Media Library selection.
+- Title editing.
+- Saved attributes.
+- Homepage section ordering.
+- Static-demo media handling.
+
+No manual WordPress configuration is necessary.
+
+## Acceptance Criteria
+
+- LINE content band has wavy edges on all four sides.
+- Existing top and bottom waves remain visually unchanged.
+- Left and right edges are organically irregular.
+- All four sides connect smoothly.
+- Band remains constrained by navigation gutters.
+- Band background remains `#F1FFFADD`.
+- Title and QR code remain fully opaque.
+- QR code has a White background frame.
+- QR frame padding is 5px.
+- QR frame border radius is 5px.
+- QR image remains 220×220px.
+- Normal outer frame dimensions are approximately 230×230px.
+- QR image remains centred and scannable.
+- Existing parallax remains functional.
+- Existing entrance animation remains functional.
+- Adjacent section waves remain seamless.
+- WordPress editing remains unchanged.
+- GitHub Pages demo reflects the changes.
+- No clipping or horizontal overflow.
+
+---
+
+# Epic-015 Implementation Workflow
+
+Use:
+
+`//completeEpic-015`
+
+Follow the existing Epic execution and tracking rules in `AGENTS.md`.
+
+## Phase 1 — Preparation
+
+1. Read `AGENTS.md`.
+2. Review Epic-014 FAQ and LINE implementations.
+3. Inspect the current FAQ organic hover geometry.
+4. Inspect current organic separators.
+5. Inspect the First Class Shaka decoration.
+6. Inspect the Third Class Flower animation.
+7. Inspect Header synced pattern and logo layout.
+8. Inspect the Photo Gallery Slick configuration.
+9. Inspect LINE content-band wave geometry.
+10. Inspect current QR code sizing and stacking.
+11. Preserve all existing WordPress data.
+
+## Phase 2 — Feature-001
+
+1. Increase FAQ item spacing.
+2. Increase organic separator thickness by 2px.
+3. Increase FAQ answer font size by 2px.
+4. Add left padding before the wavy-circle chevrons.
+5. Extend organic FAQ hover shapes to all four sides.
+6. Preserve unique shape variations.
+7. Add the Shaka to the FAQ top-right area.
+8. Reuse the First Class Shaka animation.
+9. Add the Flower to the FAQ bottom-left area.
+10. Mirror the Flower horizontally.
+11. Mirror the Flower falling animation.
+12. Preserve responsive decorative behaviour.
+13. Verify accordion functionality remains unchanged.
+
+## Phase 3 — Feature-002
+
+1. Set Header logo desktop width to 85px.
+2. Set mobile width to 75px.
+3. Preserve original aspect ratio.
+4. Verify Header alignment and wave geometry.
+5. Verify mobile menu behaviour.
+6. Preserve Home Hero and Footer logo dimensions.
+
+## Phase 4 — Feature-003
+
+1. Remove the mobile rule hiding the thumbnail slider.
+2. Add smaller responsive thumbnails.
+3. Adapt thumbnail count to available width.
+4. Preserve Slick slider synchronisation.
+5. Preserve active-thumbnail visibility.
+6. Preserve stable caption height.
+7. Preserve the main image's fixed display height.
+8. Verify touch behaviour.
+9. Verify small image collections.
+
+## Phase 5 — Feature-004
+
+1. Inspect the existing LINE panel wave mask.
+2. Preserve existing top/bottom geometry.
+3. Add organic left/right boundaries.
+4. Preserve panel gutters and opacity.
+5. Add a dedicated white QR wrapper.
+6. Apply 5px padding.
+7. Apply 5px border radius.
+8. Preserve the 220×220px image dimensions.
+9. Preserve responsive scanning behaviour.
+10. Verify existing background parallax and entrance animation.
+
+## Phase 6 — Integration Testing
+
+Test:
+
+- FAQs appearance and accordion behaviour.
+- FAQ decorations and animations.
+- Desktop and mobile Header logo.
+- Desktop and mobile Photo Gallery.
+- LINE panel shape and QR frame.
+- All relevant page transitions.
+- WordPress content persistence.
+- GitHub Pages demo compatibility.
+
+No manual WordPress handover should be needed.
+
+---
+
+# Testing Requirements
+
+Test at:
+
+- 320px.
+- 375px.
+- 430px.
+- 768px.
+- 1024px.
+- 1440px.
+- 1920px where appropriate.
+
+## Feature-001
+
+Verify:
+
+- Increased question spacing.
+- Separator stroke increase.
+- Answer font-size increase.
+- Additional chevron left padding.
+- Organic four-sided FAQ hover backgrounds.
+- Unique FAQ shapes.
+- Correct matching separator geometry.
+- Shaka at top right.
+- Flower at bottom left.
+- Correct mirrored Flower orientation.
+- Correct mirrored falling animation.
+- No interference with question interaction.
+- Reduced-motion behaviour.
+
+## Feature-002
+
+Verify:
+
+- 85px desktop Header logo.
+- 75px mobile Header logo.
+- Unchanged aspect ratio.
+- Header alignment.
+- Mobile menu.
+- No clipping against Header wave.
+- Unchanged Home Hero logo.
+
+## Feature-003
+
+Verify:
+
+- Visible mobile thumbnail carousel.
+- Responsive thumbnail dimensions.
+- Correct image count at different widths.
+- Main-thumbnail synchronisation.
+- Mobile touch interactions.
+- Empty and single-image cases.
+- Stable main carousel height.
+- Stable caption area.
+
+## Feature-004
+
+Verify:
+
+- Organic left and right panel edges.
+- Unchanged top/bottom geometry.
+- Correct translucent Cream background.
+- White QR frame.
+- 5px padding.
+- 5px rounded corners.
+- 220×220px QR image.
+- Centred QR layout.
+- Existing animations.
+- Seamless section transitions.
+
+Run relevant React and Gutenberg builds.
+
+Run focused tests where practical.
+
+Do not claim browser verification unless the rendered result was actually inspected.
+
+---
+
+# Development Constraints
+
+1. Follow `AGENTS.md`.
+2. Preserve WordPress as the source of editable content.
+3. Use React and SCSS for frontend styling and animations.
+4. Preserve existing Gutenberg block identities.
+5. Preserve Header, Footer and Contact Us synced patterns.
+6. Reuse existing Shaka and Flower assets.
+7. Reuse existing decoration animations.
+8. Preserve Yusei Magic Japanese headings.
+9. Preserve Zen Maru Gothic body text.
+10. Preserve Home Hero slogan fonts.
+11. Use `#98DBE9` for Light Blue.
+12. Preserve the current global colour palette.
+13. Reuse existing organic wave utilities.
+14. Preserve existing responsive breakpoints.
+15. Keep decorative elements non-interactive.
+16. Respect `prefers-reduced-motion`.
+17. Preserve accessibility and keyboard behaviour.
+18. Preserve GitHub Pages static-demo compatibility.
+19. Do not reupload existing WordPress Media Library assets.
+20. Do not reset the WordPress database.
+21. Do not modify unrelated features.
+
+---
+
+# Feature Tracking
+
+Create or update:
+
+`src/vibe/epics/epic-015/features.txt`
+
+Track:
+
+- Feature-001 — FAQs Refinements and Decorations.
+- Feature-002 — Header Logo Resizing.
+- Feature-003 — Mobile Gallery Thumbnails.
+- Feature-004 — LINE Organic Side Edges and QR Frame.
+
+Use the existing statuses:
+
+- not started
+- in progress
+- blocked
+- complete
+
+Maintain independent rollback records for all four features.
+
+Preserve existing Epic history.
+
+Do not modify unrelated Epic files.
+
+---
+
+# Completion Report
+
+For each feature, report:
+
+1. Final status.
+2. Changes implemented.
+3. Files modified.
+4. Tests performed.
+5. Responsive verification.
+6. WordPress configuration required or completed.
+7. Remaining limitations.
+
+For Feature-001, confirm the Shaka and Flower reuse the correct Class Section animations and that the Flower is mirrored, including its falling movement.
+
+For Feature-002, confirm the Header logo's desktop and mobile dimensions.
+
+For Feature-003, confirm thumbnail syncing on mobile and preservation of the main image height.
+
+For Feature-004, confirm that the QR code remains 220×220px inside a 5px-padded white frame and that all four panel edges are organic.
+
+**Scope:** Implement Epic-015 Features 001–004 only. Do not begin Epic-016 or unrelated work.

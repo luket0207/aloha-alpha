@@ -69,6 +69,8 @@ function headerLogoHtml(document) {
   logoImage.classList.add('aloha-header__wordpress-logo');
   logoImage.removeAttribute('loading');
   logoImage.style.removeProperty('object-fit');
+  logoImage.style.removeProperty('width');
+  logoImage.style.removeProperty('height');
   return logoImage.outerHTML;
 }
 

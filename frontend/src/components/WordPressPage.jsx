@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { getWordPressRestUrl } from '../wordpressApi.js';
+import FaqDecorations from './FaqDecorations.jsx';
 import Hero from './Hero.jsx';
 import { extractHeroSlogans, normalizeHeroLogoStyle } from './hero.js';
 import LoadingScreen from './LoadingScreen.jsx';
@@ -149,6 +150,7 @@ export default function WordPressPage({ slug }) {
     const title = new DOMParser().parseFromString(titleHtml, 'text/html').body.textContent.trim();
     return (
       <main className="faqs-page theme-light-blue" key={page.id}>
+        <FaqDecorations />
         {title && !/<h1(?:\s|>)/i.test(html) && <h1 className="container" lang="ja">{title}</h1>}
         <WordPressContent className="wp-content" html={html} />
       </main>

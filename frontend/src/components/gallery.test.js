@@ -38,6 +38,14 @@ test('fits whole thumbnails and caps the count at the available photos', () => {
   assert.equal(visibleGalleryThumbnails(800, 0), 0);
 });
 
+test('uses compact mobile thumbnail slots and fits small collections without scrolling', () => {
+  assert.equal(visibleGalleryThumbnails(273, 10, true), 3);
+  assert.equal(visibleGalleryThumbnails(383, 10, true), 4);
+  assert.equal(visibleGalleryThumbnails(273, 2, true), 2);
+  assert.equal(visibleGalleryThumbnails(273, 1, true), 1);
+  assert.equal(visibleGalleryThumbnails(273, 0, true), 0);
+});
+
 test('keeps the active thumbnail visible when the main slider wraps in either direction', () => {
   assert.equal(galleryThumbnailStart(0, 3, 7), 0);
   assert.equal(galleryThumbnailStart(9, 0, 7), 3);

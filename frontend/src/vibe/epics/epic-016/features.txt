@@ -1,0 +1,1749 @@
+# Epic-016 — Recruitment Page
+
+## Overview
+
+Create the new Aloha Academy Recruitment page.
+
+This page will contain substantial bilingual information and must be fully editable through WordPress.
+
+The Epic contains three features:
+
+- Feature-001 — Recruitment Hero with four editable photographs.
+- Feature-002 — Recruitment-specific bilingual Contact Us form.
+- Feature-003 — Recruitment content, vacancies, benefits and map.
+
+Reuse the existing React, SCSS, WordPress, Gutenberg and shared component architecture.
+
+Read and follow `AGENTS.md`.
+
+Preserve existing functionality from Epics 001–015 unless explicitly changed.
+
+---
+
+# WordPress Setup and Coding Prerequisites
+
+**IMPORTANT: Some coding must be completed before WordPress configuration.**
+
+New Gutenberg blocks or block variations are required for the Recruitment Hero and structured job vacancies.
+
+The coding agent must implement the required editing interfaces before requesting manual WordPress configuration.
+
+## Feature-001 — WordPress Steps
+
+Once the Recruitment Hero editor functionality is ready:
+
+1. Open WordPress Admin.
+2. Navigate to Pages.
+3. Open the existing Recruit page, or create it only if it does not already exist.
+4. Preserve the `/recruit/` permalink.
+5. Add the new Recruitment Hero block.
+6. Confirm the Hero title is `私たちと一緒に働こう！ - Come work with us!`.
+7. Select four photographs from the WordPress Media Library.
+8. Arrange the photographs in the intended order.
+9. Save the page.
+10. Preview the Hero.
+
+The images have not yet been provided.
+
+Do not invent or substitute placeholder photographs in the published page.
+
+## Feature-002 — WordPress Steps
+
+The existing Contact Us pattern should remain reusable.
+
+The recruitment-specific appearance must be controlled through a page-specific configuration or component variant.
+
+The user should not have to manually recreate the Contact Us form.
+
+If the existing WordPress architecture requires a page-specific pattern or configuration, provide exact instructions after implementing it.
+
+Do not duplicate the Contact Us form unnecessarily.
+
+## Feature-003 — WordPress Steps
+
+Once the relevant blocks are available:
+
+1. Open the Recruit page.
+2. Add the About Our Company section.
+3. Enter the supplied English and Japanese content.
+4. Select the About section photograph.
+5. Add the Currently Open Roles section.
+6. Add the example English Teacher role.
+7. Enter all English and Japanese role fields separately.
+8. Add the Culture & Benefits section.
+9. Enter the five supplied bilingual benefit subsections.
+10. Select the Culture section photograph.
+11. Add the existing Access Map block using its Light Blue theme.
+12. Confirm the Recruitment Contact Us section is at the bottom.
+13. Save and preview the complete page.
+
+The specification below includes all supplied starter text.
+
+Prefer making this available as a Recruit page starter pattern or editor defaults so the user does not need to recreate the entire structure manually.
+
+Do not overwrite existing published content.
+
+The sample pay figures are provisional and must be confirmed before public publication.
+
+---
+
+# Feature-001 — Recruitment Hero
+
+**Status:** not started
+
+## Objective
+
+Create a Recruitment Hero based on the existing Classes page Hero.
+
+It should have the same general water-background appearance, swimming turtle, organic wave boundary and blob-shaped visual elements.
+
+However, instead of the four navigation links, it should display four photographs.
+
+The photographs must be editable through WordPress.
+
+## 1. Hero Structure
+
+Reuse the current Classes Hero architecture wherever possible.
+
+Preserve:
+
+- Animated Light Blue water background.
+- Existing water wave animation.
+- Swimming Turtle.
+- Page heading.
+- Organic bottom wave.
+- Responsive structure.
+- Existing decorative layering.
+
+Do not build an unrelated Hero implementation from scratch.
+
+### Hero Content
+
+The Hero should contain:
+
+1. Recruitment title.
+2. Four blob-shaped photographs.
+3. Existing Swimming Turtle animation.
+
+Do not include navigation links.
+
+## 2. Recruitment Hero Title
+
+Display:
+
+**私たちと一緒に働こう！ - Come work with us!**
+
+Requirements:
+
+1. Display as the page H1.
+2. Preserve both Japanese and English.
+3. Make the title editable in WordPress.
+4. Use the existing heading design system.
+5. Apply Yusei Magic to the Japanese portion.
+6. Apply the established English display typography to the English portion.
+7. Preserve appropriate responsive text sizing.
+8. Allow the title to wrap naturally.
+9. Keep it centred.
+10. Avoid overlapping the photographs or turtle.
+
+The Japanese and English text may occupy separate visual lines for responsive readability, but must preserve the supplied wording.
+
+Do not create a second page H1.
+
+## 3. Four Blob-Shaped Photographs
+
+Replace the four Class Hero navigation links with four photographs.
+
+### Image Shape
+
+Use the existing organic blob shape from the Page Links component.
+
+Requirements:
+
+1. Reuse the established imperfect-circle geometry.
+2. Apply the shape as an image mask or clipping boundary.
+3. Preserve the original photograph aspect ratios.
+4. Use appropriate image cropping to fill each blob.
+5. Keep the image centred inside its shape.
+6. Avoid image distortion.
+7. Preserve the existing organic visual language.
+
+### Different Orientations
+
+The four blobs should have slightly different rotational orientations.
+
+Requirements:
+
+1. Reuse the scattered orientation approach from Page Links.
+2. Avoid having all four shapes oriented identically.
+3. Preserve consistent overall sizing.
+4. Keep photographs upright where possible while the surrounding shape appears rotated.
+5. Avoid rotating faces or photographic contents unnecessarily.
+6. Prevent clipping and overflow.
+
+### No Hover Effects
+
+These photographs are decorative.
+
+Do not include:
+
+- Navigation links.
+- Click actions.
+- Hover enlargement.
+- Hover rotation.
+- Pointer cursor.
+- Selection behaviour on the frontend.
+
+The photographs should not resemble interactive navigation buttons.
+
+### Entrance Animation
+
+If the existing Classes Hero link elements use staggered entrance animations, preserve an equivalent entrance for the four photographs.
+
+Do not preserve the interactive hover animation.
+
+Keep entrance animations consistent with the rest of the site and respect reduced-motion preferences.
+
+## 4. Gutenberg Image Editing
+
+Create a Recruitment Hero Gutenberg block or a suitable variation of the existing Classes Hero block.
+
+Suggested identity if a dedicated block is required:
+
+`aloha/recruit-hero`
+
+Register under:
+
+**Aloha Academy Layouts**
+
+### Editor Requirements
+
+Provide four individually editable image slots.
+
+For each slot:
+
+1. Select Image.
+2. Replace Image.
+3. Remove Image.
+4. Preview Image.
+5. Preserve WordPress Media Library attachment reference.
+6. Preserve alt text where relevant.
+
+The client should be able to update the photographs without editing code.
+
+Preserve their selected order.
+
+Use stable image records.
+
+Handle temporarily incomplete image selections gracefully in the editor.
+
+Do not hardcode media URLs or attachment IDs.
+
+## 5. Responsive Image Layout
+
+### Desktop
+
+Display four blob photographs across the Hero, matching the overall Classes Hero arrangement.
+
+Preserve adequate spacing.
+
+### Tablet
+
+Allow the photograph arrangement to adapt to the available width.
+
+### Mobile
+
+Use a compact layout, such as two rows of two images, matching the site's existing responsive patterns where suitable.
+
+Requirements:
+
+1. Preserve all four images.
+2. Keep consistent visual proportions.
+3. Preserve their scattered blob orientations.
+4. Avoid overlap with the heading.
+5. Avoid overlap with the Header.
+6. Avoid horizontal overflow.
+7. Preserve the swimming turtle.
+
+Do not make the Hero unnecessarily tall if a more compact layout can accommodate the images.
+
+## 6. Swimming Turtle
+
+Preserve the Classes Hero SwimmingTurtle implementation.
+
+Requirements:
+
+1. Reuse the shared SwimmingTurtle component.
+2. Preserve the existing slower Classes Hero swimming speed.
+3. Preserve all supported swimming directions.
+4. Preserve random trajectories.
+5. Preserve orientation matching movement direction.
+6. Preserve the ±2° swimming wiggle.
+7. Preserve 0.6 opacity.
+8. Preserve the existing post-exit delay.
+9. Preserve the improved wavy-boundary clipping from Epic-013.
+10. Keep the turtle behind the title and photographs.
+
+Do not create a second independent turtle animation system.
+
+## 7. Hero Bottom Wave
+
+The Hero should have an organic bottom wave.
+
+Requirements:
+
+1. Reuse the Classes Hero bottom wave.
+2. Preserve its shape and responsive dimensions.
+3. Make the transition into the next section seamless.
+4. Account for the background of the following section.
+5. Avoid white gaps.
+6. Avoid straight rectangular edges.
+7. Prevent waves from stretching vertically with the Hero's height.
+
+The first section below the Hero uses the Cream colour scheme.
+
+The Hero should therefore transition naturally into Cream.
+
+However, the implementation should remain compatible with future section reordering.
+
+## Acceptance Criteria
+
+- Recruitment Hero uses the Classes Hero design.
+- Title displays the exact supplied bilingual wording.
+- Four photographs appear in organic blob frames.
+- Blob orientations are scattered.
+- Photographs have no hover interactions.
+- All four photographs are editable through WordPress.
+- Existing swimming turtle appears.
+- Turtle respects organic wave boundaries.
+- Hero has a seamless bottom wave.
+- Responsive layouts work.
+- Existing Classes Hero remains unchanged.
+- No horizontal overflow.
+
+---
+
+# Feature-002 — Recruitment-Specific Bilingual Contact Us Form
+
+**Status:** not started
+
+## Objective
+
+Create a Recruitment-specific presentation of the existing Contact Us form.
+
+This variant should be used only on the Recruit page.
+
+All other Contact Us forms should retain their current content and behaviour except for the addition of Font Awesome email and phone icons to their contact-information displays.
+
+## 1. Reuse the Existing Contact Us Form
+
+Do not create an unrelated form.
+
+Reuse:
+
+- Existing React Contact Us component.
+- Existing form inputs.
+- Existing validation.
+- Existing submit handling.
+- Existing SMTP integration.
+- Existing success/error handling.
+- Existing clear button.
+- Existing scroll behaviour.
+- Existing Contact Us wave.
+- Existing shared WordPress pattern infrastructure.
+
+Introduce a page-specific variant or configuration.
+
+Suggested conceptual configuration:
+
+```js
+const contactVariant = "recruitment";
+```
+
+The actual implementation should follow the existing component architecture.
+
+### Important
+
+Avoid globally modifying the standard Contact Us form.
+
+The Recruitment variant must be isolated to `/recruit/`.
+
+## 2. Make All Form Text Bilingual
+
+On the Recruitment page, all visible form interface text should contain Japanese and English.
+
+This includes:
+
+- Contact Us heading.
+- Field labels.
+- Placeholders.
+- Instructions.
+- Preset message button.
+- Submit button.
+- Clear button.
+- Validation messages.
+- Success message.
+- Error message.
+- Any other user-facing helper text.
+
+### Requirements
+
+1. Preserve the existing Japanese wording where appropriate.
+2. Add a clear English translation.
+3. Present both languages together.
+4. Keep the layout readable.
+5. Preserve appropriate Japanese and English fonts.
+6. Avoid excessively long labels breaking the layout.
+7. Keep form controls accessible.
+8. Preserve existing validation behaviour.
+9. Do not translate submitted user input.
+10. Keep the normal Contact Us form unchanged elsewhere.
+
+Use the current form's actual fields as the source of truth.
+
+Illustrative bilingual labels include:
+
+- お名前 / Name
+- メールアドレス / Email Address
+- 電話番号 / Phone Number
+- お問い合わせ内容 / Message
+- 送信 / Send
+- クリア / Clear
+
+If the existing form uses different labels or fields, adapt those existing labels instead of creating unnecessary new fields.
+
+Do not invent additional required inputs.
+
+## 3. Remove Booking Buttons on Recruit
+
+The standard Contact Us section currently contains two booking call-to-action buttons.
+
+Remove both on the Recruitment page:
+
+1. Booking button near the top.
+2. Booking button near the bottom.
+
+Requirements:
+
+1. Hide or omit both buttons in the Recruitment variant.
+2. Preserve them on all other pages.
+3. Do not leave empty spacing where they were removed.
+4. Preserve the Contact Us heading and layout.
+5. Preserve the normal booking routes elsewhere.
+
+Do not remove booking functionality globally.
+
+## 4. Replace Preset Message Buttons
+
+The standard Contact Us form currently has three buttons that automatically fill the message textbox.
+
+On the Recruitment page, replace them with one button.
+
+### Button Label
+
+**I want to work with you! - 一緒に働きたいです！**
+
+### Message Text
+
+When clicked, fill the message textbox with exactly:
+
+`I want to work with you! - 一緒に働きたいです！`
+
+Requirements:
+
+1. Show only one preset button on the Recruitment page.
+2. Preserve the existing preset-button styling.
+3. Preserve the existing hover behaviour.
+4. Fill the actual message textarea.
+5. Preserve all other form fields.
+6. Do not submit the form automatically.
+7. Allow the user to edit the inserted message.
+8. Preserve the existing form validation.
+9. Keep the three standard preset buttons on other pages.
+
+The button should use the existing preset message functionality rather than a separate form implementation.
+
+## 5. Simplify Recruitment Contact Information
+
+The standard Contact Us information section includes additional company details.
+
+On Recruitment, display only:
+
+1. Email address.
+2. Phone number.
+
+Do not display:
+
+- Company name.
+- Physical address.
+- Opening hours.
+
+### Contact Details
+
+Use the existing WordPress-managed values.
+
+Current reference values:
+
+Email:
+`info.englishschool.hawaii@gmail.com`
+
+Phone:
+`080-5360-7747`
+
+Requirements:
+
+1. Preserve WordPress editability.
+2. Preserve mailto links.
+3. Preserve tel links.
+4. Remove unnecessary spacing from omitted fields.
+5. Keep information readable on mobile.
+6. Preserve normal Contact Us details on other pages.
+
+Do not duplicate these values into hardcoded React configuration if the existing shared Contact Details block already stores them.
+
+## 6. Add Font Awesome Icons to All Contact Forms
+
+This is a site-wide change to contact information.
+
+Add a Font Awesome email icon to the left of the displayed email address.
+
+Add a Font Awesome phone icon to the left of the displayed phone number.
+
+### Icons
+
+Email:
+
+```jsx
+<FontAwesomeIcon icon={faEnvelope} />
+```
+
+Phone:
+
+```jsx
+<FontAwesomeIcon icon={faPhone} />
+```
+
+### Requirements
+
+1. Reuse the existing Font Awesome React integration.
+2. Import `faEnvelope` and `faPhone` from the appropriate existing package.
+3. Place each icon to the left of its corresponding value.
+4. Preserve horizontal alignment.
+5. Preserve adequate icon-to-text spacing.
+6. Preserve clickable mailto/tel links.
+7. Preserve existing contact details styling.
+8. Preserve responsive behaviour.
+9. Apply the icons throughout the website wherever the shared Contact Us information displays these fields.
+10. Avoid duplicate icons.
+
+This includes:
+
+- Homepage Contact Us.
+- Classes page Contact Us.
+- Gallery page Contact Us.
+- FAQs page Contact Us.
+- Recruitment page Contact Us.
+- Other pages using the shared Contact Us information component.
+
+Only the icons are global.
+
+The bilingual labels, simplified details and single preset button remain Recruitment-specific.
+
+### Accessibility
+
+Icons should be decorative when adjacent text already provides the contact method.
+
+Do not introduce redundant screen-reader announcements.
+
+## 7. Apply Now Integration
+
+Feature-003 introduces Apply Now buttons on job cards.
+
+These must interact with the Recruitment Contact Us form.
+
+When clicked:
+
+1. Scroll smoothly to the Recruitment Contact Us section.
+2. Fill the message textbox with:
+
+   `I want to work with you! - 一緒に働きたいです！`
+
+3. Preserve the user's other form inputs.
+4. Leave the message editable.
+5. Do not submit automatically.
+6. Do not trigger validation prematurely.
+
+Use the existing scroll-to-contact mechanism where possible.
+
+Ensure the message is filled even if the Contact Us component has not previously been interacted with.
+
+Avoid relying on brittle DOM query selectors.
+
+Prefer shared React state, a context action or an existing form API.
+
+### Important
+
+The Apply Now button should insert the same exact message as the Recruitment preset button.
+
+Do not add role-specific text to the message unless separately requested.
+
+## 8. Preserve Form Functionality
+
+Do not change:
+
+- Existing SMTP integration.
+- Contact form recipient.
+- Field validation rules.
+- Submission payload format.
+- Success/error state handling.
+- Clear button behaviour.
+- Anti-spam measures.
+- Existing form security.
+- Existing Mobile layout.
+
+Do not send test submissions to real recipients without explicit authorisation.
+
+## Acceptance Criteria
+
+- Recruitment form is bilingual.
+- Standard Contact Us forms retain their existing wording.
+- Both booking buttons are absent on Recruitment.
+- Booking buttons remain on other pages.
+- Recruitment shows one preset message button.
+- Preset inserts the exact requested bilingual message.
+- Recruitment details show only email and phone.
+- Other pages retain their normal contact information.
+- Email icon appears beside shared email details.
+- Phone icon appears beside shared phone details.
+- Icons use Font Awesome.
+- Mailto and tel links continue working.
+- Apply Now scrolls to the form and fills the message.
+- Form remains editable and functional.
+- No duplicate Contact Us implementations.
+- No horizontal overflow.
+
+---
+
+# Feature-003 — Recruitment Page Content and Job Vacancies
+
+**Status:** not started
+
+## Objective
+
+Create the main Recruitment page content.
+
+The page should be information-rich but organised into clear, easy-to-read sections.
+
+Every section must be editable through WordPress.
+
+Each section should use the site's established organic wave transitions and blend naturally into adjacent sections.
+
+## 1. Overall Page Structure
+
+The full Recruitment page should contain the following sections in order:
+
+1. Recruitment Hero.
+2. About Our Company.
+3. Currently Open Roles.
+4. Culture & Benefits.
+5. Location.
+6. Recruitment Contact Us.
+
+### Theme Groups
+
+| Section | Colour Scheme |
+|---|---|
+| Recruitment Hero | Existing Classes Hero water theme |
+| About Our Company | Cream |
+| Currently Open Roles | Light Blue |
+| Culture & Benefits | Cream |
+| Location | Light Blue |
+| Recruitment Contact Us | Existing Green Contact Us theme |
+
+Use the existing tokens:
+
+Cream: `#F1FFFA`
+
+Light Blue: `#98DBE9`
+
+Mocha: `#4E3D42`
+
+Dark Blue: `#1B4672`
+
+Green: `#066C4C`
+
+## 2. Organic Section Boundaries
+
+Every content section should have organic transitions appropriate to its surrounding sections.
+
+Requirements:
+
+1. Reuse existing shared wave components.
+2. Preserve consistent wave geometry.
+3. Preserve existing responsive wave dimensions.
+4. Ensure each section blends into the next.
+5. Avoid exposed white gaps.
+6. Avoid competing or duplicated waves.
+7. Keep wave height independent of content height.
+8. Allow sections to grow naturally as content increases.
+9. Avoid clipping content.
+10. Preserve future section reordering compatibility.
+
+Do not add a separate unnecessary bottom wave where the next section's top wave already provides the required transition.
+
+## 3. Gutenberg Content Architecture
+
+Use reusable Gutenberg blocks or variations.
+
+Do not hardcode the supplied content into React.
+
+### Recommended Approach
+
+Reuse the existing Text Image — Side by Side block where its functionality is sufficient.
+
+Extend it carefully or create a Recruitment-specific bilingual variation if separate English and Japanese editing requires additional structure.
+
+For vacancies, create a dedicated structured block.
+
+Suggested identity:
+
+`aloha/recruit-open-roles`
+
+Category:
+
+**Aloha Academy Layouts**
+
+The Location section should reuse the existing Access Map block.
+
+### General Requirements
+
+1. All copy is editable.
+2. All images are selected from WordPress Media Library.
+3. Content order is controllable.
+4. Existing Gutenberg conventions are respected.
+5. Published content is rendered through the existing REST integration.
+6. No hardcoded client content in React.
+7. Existing blocks elsewhere remain unaffected.
+8. Content survives editor reopening.
+9. No manual JSON editing is required.
+
+---
+
+# Section A — About Our Company
+
+## 4. Layout
+
+Use the existing Text Image — Side by Side layout.
+
+### Desktop
+
+- Text on the left.
+- Image on the right.
+
+### Theme
+
+Cream.
+
+### Mobile
+
+Use the existing responsive stacking convention of the shared Text Image component.
+
+Keep the content readable and preserve appropriate gutters.
+
+### Image
+
+The image must be selectable and replaceable from WordPress Media Library.
+
+Preserve the existing organic image-frame options where supported.
+
+Do not invent or hardcode an image.
+
+## 5. Heading
+
+Display:
+
+**About Our Company - 私たちのスクールについて**
+
+Use the existing bilingual heading style.
+
+Japanese typography: Yusei Magic.
+
+Preserve appropriate English display typography.
+
+## 6. Editable Bilingual Content
+
+The English and Japanese versions should be editable independently.
+
+Preserve paragraphs and their order.
+
+### English Starter Content
+
+At Aloha Academy, we believe learning English should be fun, engaging and full of opportunities to communicate.
+
+We're a friendly, independently run English conversation school where children can develop their confidence and communication skills in a warm, welcoming environment.
+
+Our approach focuses on making English a natural part of communication rather than simply another subject to study. Through interactive lessons, games and activities, we help children enjoy learning while developing practical English skills.
+
+We're a close-knit team that values creativity, teamwork and individual attention. Everyone has the opportunity to share ideas, contribute to lessons and help make Aloha Academy a place where both children and staff feel happy and supported.
+
+### Japanese Starter Content
+
+Aloha Academyでは、英語を楽しく学び、自然にコミュニケーションできるようになることを大切にしています。
+
+私たちは、子どもたちが温かくアットホームな環境の中で、自信を持って英語を使えるようサポートする英会話スクールです。
+
+英語を単なる「勉強」ではなく、コミュニケーションのツールとして身につけられるよう、ゲームやアクティビティを取り入れた楽しいレッスンを行っています。
+
+スタッフ同士のチームワークやアイデアを大切にし、一人ひとりの意見を活かしながら、子どもたちもスタッフも笑顔で過ごせるスクールを目指しています。
+
+### Requirements
+
+1. Preserve this starter copy.
+2. Keep English and Japanese independently editable.
+3. Preserve paragraph spacing.
+4. Use the appropriate body typography.
+5. Avoid squeezing large amounts of text into narrow columns.
+6. Preserve text-left/image-right desktop layout.
+7. Preserve responsive image sizing.
+8. Preserve the Cream theme.
+9. Preserve section wave transitions.
+
+---
+
+# Section B — Currently Open Roles
+
+## 7. Section Overview
+
+Create a WordPress-editable list of currently available jobs.
+
+### Theme
+
+Light Blue `#98DBE9`.
+
+### Heading
+
+Use a bilingual heading equivalent to:
+
+**Currently Open Roles - 現在募集中の職種**
+
+The heading should be editable and use the existing site heading typography.
+
+### Job Cards
+
+Display vacancies as separate cards.
+
+Requirements:
+
+1. Support any reasonable number of job cards.
+2. Allow vacancies to be added.
+3. Allow vacancies to be removed.
+4. Allow vacancies to be reordered.
+5. Allow each field to be edited.
+6. Preserve the existing order.
+7. Use stable job identifiers.
+8. Preserve saved content when reopening Gutenberg.
+9. Do not require code changes when job openings change.
+10. Support a zero-vacancy state.
+
+## 8. No Open Roles State
+
+If there are no current job vacancies, display a simple message.
+
+Suggested default:
+
+**現在募集中の職種はありません。**
+
+**There are currently no open positions.**
+
+Requirements:
+
+1. Do not display empty job cards.
+2. Do not show Apply Now buttons when there are no vacancies.
+3. Preserve the section heading.
+4. Keep the Light Blue background and wave boundaries.
+5. Allow the empty-state message to be edited in WordPress.
+6. Automatically replace the empty state with job cards when vacancies are added.
+
+## 9. Job Role Fields
+
+Each job entry must contain these fields:
+
+| Field | Mandatory |
+|---|---|
+| Role Name | Yes |
+| Hourly Rate | Yes |
+| Working Hours | Yes |
+| Training Period | No |
+| Employment Type | No |
+| Requirements | No |
+| Responsibilities | No |
+
+### Bilingual Editing
+
+Each field requires two independently editable inputs:
+
+- English.
+- Japanese.
+
+For mandatory fields, both language versions are required.
+
+For optional fields, either language may be omitted.
+
+### Requirements
+
+1. Use separate English and Japanese fields.
+2. Use plain text or multiline text controls.
+3. Allow line breaks.
+4. Preserve bullet-like formatting where supplied.
+5. Do not require complex rich-text formatting.
+6. Preserve entered text exactly.
+7. Validate mandatory fields.
+8. Show clear editor errors for missing required content.
+9. Do not render empty optional fields.
+10. Do not display empty labels or placeholders in published cards.
+
+If an optional field has only one language populated, display that available value without creating an empty column.
+
+## 10. Job Card Appearance
+
+Each job role should appear in its own organic card.
+
+### Card Background
+
+White:
+
+`#FFFFFF`
+
+### Text
+
+Mocha:
+
+`#4E3D42`
+
+### Shape
+
+Reuse the organic, four-sided wavy shape established for the Homepage LINE QR content band.
+
+### Requirements
+
+1. Use a White card background.
+2. Use Mocha text.
+3. Give every card a softly wavy perimeter.
+4. Keep the wave amplitude subtle.
+5. Preserve readable internal padding.
+6. Prevent text from touching the organic edges.
+7. Allow long cards to expand naturally.
+8. Avoid fixed heights.
+9. Preserve responsive spacing between cards.
+10. Prevent clipping or horizontal overflow.
+
+The cards should be clearly separated while retaining the site's playful visual style.
+
+Do not make card backgrounds translucent.
+
+## 11. Bilingual Card Layout — Desktop
+
+On desktop, English and Japanese content should appear side by side.
+
+### Example
+
+```text
+┌────────────────────────────────────────────┐
+│               ROLE NAME                    │
+│                                            │
+│  ENGLISH                  JAPANESE         │
+│                                            │
+│  Hourly Rate              時給             │
+│  From ¥1,300              時給1,300円〜      │
+│                                            │
+│  Working Hours            勤務時間          │
+│  English details          Japanese details │
+│                                            │
+│            APPLY NOW / 応募する             │
+└────────────────────────────────────────────┘
+```
+
+The actual card border must be organic, not rectangular.
+
+### Requirements
+
+1. Use two balanced content columns.
+2. Keep English on the left.
+3. Keep Japanese on the right.
+4. Preserve field order.
+5. Keep corresponding fields aligned.
+6. Allow long text to wrap.
+7. Prevent content from overflowing its column.
+8. Preserve consistent spacing between fields.
+9. Allow the card height to grow naturally.
+10. Keep the Apply Now button beneath both columns.
+
+The Role Name should be prominent and display both language versions.
+
+## 12. Bilingual Card Layout — Mobile
+
+On mobile, do not display the two language columns side by side.
+
+Instead, alternate English and Japanese for each field.
+
+### Required Order
+
+```text
+Role Name — English
+Role Name — Japanese
+
+Hourly Rate — English
+Hourly Rate — Japanese
+
+Working Hours — English
+Working Hours — Japanese
+
+Training Period — English
+Training Period — Japanese
+
+Employment Type — English
+Employment Type — Japanese
+
+Requirements — English
+Requirements — Japanese
+
+Responsibilities — English
+Responsibilities — Japanese
+
+Apply Now / 応募する
+```
+
+Only populated optional fields should appear.
+
+### Requirements
+
+1. Use a single-column mobile layout.
+2. Display English immediately before Japanese for each field.
+3. Preserve the established field sequence.
+4. Keep labels clear.
+5. Preserve spacing between field groups.
+6. Support multiline text.
+7. Preserve Mocha typography.
+8. Prevent horizontal overflow.
+9. Keep the Apply Now button accessible.
+10. Preserve the organic card shape.
+
+Do not group every English field first and every Japanese field afterwards on mobile.
+
+## 13. Apply Now Button
+
+Every job card must have an application button at its bottom.
+
+### Button Text
+
+**Apply Now / 応募する**
+
+Use the existing AlohaButton component and appropriate Primary styling.
+
+### Behaviour
+
+When clicked:
+
+1. Scroll to the Recruitment Contact Us section.
+2. Fill the message textarea with:
+
+   `I want to work with you! - 一緒に働きたいです！`
+
+3. Preserve the user's other form entries.
+4. Do not submit automatically.
+5. Allow the user to edit the message.
+6. Preserve standard form validation.
+7. Respect reduced-motion preferences when scrolling.
+
+Use the same shared preset-message action as Feature-002.
+
+Do not implement a separate application submission system.
+
+## 14. Gutenberg Job Editing
+
+Create or extend a custom block supporting a repeatable job list.
+
+Suggested structure:
+
+```js
+{
+  roles: [
+    {
+      id: "role-1",
+      name: {
+        en: "",
+        ja: ""
+      },
+      hourlyRate: {
+        en: "",
+        ja: ""
+      },
+      workingHours: {
+        en: "",
+        ja: ""
+      },
+      trainingPeriod: {
+        en: "",
+        ja: ""
+      },
+      employmentType: {
+        en: "",
+        ja: ""
+      },
+      requirements: {
+        en: "",
+        ja: ""
+      },
+      responsibilities: {
+        en: "",
+        ja: ""
+      }
+    }
+  ]
+}
+```
+
+Use the existing Gutenberg conventions.
+
+### Editor Controls
+
+Provide:
+
+- Add Role.
+- Remove Role.
+- Move Role Up.
+- Move Role Down.
+- Separate English and Japanese fields.
+- Clear required-field validation.
+- Useful card preview.
+- Empty-state text editing.
+
+Do not require the client to edit JSON.
+
+## 15. Example Vacancy — English Teacher
+
+The following is the supplied starter vacancy.
+
+All text should be entered into the corresponding editable fields.
+
+**Important:** Pay and training rates have provisional labels. Preserve those labels. Do not silently treat them as confirmed or remove them before publication.
+
+### Role Name
+
+**English**
+
+English Teacher
+
+**Japanese**
+
+英会話講師
+
+### Hourly Rate
+
+**English**
+
+From ¥1,300 per hour (provisional)
+
+**Japanese**
+
+時給1,300円〜（要確認）
+
+### Working Hours
+
+**English**
+
+Minimum 3 days per week (fixed weekly schedule).
+
+- Tuesday–Friday: 14:30 (or 15:30) – 19:00
+- Saturday: 9:00–16:30 (1-hour break)
+- Closed Sunday and Monday
+
+No scheduled overtime. Working days and shifts can be discussed.
+
+**Japanese**
+
+週3日〜勤務可能（曜日固定）
+
+- 火曜日〜金曜日：14:30（15:30）〜19:00
+- 土曜日：9:00〜16:30（休憩1時間）
+- 定休日：日曜日・月曜日
+
+残業なし。勤務曜日・シフトはご相談いただけます。
+
+### Training Period
+
+**English**
+
+3 months of training, with an hourly rate of ¥1,280 (provisional).
+
+Training is provided, so previous teaching experience is not essential.
+
+**Japanese**
+
+研修期間3ヶ月（時給1,280円・要確認）。
+
+研修制度があるため、未経験の方でも安心してスタートできます。
+
+### Employment Type
+
+**English**
+
+Part-time / Casual Employment
+
+**Japanese**
+
+アルバイト・パート
+
+### Requirements
+
+**English**
+
+Essential:
+
+- Conversational-level English ability.
+- Basic computer skills, including typing and using Canva.
+- A friendly, positive attitude and good communication skills.
+- A responsible and cooperative approach to work.
+
+Preferred:
+
+- Experience teaching or working with children.
+- Previous experience using English professionally.
+- Experience in education or related fields.
+
+**Japanese**
+
+必須条件：
+
+- 日常会話レベルの英語力
+- 基本的なPC操作（文字入力・Canvaの使用）
+- 明るく前向きで、コミュニケーションを大切にできる方
+- 責任感を持ち、チームで協力して働ける方
+
+歓迎条件：
+
+- 子どもへの指導や、子どもと関わる仕事の経験
+- 英語を使った業務経験
+- 教育関連の経験
+
+### Responsibilities
+
+**English**
+
+As an English Teacher at Aloha Academy, you'll help children build confidence and develop their English communication skills through fun, interactive lessons.
+
+Your responsibilities will include:
+
+- Teaching and supporting engaging English conversation lessons for children.
+- Preparing teaching materials, games and classroom activities.
+- Monitoring student attendance and learning progress.
+- Providing feedback and encouragement to students.
+- Working with the team to develop lesson plans and improve activities.
+- Helping organise school events and special activities.
+- Supporting the daily operation of the academy.
+
+**Japanese**
+
+Aloha Academyの英会話講師として、子どもたちが楽しく英語を学び、自信を持ってコミュニケーションできるようサポートしていただきます。
+
+主な業務内容：
+
+- 子ども向け英会話レッスンの指導・サポート
+- 教材やゲーム、アクティビティの準備
+- 生徒の出席管理・学習進捗の確認
+- 生徒へのフィードバックや声かけ
+- チームでのレッスンプラン作成・改善
+- スクールイベントや特別アクティビティの企画・運営サポート
+- スクールの日常運営業務のサポート
+
+### Example Role Requirements
+
+1. Preserve the supplied starter content exactly.
+2. Keep all fields independently editable.
+3. Preserve multiline formatting.
+4. Preserve provisional pay labels.
+5. Do not hardcode the vacancy in React.
+6. Allow the client to remove or replace the role.
+7. Support additional future vacancies.
+8. Do not automatically publish the role before the provisional terms have been reviewed.
+
+---
+
+# Section C — Culture & Benefits
+
+## 16. Layout
+
+Use a Text Image — Side by Side layout.
+
+### Desktop
+
+- Image on the left.
+- Text on the right.
+
+### Theme
+
+Cream.
+
+### Image
+
+The photograph must be selectable and replaceable from WordPress Media Library.
+
+Do not invent the image.
+
+### Content
+
+This section contains five bilingual subsections.
+
+Each subsection should have:
+
+1. English heading.
+2. English text.
+3. Japanese text.
+
+Allow independent editing.
+
+Prefer repeatable structured content or appropriately separated Gutenberg RichText fields.
+
+Preserve paragraphs and spacing.
+
+## 17. Heading
+
+Display:
+
+**Culture and benefits - 職場の雰囲気と福利厚生**
+
+Use the existing bilingual heading typography.
+
+## 18. Culture & Benefits Starter Content
+
+### A Friendly & Supportive Team
+
+**English**
+
+We pride ourselves on our warm, welcoming workplace. Our team, primarily made up of staff in their 30s to 50s, works closely together to create a positive environment for children and colleagues alike.
+
+**Japanese**
+
+アットホームで温かい職場環境が魅力です。30代〜50代のスタッフを中心に、チームで協力しながら、子どもたちもスタッフも楽しく過ごせる環境をつくっています。
+
+### Training & Development
+
+**English**
+
+No previous experience is necessary. We provide training to help new staff learn their responsibilities and build confidence. Regular team meetings also provide opportunities to exchange ideas, share knowledge and develop new skills.
+
+**Japanese**
+
+未経験の方でも安心してスタートできる研修制度があります。定期的なミーティングでは、スタッフ同士でアイデアや情報を共有し、スキルアップにつなげています。
+
+### Flexible Working Arrangements
+
+**English**
+
+We offer fixed weekly schedules starting from three days per week, making it easier to balance work with other commitments. Second jobs are welcome, and requests for time off or adjustments to working schedules can be discussed. There is no scheduled overtime, and extended holiday periods are available.
+
+**Japanese**
+
+週3日から勤務可能で、曜日固定のシフト制なので、プライベートとの両立もしやすい環境です。ダブルワークもOK！希望休やシフトの相談も可能です。残業はなく、長期休暇もあります。
+
+### A Creative & Rewarding Workplace
+
+**English**
+
+We encourage everyone to contribute their ideas. From developing lesson plans to organising events and improving activities, you'll have opportunities to be creative while helping children grow in confidence and ability.
+
+**Japanese**
+
+レッスンプランやイベントの企画など、スタッフ一人ひとりのアイデアを大切にしています。子どもたちの成長を身近に感じながら、自分のアイデアを活かせる、やりがいのある仕事です。
+
+### Employee Benefits
+
+**English**
+
+We offer opportunities for pay increases once or twice a year, transportation expense reimbursement (subject to a limit), and overtime pay when applicable. Commuting by bicycle, motorbike or car is permitted, with paid parking available nearby.
+
+**Japanese**
+
+年1〜2回の昇給制度があり、交通費も規定内で支給します。時間外勤務が発生した場合は、時間外手当も支給されます。自転車・バイク・車での通勤も可能で、近隣にはコインパーキングもあります。
+
+## 19. Culture & Benefits Editing
+
+Requirements:
+
+1. Preserve all five supplied starter subsections.
+2. Allow individual editing.
+3. Preserve English and Japanese independently.
+4. Allow subsection headings to be changed.
+5. Allow subsections to be reordered.
+6. Support adding or removing subsections where practical.
+7. Preserve multiline formatting.
+8. Avoid hardcoded content in React.
+9. Preserve the image-left/text-right desktop layout.
+10. Keep the section readable on mobile.
+
+Do not automatically rewrite the supplied copy.
+
+---
+
+# Section D — Location
+
+## 20. Reuse Existing Access Map
+
+The Recruitment page should use the same Access Map implementation as the Homepage.
+
+Do not create another map component.
+
+### Theme
+
+Light Blue `#98DBE9`.
+
+### Requirements
+
+1. Reuse the existing Access Map Gutenberg block or synced configuration.
+2. Preserve the same map location as the Homepage.
+3. Preserve existing Google Maps integration.
+4. Preserve existing map controls.
+5. Preserve the existing external Google Maps link.
+6. Preserve existing responsive behaviour.
+7. Preserve the existing map entrance animation.
+8. Preserve WordPress editing.
+9. Use the Light Blue colour group.
+10. Integrate the map with surrounding organic waves.
+
+### Source of Location Data
+
+The Homepage Access Map should remain the source of truth for the location details.
+
+Do not duplicate or manually replace its coordinates or address.
+
+Avoid confusing its location data with the separate Contact Us company-address field.
+
+## 21. Section Placement
+
+Location appears:
+
+- Below Culture & Benefits.
+- Above Recruitment Contact Us.
+
+The transition should be:
+
+Cream → Light Blue → existing Contact Us Green.
+
+Preserve seamless organic wave boundaries.
+
+---
+
+# Recruitment Content Starter Pattern
+
+## 22. Prepopulate Content Without Hardcoding
+
+The supplied content is intended to be the initial Recruitment page content.
+
+Where possible, create a Gutenberg starter pattern containing:
+
+1. Recruitment Hero with empty image selections.
+2. About Our Company with the provided bilingual copy.
+3. Currently Open Roles with the example English Teacher vacancy.
+4. Culture & Benefits with the five provided subsections.
+5. Location using the shared Access Map.
+
+Recruitment Contact Us can remain part of the existing route-level Contact Us integration.
+
+### Requirements
+
+1. Populate the provided written content.
+2. Do not fabricate images.
+3. Do not duplicate the page.
+4. Do not overwrite existing Recruit content.
+5. Do not hardcode copy into React.
+6. Preserve individual WordPress editing.
+7. Preserve structured bilingual vacancy fields.
+8. Allow the client to update or remove any content.
+9. Ensure provisional job terms are reviewed before publication.
+10. Preserve the correct section order.
+
+If an existing Recruit page already contains content, do not automatically replace it.
+
+Provide a safe editor-based insertion or migration approach.
+
+---
+
+# Epic-016 Implementation Workflow
+
+Use:
+
+`//completeEpic-016`
+
+Follow `AGENTS.md`.
+
+## Phase 1 — Inspect Existing Architecture
+
+1. Read `AGENTS.md`.
+2. Inspect the Classes Hero.
+3. Inspect Page Links blob imagery.
+4. Inspect the shared SwimmingTurtle.
+5. Inspect existing section wave implementations.
+6. Inspect the Contact Us component and synced pattern.
+7. Inspect preset-message behaviour.
+8. Inspect Contact Details.
+9. Inspect the reusable Text Image blocks.
+10. Inspect the current Access Map.
+11. Inspect Gutenberg block registration conventions.
+12. Inspect the static-demo exporter.
+
+Do not replace working shared systems unnecessarily.
+
+## Phase 2 — Feature-001
+
+1. Implement Recruitment Hero Gutenberg editing.
+2. Add four editable image slots.
+3. Render the bilingual title.
+4. Reuse Classes Hero water background.
+5. Reuse blob image shapes.
+6. Preserve scattered orientations.
+7. Disable link-style hover interactions.
+8. Integrate SwimmingTurtle.
+9. Add the organic bottom wave.
+10. Verify responsive image layouts.
+
+## Phase 3 — Feature-002
+
+1. Add Recruitment Contact Us variant.
+2. Make all Recruitment form text bilingual.
+3. Remove both booking buttons in that variant.
+4. Replace three presets with one employment preset.
+5. Preserve exact bilingual preset message.
+6. Reduce Recruitment details to email and phone.
+7. Add Font Awesome envelope icon to shared email details.
+8. Add Font Awesome phone icon to shared phone details.
+9. Preserve normal Contact Us variants elsewhere.
+10. Implement the shared Apply Now prefill action.
+
+## Phase 4 — Feature-003 Gutenberg Coding
+
+1. Implement or configure bilingual About section.
+2. Reuse Text Image side-by-side architecture.
+3. Register or update the structured job-list block.
+4. Add required bilingual fields.
+5. Add optional bilingual fields.
+6. Implement role addition and removal.
+7. Implement reordering.
+8. Implement validation.
+9. Implement empty-state editing.
+10. Implement Culture & Benefits editing.
+11. Reuse Access Map with Light Blue theme.
+12. Prepare Recruitment starter content.
+
+## Phase 5 — Feature-003 React Implementation
+
+1. Render About text-left/image-right.
+2. Render job cards in Light Blue section.
+3. Implement organic White card backgrounds.
+4. Implement Mocha card text.
+5. Render bilingual fields side by side on desktop.
+6. Render alternating language fields on mobile.
+7. Omit empty optional fields.
+8. Add Apply Now buttons.
+9. Integrate contact prefill and scrolling.
+10. Render Culture text-right/image-left.
+11. Render Location map.
+12. Integrate section wave transitions.
+13. Preserve responsive layout and accessibility.
+
+## Phase 6 — WordPress Handover
+
+After the relevant editor functionality is ready, stop for user configuration.
+
+Provide exact instructions to:
+
+1. Open the Recruit page.
+2. Insert the Recruitment Hero.
+3. Select four Hero photographs.
+4. Configure the About image.
+5. Review supplied bilingual About content.
+6. Review the example vacancy.
+7. Confirm or update provisional pay details.
+8. Configure the Culture image.
+9. Review the five benefit sections.
+10. Confirm the Location map.
+11. Save the Recruit page.
+12. Preview the Recruitment Contact Us variant.
+
+Do not automatically publish unconfirmed employment terms.
+
+## Phase 7 — Static Demo Support
+
+Extend the existing GitHub Pages demo export.
+
+Ensure it includes:
+
+- Recruitment Hero attributes.
+- Four Hero images.
+- About content and image.
+- Job vacancies.
+- English and Japanese job fields.
+- Culture & Benefits content and image.
+- Shared map configuration.
+- Recruitment Contact Us variant.
+- Required media references.
+
+Requirements:
+
+1. No localhost WordPress dependencies.
+2. Preserve existing route behaviour.
+3. Preserve image loading.
+4. Preserve wave animations.
+5. Preserve turtle animation.
+6. Preserve Apply Now scrolling and prefill.
+7. Preserve form's existing demo-only non-submission behaviour.
+8. Avoid changing other page exports.
+
+Do not automatically deploy.
+
+## Phase 8 — Final Testing
+
+Test at:
+
+- 320px.
+- 375px.
+- 430px.
+- 768px.
+- 1024px.
+- 1440px.
+- 1920px where appropriate.
+
+### Feature-001
+
+Verify:
+
+1. Correct bilingual Hero title.
+2. Four editable images.
+3. Organic blob shapes.
+4. Scattered orientations.
+5. No hover interactions.
+6. SwimmingTurtle animation.
+7. Organic bottom wave.
+8. Seamless Cream transition.
+9. Mobile responsiveness.
+
+### Feature-002
+
+Verify:
+
+1. Recruitment-only bilingual text.
+2. Booking buttons absent.
+3. One preset button.
+4. Exact message insertion.
+5. Email and phone only in Recruitment details.
+6. Shared Font Awesome email and phone icons.
+7. Normal Contact Us forms remain unchanged.
+8. Form validation works.
+9. Apply Now scroll/prefill works.
+10. Mobile layout and accessibility.
+
+### Feature-003
+
+Verify:
+
+1. All About content renders.
+2. About image positioning.
+3. Zero job vacancies.
+4. One vacancy.
+5. Multiple vacancies.
+6. Mandatory field validation.
+7. Optional field omission.
+8. Bilingual desktop columns.
+9. Alternating mobile language fields.
+10. Organic job-card boundaries.
+11. Apply Now behaviour.
+12. All five Culture subsections.
+13. Culture image positioning.
+14. Shared Location map.
+15. Seamless section waves.
+16. WordPress content persistence.
+17. Static-demo compatibility.
+
+Test job cards with long text and incomplete optional fields.
+
+Do not claim browser verification unless the rendered results were actually inspected.
+
+---
+
+# Development Constraints
+
+1. Follow `AGENTS.md`.
+2. Preserve existing website architecture.
+3. Keep WordPress as the editable content source.
+4. Keep React and SCSS responsible for frontend presentation.
+5. Register new custom blocks under Aloha Academy Layouts.
+6. Reuse existing Classes Hero and Page Links components.
+7. Reuse SwimmingTurtle.
+8. Preserve organic wave geometry.
+9. Preserve existing design-system colours.
+10. Use Light Blue `#98DBE9`.
+11. Preserve Yusei Magic Japanese headings.
+12. Preserve Zen Maru Gothic Japanese body typography.
+13. Preserve existing English display typography.
+14. Reuse existing Contact Us component.
+15. Avoid duplicating contact submission logic.
+16. Preserve synced WordPress patterns.
+17. Reuse existing Text Image layouts where possible.
+18. Reuse existing Access Map data.
+19. Do not hardcode job vacancies in React.
+20. Preserve all supplied bilingual starter copy.
+21. Do not invent missing photos or employment terms.
+22. Respect `prefers-reduced-motion`.
+23. Preserve accessible buttons and form labels.
+24. Prevent horizontal overflow.
+25. Preserve GitHub Pages demo compatibility.
+26. Do not reset or destroy the WordPress database.
+27. Do not modify unrelated Epics.
+
+---
+
+# Feature Tracking
+
+Create or update:
+
+`src/vibe/epics/epic-016/features.txt`
+
+Track:
+
+- Feature-001 — Recruitment Hero.
+- Feature-002 — Recruitment Contact Us.
+- Feature-003 — Recruitment Content and Job Vacancies.
+
+Use existing status values:
+
+- not started
+- in progress
+- blocked
+- complete
+
+Maintain independent rollback history for each feature.
+
+Follow the existing implementation and rollback conventions in `AGENTS.md`.
+
+---
+
+# Completion Report
+
+For each feature, report:
+
+1. Final status.
+2. Changes implemented.
+3. Files modified.
+4. Tests performed.
+5. Responsive verification.
+6. WordPress configuration required or completed.
+7. Remaining limitations.
+
+For Feature-001, confirm the four images are independently editable and the Classes Hero remains unchanged.
+
+For Feature-002, confirm Recruitment form changes are isolated, except for the shared email/phone icons.
+
+For Feature-003, confirm the client can add, remove and update vacancies, and that English/Japanese field layouts work correctly on desktop and mobile.
+
+Also confirm that the supplied starter content is retained and that provisional pay details have not been silently changed.
+
+**Scope:** Implement Epic-016 Features 001–003 only. Do not begin Epic-017 or unrelated work.

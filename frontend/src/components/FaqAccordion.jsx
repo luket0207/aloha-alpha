@@ -3,27 +3,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import { faqShapeForId } from './faqShape.js';
 import { ROUND_FRAME_PATH } from './imageFrame.js';
+import OrganicPanel from './OrganicPanel.jsx';
 import './FaqAccordion.scss';
-
-function FaqDecoration({ entryId }) {
-  const { top, bottom, separator } = faqShapeForId(entryId);
-
-  return (
-    <span aria-hidden="true" className="aloha-faq__decoration">
-      <span className="aloha-faq__hover-background">
-        <svg className="aloha-faq__edge aloha-faq__edge--top" focusable="false" preserveAspectRatio="none" viewBox="0 0 1 1">
-          <path d={top} />
-        </svg>
-        <svg className="aloha-faq__edge aloha-faq__edge--bottom" focusable="false" preserveAspectRatio="none" viewBox="0 0 1 1">
-          <path d={bottom} />
-        </svg>
-      </span>
-      <svg className="aloha-faq__edge aloha-faq__edge--bottom aloha-faq__separator" focusable="false" preserveAspectRatio="none" viewBox="0 0 1 1">
-        <path d={separator} vectorEffect="non-scaling-stroke" />
-      </svg>
-    </span>
-  );
-}
 
 function FaqItem({ entry, expanded, onToggle }) {
   const id = useId();
@@ -41,7 +22,12 @@ function FaqItem({ entry, expanded, onToggle }) {
           onClick={onToggle}
           type="button"
         >
-          <FaqDecoration entryId={entry.id} />
+          <OrganicPanel
+            className="aloha-faq__decoration"
+            fillClassName="aloha-faq__hover-background"
+            separatorClassName="aloha-faq__separator"
+            shape={faqShapeForId(entry.id)}
+          />
           <span aria-hidden="true" className="aloha-faq__control">
             <svg className="aloha-faq__blob" viewBox="0 0 1 1"><path d={ROUND_FRAME_PATH} /></svg>
             <FontAwesomeIcon className="aloha-faq__chevron" icon={faChevronDown} />

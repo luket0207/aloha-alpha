@@ -42,8 +42,9 @@ export function photosFromElement(section) {
   });
 }
 
-export function visibleGalleryThumbnails(width, count) {
-  return Math.min(count, Math.max(1, Math.floor((width + 12) / 140)));
+export function visibleGalleryThumbnails(width, count, mobile = false) {
+  const slots = mobile ? Math.floor((width + 8) / 92) : Math.floor((width + 12) / 140);
+  return Math.min(count, Math.max(1, slots));
 }
 
 export function galleryIndex(photos, activeId) {

@@ -1,0 +1,12 @@
+.organic-panel__depth {
+  position: absolute;
+  height: var(--organic-panel-edge-depth);
+  visibility: hidden;
+}
+
+.organic-panel__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}

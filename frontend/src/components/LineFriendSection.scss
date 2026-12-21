@@ -22,31 +22,34 @@ $line-band-background: #f1fffadd;
     z-index: 1;
   }
 
-  &__entry-wave,
-  &__band-wave {
+  &__entry-wave {
+    display: none;
     width: 100%;
     height: var(--aloha-line-wave-height);
     pointer-events: none;
-  }
-
-  &__entry-wave {
-    display: none;
     fill: tokens.$cream;
   }
 
-  &__band-wave {
-    display: block;
-    fill: $line-band-background;
-  }
-
   &__band {
+    --organic-panel-edge-depth: var(--aloha-line-wave-height);
     width: min(calc(100% - #{tokens.$content-inline-gutter * 2}), tokens.$container-width);
     margin: clamp(1.5rem, 4vw, 3rem) auto;
+    padding-block: var(--organic-panel-edge-depth);
+  }
+
+  &__band-outline {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &__band-fill {
+    fill: $line-band-background;
   }
 
   &__panel {
     padding-block: clamp(2rem, 18vw, 4rem);
-    background-color: $line-band-background;
   }
 
   &__content {
@@ -59,18 +62,26 @@ $line-band-background: #f1fffadd;
       color: #1b4672;
     }
 
-    h2 + .aloha-line-friend__qr {
+    h2 + .aloha-line-friend__qr-frame {
       margin-block-start: clamp(1.25rem, 3vw, 2rem);
     }
   }
 
+  &__qr-frame {
+    box-sizing: border-box;
+    width: min(100%, 230px);
+    margin-inline: auto;
+    padding: 5px;
+    border-radius: 5px;
+    background: tokens.$color-white;
+  }
+
   &__content &__qr {
     display: block;
-    width: min(100%, 220px);
+    width: 100%;
     height: auto;
     aspect-ratio: 1;
     object-fit: contain;
-    margin-inline: auto;
   }
 }
 

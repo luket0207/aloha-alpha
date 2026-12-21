@@ -146,12 +146,22 @@
   }
 
   &__thumbnails {
+    --aloha-gallery-thumbnail-slot-max: 172px;
+    --aloha-gallery-thumbnail-max: 10rem;
+    --aloha-gallery-thumbnail-gap: 12px;
+    max-width: calc(var(--aloha-gallery-thumbnail-count) * var(--aloha-gallery-thumbnail-slot-max));
     margin-inline: auto;
+
+    @media (max-width: 599px) {
+      --aloha-gallery-thumbnail-slot-max: 98px;
+      --aloha-gallery-thumbnail-max: 90px;
+      --aloha-gallery-thumbnail-gap: 8px;
+    }
   }
 
   &__thumbnail {
     display: block;
-    width: min(10rem, calc(100% - 12px));
+    width: min(var(--aloha-gallery-thumbnail-max), calc(100% - var(--aloha-gallery-thumbnail-gap)));
     margin: 0 auto;
     padding: 2px;
     border: 3px solid transparent;

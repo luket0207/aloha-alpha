@@ -57,6 +57,7 @@ $menu-bar-inset: 0.65rem;
 }
 
 .aloha-header__logo-link {
+  --aloha-header-logo-width: 85px;
   display: inline-flex;
   align-items: center;
   flex: 0 1 auto;
@@ -71,10 +72,12 @@ $menu-bar-inset: 0.65rem;
   }
 }
 
-.aloha-header__wordpress-logo {
+.aloha-header__wordpress-logo,
+.aloha-header__logo-link .aloha-logo img.aloha-logo__flower {
   display: block;
-  width: min(3.75rem, 18vw);
-  height: min(3.75rem, 18vw);
+  width: var(--aloha-header-logo-width);
+  height: auto;
+  aspect-ratio: auto;
   object-fit: contain;
 }
 
@@ -244,6 +247,10 @@ $menu-bar-inset: 0.65rem;
 }
 
 @media (max-width: ($header-breakpoint - 1px)) {
+  .aloha-header__logo-link {
+    --aloha-header-logo-width: 75px;
+  }
+
   .aloha-header__bar {
     min-height: 4.5rem;
   }

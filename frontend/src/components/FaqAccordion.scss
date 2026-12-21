@@ -1,8 +1,12 @@
 @use '../styles/variables' as tokens;
+@use '../styles/mixins';
 
 $faq-dark-blue: #1b4672;
 
 .faqs-page {
+  position: relative;
+  isolation: isolate;
+
   .wp-content {
     width: min(calc(100% - 2 * #{tokens.$content-inline-gutter}), tokens.$container-width);
     margin-inline: auto;
@@ -15,6 +19,98 @@ $faq-dark-blue: #1b4672;
   }
 }
 
+.faq-decorations {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+
+  svg,
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &__shaka,
+  &__flower {
+    position: absolute;
+  }
+
+  &__shaka {
+    top: clamp(2.75rem, 5vw, 5rem);
+    right: clamp(1rem, 2.5vw, 3rem);
+    width: clamp(3.5rem, 11vw, 12rem);
+    color: tokens.$color-white;
+  }
+
+  &__shaka &__artwork {
+    --faq-decoration-entry: translate3d(calc(100% + 1.5rem), -20%, 0) rotate(-30deg);
+    transform: rotate(-30deg);
+  }
+
+  &__shaka[data-animate='true'] &__artwork {
+    transition: opacity 700ms ease, transform 700ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  &__shaka[data-revealed='true'] svg {
+    animation: aloha-shaka-cycle 5s ease-in-out 700ms infinite;
+  }
+
+  &__flower {
+    bottom: clamp(2rem, 4vw, 4rem);
+    left: clamp(1.5rem, 3.5vw, 4.5rem);
+    width: clamp(4.5rem, 10vw, 12rem);
+  }
+
+  &__mirror {
+    transform: scaleX(-1);
+  }
+
+  &__flower &__artwork {
+    --faq-decoration-entry: rotate(15deg);
+    transform: rotate(-15deg);
+    transform-origin: center bottom;
+  }
+
+  &__flower[data-animate='true'] &__artwork {
+    @include mixins.falling-artwork;
+  }
+
+  [data-revealed='false'] &__artwork {
+    opacity: 0;
+    transform: var(--faq-decoration-entry);
+  }
+
+  @media (max-width: 767px) {
+    opacity: 0.2;
+
+    &__shaka[data-revealed='true'] svg {
+      animation: none;
+    }
+
+    &__shaka[data-revealed='true'][data-animate='true'] svg {
+      animation: aloha-shaka-cycle 5s ease-in-out 700ms 1;
+    }
+
+    &__flower &__artwork {
+      --faq-decoration-entry: rotate(30deg);
+      transform: rotate(0deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-animate] &__artwork {
+      transition: none;
+    }
+
+    &__shaka[data-revealed] svg {
+      animation: none;
+    }
+  }
+}
+
 .site-layout__content:has(> .faqs-page) + .contact-us__full .contact-us__top-wave {
   background-color: tokens.$light-blue;
 }
@@ -22,13 +118,18 @@ $faq-dark-blue: #1b4672;
 .aloha-faq {
   --faq-control-size: clamp(2.75rem, 5vw, 3.5rem);
   --faq-gap: clamp(0.75rem, 2vw, 1.25rem);
-  --faq-edge-height: clamp(0.5rem, 2vw, 0.875rem);
+  --organic-panel-edge-depth: clamp(0.5rem, 2vw, 0.875rem);
+  --faq-inline-inset: clamp(0.875rem, 2.5vw, 1.5rem);
   --faq-transition: 320ms cubic-bezier(.22, 1, .36, 1);
   width: min(100%, 52rem);
   margin-inline: auto;
 
   &__item {
     padding-block-end: 1px;
+  }
+
+  &__item + &__item {
+    margin-block-start: clamp(0.625rem, 1.6vw, 1.25rem);
   }
 
   &__question {
@@ -42,7 +143,7 @@ $faq-dark-blue: #1b4672;
     width: 100%;
     align-items: center;
     gap: var(--faq-gap);
-    padding: clamp(0.85rem, 2.5vw, 1.5rem) 0;
+    padding: clamp(0.85rem, 2.5vw, 1.5rem) var(--faq-inline-inset);
     border: 0;
     background: transparent;
     color: $faq-dark-blue;
@@ -65,45 +166,19 @@ $faq-dark-blue: #1b4672;
   }
 
   &__hover-background {
-    position: absolute;
-    inset: 0;
+    fill: tokens.$cream;
     opacity: 0;
     transition: opacity 240ms ease;
-
-    &::before {
-      position: absolute;
-      inset-block: calc(var(--faq-edge-height) - 1px);
-      inset-inline: 0;
-      background-color: tokens.$cream;
-      content: '';
-    }
   }
 
   &__trigger:focus-visible &__hover-background {
     opacity: 1;
   }
 
-  &__edge {
-    position: absolute;
-    inset-inline-start: 0;
-    width: 100%;
-    height: var(--faq-edge-height);
-    overflow: visible;
-    fill: tokens.$cream;
-  }
-
-  &__edge--top {
-    inset-block-start: 0;
-  }
-
-  &__edge--bottom {
-    inset-block-end: 0;
-  }
-
   &__separator {
     fill: none;
     stroke: $faq-dark-blue;
-    stroke-width: 1px;
+    stroke-width: 3px;
     stroke-linecap: round;
   }
 
@@ -161,9 +236,9 @@ $faq-dark-blue: #1b4672;
   }
 
   &__answer {
-    padding: 0.25rem 0 clamp(1rem, 3vw, 1.8rem) calc(var(--faq-control-size) + var(--faq-gap));
+    padding: 0.25rem var(--faq-inline-inset) clamp(1rem, 3vw, 1.8rem) calc(var(--faq-inline-inset) + var(--faq-control-size) + var(--faq-gap));
     color: $faq-dark-blue;
-    font: 1rem / 1.75 tokens.$font-body;
+    font: calc(1rem + 2px) / 1.75 tokens.$font-body;
     overflow-wrap: anywhere;
 
     :last-child {
